@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–09 and Labs 01–06 documented.
+> **Status:** In progress — Workshops 01–10 and Labs 01–06 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -38,10 +38,11 @@ For every concept, ask:
 | 13 | Video compilation: direct child relationships, three ordered `h2` → `p` → `iframe` sections, iframe titles and embed URLs | Practised / explained | [Lab 06](./labs/build-a-video-compilation-page/), completion marker; archived HTML reconstructed |
 | 14 | Description lists: `dl`, `dt`, `dd`, paired term/description semantics and browser defaults | Practiced / explained | [Workshop 08](./workshops/build-a-list-of-major-web-browsers/), **7/7 steps (100%)** |
 | 15 | Semantic quotations: `q`, `blockquote`, `cite` attribute vs element, section hierarchy | Practiced / explained | [Workshop 09](./workshops/build-quincys-job-tips-page/), learner-reported complete |
-| 16 | Deeper accessibility, tables and forms | Planned | Future curriculum work |
-| 17 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 18 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 19 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 16 | Semantic blog: landmarks, articles, fragment navigation and contact links | Practiced / explained | [Workshop 10](./workshops/build-a-cat-blog-page/), **19/19 steps (100%)** |
+| 17 | Deeper accessibility, tables and forms | Planned | Future curriculum work |
+| 18 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 19 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 20 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -746,9 +747,38 @@ For detailed British English IPA, debugging examples and 20 independent self-ass
 
 ---
 
+## Part 16 — Cat Blog Page: semantic landmarks, articles and internal navigation
+
+**Evidence:** [Workshop 10 — Build a Cat Blog Page](./workshops/build-a-cat-blog-page/) passed **19/19 steps (100%)** in the learner's final screenshots. The archived HTML retains the supplied source, including placeholder posts and fictional contact values. No independent freeCodeCamp retest or browser accessibility audit is claimed.
+
+### Page landmarks and content hierarchy
+
+The `body` contains sibling `header`, `main` and `footer` elements. The header contains the visible `h1`, a figure and navigation. The main region contains About and Posts sections. The Posts section contains three `article` elements, each with an `h3` and two paragraphs; Contact is a titled section in the footer. `section` groups a theme, whereas `article` represents a self-contained composition. Heading levels reflect hierarchy, not merely visual size.
+
+### Internal navigation and contact handlers
+
+The `nav > ul > li > a` links point to `#about`, `#posts` and `#contact`, matching unique section IDs. Fragment links allow navigation within the document without JavaScript. `address` represents page or article contact information, not any generic postal address. `tel:` and `mailto:` request an appropriate application handler; they do not guarantee a call or send an email. The sample values are fictional.
+
+### Verification and future work
+
+The screenshots show the externally hosted cat image and a narrow preview with horizontal scrolling. The archive has no viewport metadata or responsive CSS. A future revision may add responsive image sizing and viewport metadata, and test keyboard and screen-reader access. These extensions are not claimed as completed work.
+
+### Review prompts (unanswered)
+
+76. How does `header` differ from `head`?
+77. Why are the three posts represented by articles inside a section?
+78. How do fragment links find their matching IDs?
+79. What is the role of `address` in the footer?
+80. Why is a valid `mailto:` link not proof that an email was sent?
+81. How can an HTML exercise pass while narrow-screen layout still needs improvement?
+
+For British English IPA, debugging examples and 22 unanswered self-assessment questions, see [Workshop 10 REVIEW](./workshops/build-a-cat-blog-page/REVIEW.md).
+
+---
+
 ## Future topics — not yet completed
 
-- **Further HTML:** form controls, labels, validation, tables, navigation landmarks and accessibility.
+- **Further HTML:** form controls, labels, validation, tables, deeper navigation accessibility and other accessibility checks.
 - **CSS basics:** rules, selectors, specificity, inheritance, cascade, color, typography and the box model.
 - **CSS layout:** dimensions, Flexbox, Grid, positioning, overflow, media queries and mobile-first design.
 - **Visual behavior:** pseudo-classes, pseudo-elements, CSS variables, transitions, transforms and animations.
