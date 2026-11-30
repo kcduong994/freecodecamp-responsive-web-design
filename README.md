@@ -31,9 +31,9 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 | Area | Progress | Notes |
 | --- | ---: | --- |
 | Workshops | **10 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**) |
-| Labs | **6 completed** | Debug Camperbot's Profile Page; Debug a Pet Adoption Page; Build a Recipe Page; Build a Travel Agency Page; Build an HTML Audio and Video Player (**18/18**); Build a Video Compilation Page (completion marker; reconstructed archive) |
+| Labs | **7 completed** | Debug Camperbot's Profile Page; Debug a Pet Adoption Page; Build a Recipe Page; Build a Travel Agency Page; Build an HTML Audio and Video Player (**18/18**); Build a Video Compilation Page (completion marker; reconstructed archive); Build an Event Hub (original submission passed 28 checks; revised archive) |
 | Certification projects | **0 / 5** | Not started |
-| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes sixteen practical activities |
+| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes seventeen practical activities |
 | Final course review | Not complete | Revisit after practical work |
 | Certification exam | Not attempted | Awaiting required coursework |
 | Certificate | Not issued | Record only when earned |
@@ -58,6 +58,7 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 | 14 | Workshop | **Build a List of Major Web Browsers** | `dl`, five `dt`/`dd` pairs, description semantics and browser defaults | [Open](./workshops/build-a-list-of-major-web-browsers/) |
 | 15 | Workshop | **Build Quincy's Job Tips Page** | Semantic `q`, `blockquote`, `cite` attribute and element, `main` / `section` | [Open](./workshops/build-quincys-job-tips-page/) |
 | 16 | Workshop | **Build a Cat Blog Page** | `header`, `nav`, `main`, `section`, `article`, `footer`, `address`; fragment links and `tel:` / `mailto:` | [Open](./workshops/build-a-cat-blog-page/) |
+| 17 | Lab | **Build an Event Hub** | Semantic landmarks, internal fragment links, two event sections, four articles and descriptive image alternatives | [Open](./labs/build-an-event-hub/) |
 
 **Evidence boundaries:** the learner's freeCodeCamp screenshots confirm the activities, including Workshop 02 (**42/42**) and the **original Recipe Page submission at 100%**, plus Workshop 03 **19/19 (100%)** and the **original Travel Agency Page at 100%**, plus **Workshop 04 (9/9 steps, 100%)** and **Workshop 05 (13/13 steps, 100%)**. The archived Recipe Page and Travel Agency Page sources are **revised editions**; their edited content has not been independently re-tested in freeCodeCamp or in the learner's browser. Code-check success does not establish cross-browser compliance, accessible behavior or resource availability.
 
@@ -70,6 +71,8 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 **Workshop 07 evidence:** The learner supplied the completed seven-step iframe source. The code archive retains the submitted attributes; more explicit `allow` permission separators, an iframe `title`, and responsive sizing are documented as optional improvements, not silently presented as the learner's final submission.
 
 **Workshop 10 evidence:** The learner supplied the full HTML and final Step 19 screenshots showing **19/19 (100%)**. The archive preserves the original semantic structure, sample contact links and placeholder text. No independent checker retest or accessibility audit is claimed.
+
+**Lab 07 evidence:** The learner supplied the full HTML and passing screenshots. The original submission used placeholder text and broken image paths; the revised archive retains the semantic structure and adds illustrative event descriptions and the two official lab image URLs. It has not been independently resubmitted to freeCodeCamp.
 
 ## Repository structure
 
@@ -140,7 +143,11 @@ freecodecamp-responsive-web-design/
 │       ├── index.html
 │       ├── README.md
 │       └── REVIEW.md
-│   └── build-a-video-compilation-page/
+│   ├── build-a-video-compilation-page/
+│   │   ├── index.html
+│   │   ├── README.md
+│   │   └── REVIEW.md
+│   └── build-an-event-hub/
 │       ├── index.html
 │       ├── README.md
 │       └── REVIEW.md
@@ -180,6 +187,7 @@ The cumulative [RWD_REVIEW.md](./RWD_REVIEW.md) links concepts across lessons, d
 | Major Web Browsers | [HTML](./workshops/build-a-list-of-major-web-browsers/index.html) | [README](./workshops/build-a-list-of-major-web-browsers/README.md) | [REVIEW](./workshops/build-a-list-of-major-web-browsers/REVIEW.md) |
 | Quincy Job Tips | [HTML](./workshops/build-quincys-job-tips-page/index.html) | [README](./workshops/build-quincys-job-tips-page/README.md) | [REVIEW](./workshops/build-quincys-job-tips-page/REVIEW.md) |
 | Cat Blog Page | [HTML](./workshops/build-a-cat-blog-page/index.html) | [README](./workshops/build-a-cat-blog-page/README.md) | [REVIEW](./workshops/build-a-cat-blog-page/REVIEW.md) |
+| Event Hub | [HTML](./labs/build-an-event-hub/index.html) | [README](./labs/build-an-event-hub/README.md) | [REVIEW](./labs/build-an-event-hub/REVIEW.md) |
 
 ## View and inspect the work
 
@@ -230,6 +238,7 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 | Description lists | `dl` groups associated `dt` term / `dd` description pairs | Practiced in Workshop 08, **7/7** steps |
 | Semantic quotations and citations | `q`, `blockquote`, `cite` attribute versus `<cite>` element, `main` and `section` | Learner-reported completed Workshop 09; independent checker evidence not supplied |
 | Semantic blog structure and navigation | Page landmarks, articles, internal fragments, `address`, `tel:` and `mailto:` | Practiced in Workshop 10, **19/19 steps (100%)** |
+| Semantic event hub | `header`, `nav`, `main`, two section IDs, four articles, descriptive images | Practiced in Lab 07; original submission passed, revised archive not officially retested |
 | Further HTML | Forms, labels, tables, expanded accessibility | Planned |
 | CSS fundamentals | Selectors, cascade, colors, typography, box model | Planned |
 | CSS layout and responsive design | Flexbox, Grid, positioning, media queries | Planned |

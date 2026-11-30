@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–10 and Labs 01–06 documented.
+> **Status:** In progress — Workshops 01–10 and Labs 01–07 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -39,10 +39,11 @@ For every concept, ask:
 | 14 | Description lists: `dl`, `dt`, `dd`, paired term/description semantics and browser defaults | Practiced / explained | [Workshop 08](./workshops/build-a-list-of-major-web-browsers/), **7/7 steps (100%)** |
 | 15 | Semantic quotations: `q`, `blockquote`, `cite` attribute vs element, section hierarchy | Practiced / explained | [Workshop 09](./workshops/build-quincys-job-tips-page/), learner-reported complete |
 | 16 | Semantic blog: landmarks, articles, fragment navigation and contact links | Practiced / explained | [Workshop 10](./workshops/build-a-cat-blog-page/), **19/19 steps (100%)** |
-| 17 | Deeper accessibility, tables and forms | Planned | Future curriculum work |
-| 18 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 19 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 20 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 17 | Event hub: semantic landmarks, two fragment links, four articles and image alternatives | Practiced / explained | [Lab 07](./labs/build-an-event-hub/), original submission passed 28 checks; revised archive |
+| 18 | Deeper accessibility, tables and forms | Planned | Future curriculum work |
+| 19 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 20 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 21 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -773,6 +774,35 @@ The screenshots show the externally hosted cat image and a narrow preview with h
 81. How can an HTML exercise pass while narrow-screen layout still needs improvement?
 
 For British English IPA, debugging examples and 22 unanswered self-assessment questions, see [Workshop 10 REVIEW](./workshops/build-a-cat-blog-page/REVIEW.md).
+
+---
+
+## Part 17 — Event Hub: semantic structure, fragment links and meaningful event content
+
+**Evidence:** The learner supplied their full HTML and screenshots showing the original [Lab 07 — Build an Event Hub](./labs/build-an-event-hub/) submission passed. The original used placeholder titles/descriptions and broken image paths. The revised archive preserves the semantic hierarchy, adds meaningful sample event content, viewport metadata and two official lab image URLs. The revised file has not been independently resubmitted to the official checker.
+
+### 1. Structural contract
+
+The first body element is `header`, containing `h1` and `nav > ul > li > a`. A sibling `main` contains exactly two sections, identified by `upcoming-events` and `past-events`. Each section begins with its required `h2` and contains two self-contained articles. Every article has an `h3` and a description; each past article also has an image.
+
+### 2. Fragment navigation and HTML parsing
+
+The original navigation mistake was a missing `>` after `li` and an `href` attached to a list item rather than its child anchor. A browser may recover enough to render text, but this does not mean the intended DOM exists. Use a complete `li` containing `a[href]`, and match each fragment to a unique section ID. This extends the internal navigation pattern from Workshop 10.
+
+### 3. Resource checks and content quality
+
+The original checker accepted the placeholder image paths even though Preview showed broken images. The revision uses the two freeCodeCamp JPEG URLs, visually inspected during preparation, with meaningful alternative text. The event descriptions are illustrative rather than verified event listings. A passing structure is distinct from a network request, image decoding, meaningful content and an accessibility audit. No CSS or JavaScript is included; mobile image sizing remains future work.
+
+### Review prompts (unanswered)
+
+82. Why is `header` different from `head`?
+83. How can malformed nesting render visible text without producing a valid link?
+84. How do the two `href` fragments match the section IDs?
+85. Why does each event belong in an `article` within a `section`?
+86. Why can a valid-looking image filename fail to render?
+87. What distinguishes the original passing submission from the revised local archive?
+
+For British English IPA, the acceptance matrix and 24 unanswered questions, see [Lab 07 REVIEW](./labs/build-an-event-hub/REVIEW.md).
 
 ---
 
