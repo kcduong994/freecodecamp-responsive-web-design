@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–10 and Labs 01–07 documented.
+> **Status:** In progress — Workshops 01–11 and Labs 01–07 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -40,10 +40,11 @@ For every concept, ask:
 | 15 | Semantic quotations: `q`, `blockquote`, `cite` attribute vs element, section hierarchy | Practiced / explained | [Workshop 09](./workshops/build-quincys-job-tips-page/), learner-reported complete |
 | 16 | Semantic blog: landmarks, articles, fragment navigation and contact links | Practiced / explained | [Workshop 10](./workshops/build-a-cat-blog-page/), **19/19 steps (100%)** |
 | 17 | Event hub: semantic landmarks, two fragment links, four articles and image alternatives | Practiced / explained | [Lab 07](./labs/build-an-event-hub/), original submission passed 28 checks; revised archive |
-| 18 | Deeper accessibility, tables and forms | Planned | Future curriculum work |
-| 19 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 20 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 21 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 18 | Native HTML forms: labels, control groups, constraints, default values and POST | Practiced / explained | [Workshop 11](./workshops/build-a-hotel-feedback-form/), **33/33 steps (100%)** |
+| 19 | Deeper accessibility, tables and further form practice | Planned | Future curriculum work |
+| 20 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 21 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 22 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -806,9 +807,39 @@ For British English IPA, the acceptance matrix and 24 unanswered questions, see 
 
 ---
 
+## Part 18 — Hotel Feedback Form: native controls, validation and submission
+
+**Evidence:** [Workshop 11 — Build a Hotel Feedback Form](./workshops/build-a-hotel-feedback-form/) reached **33/33 steps (100%)** in the learner's final screenshot. The supplied markup and defaults are archived. No independent checker retest or actual POST is claimed.
+
+### 1. Form structure and accessible labeling
+
+A form inside `main` groups controls for a submission. Four `fieldset` elements with `legend` headings separate personal information, first stay, reasons and ratings. An explicit `label[for]` points to a unique control `id`; the control's `name` is a submitted key and its value is the submitted data. A placeholder is a hint rather than a label. This builds on the IDs and semantic grouping practiced in earlier workshops.
+
+### 2. Control types and constraints
+
+Text and email fields are required. The optional number input permits empty input but otherwise must satisfy min 3, max 100 and the default integer step. The two first-stay radios share one name so only one is selected at a time. Five independent checkboxes share another name; checked boxes can produce repeated keys and unchecked boxes are omitted. `checked` and `selected` are Boolean attributes. Both ratings start at excellent and reputation is initially checked; these defaults are preserved, not endorsed as unbiased survey design.
+
+### 3. Submission and verification boundaries
+
+The form uses `method="POST"` and an external `action`. Native interactive submission normally validates controls before sending URL-encoded data; server validation remains essential. `textarea` supplies comments and `button[type=submit]` initiates submission. Inspect `form.checkValidity()` and `new FormData(form)` with fictional values instead of sending real personal information. Course completion does not establish backend acceptance, storage, mobile responsiveness or accessibility.
+
+### Review prompts (unanswered)
+
+88. How do `for`, `id`, `name` and `value` differ?
+89. Why do the radio buttons share a name, and how do checkboxes behave differently?
+90. What is the difference between `size` and `maxlength`?
+91. Why can age be blank but not 101 or 4.5?
+92. How do Boolean defaults affect form data and survey bias?
+93. How can validation and form serialization be inspected without making a network request?
+94. Why is POST not proof of encryption, server-side validation or persistence?
+
+For British English IPA, debugging guidance and 28 unanswered questions, see [Workshop 11 REVIEW](./workshops/build-a-hotel-feedback-form/REVIEW.md).
+
+---
+
 ## Future topics — not yet completed
 
-- **Further HTML:** form controls, labels, validation, tables, deeper navigation accessibility and other accessibility checks.
+- **Further HTML:** tables, more advanced forms and validation patterns, deeper navigation accessibility and other accessibility checks.
 - **CSS basics:** rules, selectors, specificity, inheritance, cascade, color, typography and the box model.
 - **CSS layout:** dimensions, Flexbox, Grid, positioning, overflow, media queries and mobile-first design.
 - **Visual behavior:** pseudo-classes, pseudo-elements, CSS variables, transitions, transforms and animations.
