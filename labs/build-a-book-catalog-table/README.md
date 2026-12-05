@@ -1,48 +1,60 @@
 # Lab 08 — Build a Book Catalog Table
 
-> **Curriculum:** [freeCodeCamp Responsive Web Design V9](https://www.freecodecamp.org/learn/responsive-web-design-v9/)
+> **Curriculum:** [freeCodeCamp — Responsive Web Design V9](https://www.freecodecamp.org/learn/responsive-web-design-v9/)
 > **Area:** HTML → Forms and Tables
 > **Activity:** [Build a Book Catalog Table](https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-book-catalog-table/build-a-book-catalog-table)
-> **Evidence:** The learner supplied the full HTML and a final screenshot of 13/13 passing checks (100%).
-> **Status:** Completed by the learner. The revised archive has been structurally checked separately and has not been resubmitted to freeCodeCamp.
+> **Evidence:** Final screenshot shows “Congratulations. Your code passes.” and **100% complete (13/13 checks)**.
+> **Status:** Completed on freeCodeCamp. The local edition preserves the learner's table structure and replaces placeholder cell contents with meaningful book records. No independent official checker retest is claimed.
 
 ## Objective / Mục tiêu
 
-Build a static catalogue with one header row, five complete book records and a footer covering all four columns. Practise organising a consistent data schema independently after Workshop 12.
+Build a native HTML data table independently after Workshop 12. Use four column headers, at least five book records and one summary row. Understand the relationship between row groups, header cells, data cells and a cell spanning all four columns.
 
 ## Files
 
-- [index.html](./index.html) — standalone HTML.
-- [README.md](./README.md) — activity, structure and verification.
-- [REVIEW.md](./REVIEW.md) — acceptance matrix, vocabulary, pitfalls and unanswered questions.
+- [index.html](./index.html) — revised, browser-openable HTML.
+- [README.md](./README.md) — objective, structure, book data and verification notes.
+- [REVIEW.md](./REVIEW.md) — technical explanation, vocabulary, debugging and unanswered self-assessment.
 
-## Structure
+## Document structure
 
-| Group | Rows | Actual cells | Logical columns |
-| --- | ---: | ---: | ---: |
-| `thead` | 1 | 4 header cells | 4 |
-| `tbody` | 5 | 20 data cells | 4 per row |
-| `tfoot` | 1 | 1 data cell | 4 via `colspan` |
-| Total | 7 | 25 | 4 |
+```text
+html[lang=en]
+├── head: meta charset, meta viewport, title
+└── body
+    └── table
+        ├── thead
+        │   └── tr: th + th + th + th
+        ├── tbody
+        │   └── 5 × tr: td + td + td + td
+        └── tfoot
+            └── tr: td[colspan=4]
+```
 
-Column order is Title, Author, Genre, Publication Year. The total reads `Total Books: 5`; the footer has a single `td colspan="4"`.
+There is one table, three row groups, seven rows, four header cells and twenty-one data cells. The header gives the four field names in the required order. The footer contains one actual cell occupying four logical column positions.
 
-## Revision and sources
+## Data and count check
 
-All twenty placeholder cells in the learner's passing submission have been replaced with real bibliographic metadata. The selection reflects coastal engineering, numerical analysis, software engineering and English learning. The publication year identifies the selected edition or version; it does not necessarily indicate the first edition. Genre labels are editorial subject categories.
+| Title | Author | Genre | Publication Year |
+| --- | --- | --- | ---: |
+| Coastal Dynamics (Version 1.2) | Judith Bosboom and Marcel J. F. Stive | Coastal Engineering | 2023 |
+| Complex Coastal Systems | Jill H. Slinger, Susan Taljaard and Floortje M. d’Hont (eds.) | Coastal Management | 2022 |
+| Numerical Methods for Ordinary Differential Equations | C. Vuik, F. J. Vermolen, M. B. van Gijzen and M. J. Vuik | Numerical Analysis | 2023 |
+| Clean Code | Robert C. Martin | Software Engineering | 2008 |
+| English Collocations in Use Advanced (2nd edition) | Felicity O’Dell and Michael McCarthy | Language Learning | 2017 |
 
-- [Coastal Dynamics](https://doi.org/10.5074/T.2021.001) — version 1.2 (2023), title and colophon.
-- [Complex Coastal Systems](https://doi.org/10.34641/mg.32) — TU Delft OPEN (2022); the named contributors are editors.
-- [Numerical Methods for Ordinary Differential Equations](https://doi.org/10.5074/T.2023.001) — TU Delft Open (2023), title and copyright page.
-- [Clean Code](https://www.pearson.com/en-us/subject-catalog/p/redirected-product/P200000009044/9780132350884) — Pearson publication date 2008.
-- [English Collocations in Use Advanced](https://www.cambridge.org/9781316629956) — second edition (2017), title and copyright page.
+**Total Books: 5**
 
-Only bibliographic text is included; no book files or content are redistributed. The required markup and labels are preserved. Whitespace is normalised. No CSS, JavaScript, catalogue storage, search or automatic counting is implemented.
+The twenty placeholder values (`information1` to `information20`) are replaced by five book records. Publication Year refers to the selected edition or version. The real book metadata is based on the corresponding [Coastal Dynamics](https://doi.org/10.5074/T.2021.001), [Complex Coastal Systems](https://doi.org/10.34641/mg.32), [Numerical Methods for Ordinary Differential Equations](https://doi.org/10.5074/T.2023.001), [Clean Code](https://www.pearson.com/en-us/subject-catalog/p/redirected-product/P200000009044/9780132350884) and [English Collocations in Use Advanced](https://www.cambridge.org/9781316629956) references. The catalogue uses subject categories for Genre and identifies the editors of the edited volume.
 
-## Verification and local inspection
+The footer's text is static. When a sixth book is added, the total must be updated to 6 while the column span remains 4.
 
-Open `index.html` directly in a browser or with Live Server. Check the four headings, five records and single footer. Inspect the DOM in Developer Tools; count the actual cells and examine the footer's column span. Viewport metadata does not guarantee that a wide table fits every screen.
+## How to inspect locally
 
-The original freeCodeCamp result is confirmed by the learner's screenshot. The revised markup is checked against the 13 supplied conditions using an HTML parser; the official checker, screen-reader checks and cross-browser layout have not been independently run for the revision.
+Open `index.html` directly in a browser. No development server, external assets, CSS or JavaScript are required. Confirm the four headings, five records, and footer with the expected count. Use Developer Tools → Elements to inspect `thead`, `tbody`, `tfoot`, and `colspan="4"`. The default browser presentation may omit visible table borders. See [REVIEW.md](./REVIEW.md) for read-only Console inspection and the acceptance matrix.
 
-Continue with [REVIEW.md](./REVIEW.md) and the [cumulative review](../../RWD_REVIEW.md).
+## Evidence and production limitations
+
+The learner's original submission passed all thirteen freeCodeCamp checks. The revised HTML retains the structure and has been checked against the thirteen supplied structural conditions. The official checker and browser accessibility audit have not been rerun for this edition. Automatic counting, sorting, filtering, responsive table styling, visible `caption` and explicit header `scope` remain extensions.
+
+Continue to the [conceptual review](./REVIEW.md) and [cumulative review](../../RWD_REVIEW.md).

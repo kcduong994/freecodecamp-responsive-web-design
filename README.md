@@ -243,7 +243,7 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 
 **Workshop 12 connection:** Native HTML tables organize records into rows and columns, with a visible caption, semantic headers and a summary row. Inspect the two actual footer cells occupying three logical columns and distinguish static summary text from a calculated result. See the [Workshop 12 review](./workshops/build-a-final-exams-table/REVIEW.md).
 
-**Lab 08 connection:** The learner independently builds a four-column book catalogue with five records and a single footer cell spanning all four columns. The count is static HTML. See the [Lab 08 review](./labs/build-a-book-catalog-table/REVIEW.md).
+**Lab 08 connection:** The book catalogue extends Workshop 12 with four column headings, five complete records and one footer cell spanning four logical columns. Inspect the header order, record count and cell span in Developer Tools. Adding a record requires updating the static total. See the [Lab 08 review](./labs/build-a-book-catalog-table/REVIEW.md).
 
 ## Subject roadmap
 

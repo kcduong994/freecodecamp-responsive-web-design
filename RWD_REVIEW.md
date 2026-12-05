@@ -878,21 +878,21 @@ For British English IPA, debugging guidance and 28 unanswered questions, see [Wo
 
 ---
 
-## Part 20 — Book Catalog Table: records, fields and aggregate counts
+## Part 20 — Book Catalog Table: semantic data grids and static record counts
 
-**Evidence:** [Lab 08 — Build a Book Catalog Table](./labs/build-a-book-catalog-table/) passed **13/13 checks (100%)** in the learner's screenshot. The revised archive replaces twenty placeholder values with bibliographic metadata while preserving the structure. It has been structurally checked against the supplied requirements. No independent official checker retest is claimed.
+**Evidence:** [Lab 08 — Build a Book Catalog Table](./labs/build-a-book-catalog-table/) passed **13/13 checks (100%)** in the learner's final screenshot. The archived HTML preserves the learner's table structure and replaces the twenty placeholder values with book records. The revised structure has been checked against the supplied conditions. No independent official checker retest or browser audit is claimed.
 
-### 1. Consistent data schema
+### 1. Semantic table structure
 
-A table represents a collection of records. The header row establishes four column meanings: Title, Author, Genre and Publication Year. Each of the five body rows has exactly four direct data cells. The selected editions are documented; an editor is labelled explicitly. Data validity and the table's HTML semantics are separate properties.
+The header row establishes the four column headings in order: Title, Author, Genre and Publication Year. Each body row represents one book record with four data cells. The archive contains one table, three row groups, seven total rows, four header cells and twenty-one data cells. As in Workshop 12, the field order connects each data cell to its column heading.
 
-### 2. Actual cells and logical columns
+### 2. Logical columns versus actual cells
 
-The footer contains one data cell with `colspan="4"`, occupying every column. The whole table has seven rows and twenty-five actual cells. Workshop 12 used two actual footer cells covering three columns. The count text must equal the number of body rows; adding a book changes the count without changing the column span.
+The single footer cell uses `td[colspan="4"]` and occupies all four logical columns. Compare Workshop 12, where the label occupied two of three columns and a second cell displayed the mean. The actual number of cells and the number of occupied column positions are separate counts.
 
-### 3. Verification and engineering application
+### 3. Static values and verification boundaries
 
-HTML displays a static count. A catalogue or station inventory driven by software can derive it from record data in a later exercise. Use consistent units, explicit missing values and clear column meanings for scientific tables. Check direct DOM children and actual counts, and inspect layout and accessibility separately.
+There are five `tbody` rows, so the footer displays `Total Books: 5`. Adding a sixth record requires updating the text while keeping the span at four. HTML does not compute the total automatically. Inspect the row groups, header order, count and span using Developer Tools. For engineering applications, a station catalogue can use the same pattern with consistent measurement units, documented observation periods and explicit missing values.
 
 ### Review prompts (unanswered)
 
@@ -904,7 +904,7 @@ HTML displays a static count. A catalogue or station inventory driven by softwar
 107. What can the original checker and the subsequent structural inspection each establish?
 108. Design a four-column coastal station catalogue and specify how its count should be maintained.
 
-For British English IPA, acceptance mapping and 28 unanswered questions, see [Lab 08 REVIEW](./labs/build-a-book-catalog-table/REVIEW.md).
+For British English IPA, debugging guidance and 28 unanswered questions, see [Lab 08 REVIEW](./labs/build-a-book-catalog-table/REVIEW.md).
 
 ---
 
