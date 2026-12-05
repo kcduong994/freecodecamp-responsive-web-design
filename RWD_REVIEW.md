@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–12 and Labs 01–07 documented.
+> **Status:** In progress — Workshops 01–12 and Labs 01–08 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -42,10 +42,11 @@ For every concept, ask:
 | 17 | Event hub: semantic landmarks, two fragment links, four articles and image alternatives | Practiced / explained | [Lab 07](./labs/build-an-event-hub/), original submission passed 28 checks; revised archive |
 | 18 | Native HTML forms: labels, control groups, constraints, default values and POST | Practiced / explained | [Workshop 11](./workshops/build-a-hotel-feedback-form/), **33/33 steps (100%)** |
 | 19 | Native HTML tables: caption, row groups, header/data cells, column span and static summary | Practiced / explained | [Workshop 12](./workshops/build-a-final-exams-table/), **10/10 steps (100%)** |
-| 20 | Deeper accessibility, advanced tables and further form practice | Planned | Future curriculum work |
-| 21 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 22 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 23 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 20 | Book catalogue: four-column schema, consistent records, full-width footer and static count | Practiced / explained | [Lab 08](./labs/build-a-book-catalog-table/), original **13/13 (100%)** |
+| 21 | Deeper accessibility, advanced tables and further form practice | Planned | Future curriculum work |
+| 22 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 23 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 24 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -874,6 +875,36 @@ The grades sum to 394; dividing by five gives 78.8. HTML does not calculate the 
 101. Design a model-validation table with station names, metrics, units and a scientifically meaningful summary.
 
 For British English IPA, debugging guidance and 28 unanswered questions, see [Workshop 12 REVIEW](./workshops/build-a-final-exams-table/REVIEW.md).
+
+---
+
+## Part 20 — Book Catalog Table: records, fields and aggregate counts
+
+**Evidence:** [Lab 08 — Build a Book Catalog Table](./labs/build-a-book-catalog-table/) passed **13/13 checks (100%)** in the learner's screenshot. The revised archive replaces twenty placeholder values with bibliographic metadata while preserving the structure. It has been structurally checked against the supplied requirements. No independent official checker retest is claimed.
+
+### 1. Consistent data schema
+
+A table represents a collection of records. The header row establishes four column meanings: Title, Author, Genre and Publication Year. Each of the five body rows has exactly four direct data cells. The selected editions are documented; an editor is labelled explicitly. Data validity and the table's HTML semantics are separate properties.
+
+### 2. Actual cells and logical columns
+
+The footer contains one data cell with `colspan="4"`, occupying every column. The whole table has seven rows and twenty-five actual cells. Workshop 12 used two actual footer cells covering three columns. The count text must equal the number of body rows; adding a book changes the count without changing the column span.
+
+### 3. Verification and engineering application
+
+HTML displays a static count. A catalogue or station inventory driven by software can derive it from record data in a later exercise. Use consistent units, explicit missing values and clear column meanings for scientific tables. Check direct DOM children and actual counts, and inspect layout and accessibility separately.
+
+### Review prompts (unanswered)
+
+102. How does a record differ from a field in a catalogue?
+103. Why must each body row use four data cells in the same order?
+104. How many actual cells and logical columns does the footer have?
+105. If a sixth record is added, what changes and why?
+106. How do selected edition years and first publication years differ?
+107. What can the original checker and the subsequent structural inspection each establish?
+108. Design a four-column coastal station catalogue and specify how its count should be maintained.
+
+For British English IPA, acceptance mapping and 28 unanswered questions, see [Lab 08 REVIEW](./labs/build-a-book-catalog-table/REVIEW.md).
 
 ---
 
