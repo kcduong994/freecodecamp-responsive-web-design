@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–11 and Labs 01–07 documented.
+> **Status:** In progress — Workshops 01–12 and Labs 01–07 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -41,10 +41,11 @@ For every concept, ask:
 | 16 | Semantic blog: landmarks, articles, fragment navigation and contact links | Practiced / explained | [Workshop 10](./workshops/build-a-cat-blog-page/), **19/19 steps (100%)** |
 | 17 | Event hub: semantic landmarks, two fragment links, four articles and image alternatives | Practiced / explained | [Lab 07](./labs/build-an-event-hub/), original submission passed 28 checks; revised archive |
 | 18 | Native HTML forms: labels, control groups, constraints, default values and POST | Practiced / explained | [Workshop 11](./workshops/build-a-hotel-feedback-form/), **33/33 steps (100%)** |
-| 19 | Deeper accessibility, tables and further form practice | Planned | Future curriculum work |
-| 20 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 21 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 22 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 19 | Native HTML tables: caption, row groups, header/data cells, column span and static summary | Practiced / explained | [Workshop 12](./workshops/build-a-final-exams-table/), **10/10 steps (100%)** |
+| 20 | Deeper accessibility, advanced tables and further form practice | Planned | Future curriculum work |
+| 21 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 22 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 23 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -600,6 +601,15 @@ The fixed `width` and `height` determine a 16:9 viewport but do not make the pag
 | Referrer | /rɪˈfɜː.rə/ | Nguồn giới thiệu/yêu cầu |
 | Fullscreen | /ˈfʊl.skriːn/ | Toàn màn hình |
 | Cross-origin | /ˌkrɒs ˈɒr.ɪ.dʒɪn/ | Khác nguồn gốc |
+| Tabular data | /ˈtæb.jə.lə ˈdeɪ.tə/ | Dữ liệu dạng bảng |
+| Table caption | /ˈteɪ.bəl ˈkæp.ʃən/ | Tiêu đề bảng |
+| Row | /rəʊ/ | Hàng |
+| Column | /ˈkɒl.əm/ | Cột |
+| Header cell | /ˈhed.ə sel/ | Ô tiêu đề |
+| Data cell | /ˈdeɪ.tə sel/ | Ô dữ liệu |
+| Row group | /rəʊ ɡruːp/ | Nhóm hàng |
+| Column span | /ˈkɒl.əm spæn/ | Phạm vi gộp cột |
+| Arithmetic mean | /ˌær.ɪθˈmet.ɪk miːn/ | Trung bình cộng |
 
 ## Cross-lesson self-assessment — answer independently
 
@@ -837,9 +847,39 @@ For British English IPA, debugging guidance and 28 unanswered questions, see [Wo
 
 ---
 
+## Part 19 — Final Exams Table: semantic data grids and column spanning
+
+**Evidence:** [Workshop 12 — Build a Final Exams Table](./workshops/build-a-final-exams-table/) reached **10/10 steps (100%)** in the final screenshot. The supplied HTML ends after `</tbody>`; the visible footer and closing tags are restored. The arithmetic mean is checked. No independent official checker retest or browser audit is claimed.
+
+### 1. Semantic table structure
+
+`table` represents tabular data; `caption` names the dataset. `thead`, `tbody` and `tfoot` group the header, records and summary. Each `tr` contains cells; `th` supplies header semantics and `td` supplies data. The five student records have three cells each, in the same column order. This extends the semantic grouping used in lists, sections and forms: rows represent records, columns represent fields.
+
+### 2. Logical columns versus actual cells
+
+The footer has two actual cells: `td[colspan="2"]` for Average Grade and a `td` containing 78.8. The first occupies two logical columns and the second occupies the Grade column. The rest of the table still has three columns. The archive contains seven rows, three header cells and seventeen data cells. `rowspan` and explicit `scope` are explained as extensions, not used in the exercise.
+
+### 3. Static values and verification boundaries
+
+The grades sum to 394; dividing by five gives 78.8. HTML does not calculate the mean or update it when a grade changes. Inspect the row groups and cell span in Developer Tools; distinguish semantic markup from CSS borders, accessibility testing and dynamic data processing. For engineering tables, state units and aggregation methods and distinguish missing values from zero; a mean of station RMSE values is not automatically pooled RMSE.
+
+### Review prompts (unanswered)
+
+95. How do `caption`, `title` and `figcaption` differ?
+96. What are the responsibilities of `thead`, `tbody` and `tfoot`?
+97. Why is a `th` different from a visually bold `td`?
+98. How many actual cells and logical columns are in the footer, and why?
+99. Calculate the mean independently. Why does changing a grade not update it automatically?
+100. How can the DOM and header associations be inspected without changing the source?
+101. Design a model-validation table with station names, metrics, units and a scientifically meaningful summary.
+
+For British English IPA, debugging guidance and 28 unanswered questions, see [Workshop 12 REVIEW](./workshops/build-a-final-exams-table/REVIEW.md).
+
+---
+
 ## Future topics — not yet completed
 
-- **Further HTML:** tables, more advanced forms and validation patterns, deeper navigation accessibility and other accessibility checks.
+- **Further HTML:** advanced table structures and header associations, more advanced forms and validation patterns, deeper navigation accessibility and other accessibility checks.
 - **CSS basics:** rules, selectors, specificity, inheritance, cascade, color, typography and the box model.
 - **CSS layout:** dimensions, Flexbox, Grid, positioning, overflow, media queries and mobile-first design.
 - **Visual behavior:** pseudo-classes, pseudo-elements, CSS variables, transitions, transforms and animations.

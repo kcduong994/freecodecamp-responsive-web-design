@@ -30,10 +30,10 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 
 | Area | Progress | Notes |
 | --- | ---: | --- |
-| Workshops | **11 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**); Build a Hotel Feedback Form (**33/33**) |
+| Workshops | **12 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**); Build a Hotel Feedback Form (**33/33**); Build a Final Exams Table (**10/10**) |
 | Labs | **7 completed** | Debug Camperbot's Profile Page; Debug a Pet Adoption Page; Build a Recipe Page; Build a Travel Agency Page; Build an HTML Audio and Video Player (**18/18**); Build a Video Compilation Page (completion marker; reconstructed archive); Build an Event Hub (original submission passed 28 checks; revised archive) |
 | Certification projects | **0 / 5** | Not started |
-| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes eighteen practical activities |
+| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes nineteen practical activities |
 | Final course review | Not complete | Revisit after practical work |
 | Certification exam | Not attempted | Awaiting required coursework |
 | Certificate | Not issued | Record only when earned |
@@ -60,6 +60,7 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 | 16 | Workshop | **Build a Cat Blog Page** | `header`, `nav`, `main`, `section`, `article`, `footer`, `address`; fragment links and `tel:` / `mailto:` | [Open](./workshops/build-a-cat-blog-page/) |
 | 17 | Lab | **Build an Event Hub** | Semantic landmarks, internal fragment links, two event sections, four articles and descriptive image alternatives | [Open](./labs/build-an-event-hub/) |
 | 18 | Workshop | **Build a Hotel Feedback Form** | `form`, `fieldset`, `legend`, labels, input types, native validation, default selections and POST submission | [Open](./workshops/build-a-hotel-feedback-form/) |
+| 19 | Workshop | **Build a Final Exams Table** | `table`, `caption`, row groups, `tr`, `th`, `td`, `colspan` and static summary data | [Open](./workshops/build-a-final-exams-table/) |
 
 **Evidence boundaries:** the learner's freeCodeCamp screenshots confirm the activities, including Workshop 02 (**42/42**) and the **original Recipe Page submission at 100%**, plus Workshop 03 **19/19 (100%)** and the **original Travel Agency Page at 100%**, plus **Workshop 04 (9/9 steps, 100%)** and **Workshop 05 (13/13 steps, 100%)**. The archived Recipe Page and Travel Agency Page sources are **revised editions**; their edited content has not been independently re-tested in freeCodeCamp or in the learner's browser. Code-check success does not establish cross-browser compliance, accessible behavior or resource availability.
 
@@ -76,6 +77,8 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 **Lab 07 evidence:** The learner supplied the full HTML and passing screenshots. The original submission used placeholder text and broken image paths; the revised archive retains the semantic structure and adds illustrative event descriptions and the two official lab image URLs. It has not been independently resubmitted to freeCodeCamp.
 
 **Workshop 11 evidence:** The learner supplied the full HTML and a final Step 33 screenshot showing **33/33 (100%)**. The archive preserves the submitted form, default choices and external action. No independent official checker retest, actual POST or backend verification is claimed. Use fictional inputs and inspect form data without sending.
+
+**Workshop 12 evidence:** The learner supplied HTML through `</tbody>` and a final Step 10 screenshot showing **10/10 (100%)**, including the footer with `colspan="2"` and average 78.8. The missing ending is restored; the five grades and their arithmetic mean are checked. No independent official checker retest or browser accessibility audit is claimed.
 
 ## Repository structure
 
@@ -125,7 +128,11 @@ freecodecamp-responsive-web-design/
 │   │   ├── index.html
 │   │   ├── README.md
 │   │   └── REVIEW.md
-│   └── build-a-hotel-feedback-form/
+│   ├── build-a-hotel-feedback-form/
+│   │   ├── index.html
+│   │   ├── README.md
+│   │   └── REVIEW.md
+│   └── build-a-final-exams-table/
 │       ├── index.html
 │       ├── README.md
 │       └── REVIEW.md
@@ -196,6 +203,7 @@ The cumulative [RWD_REVIEW.md](./RWD_REVIEW.md) links concepts across lessons, d
 | Cat Blog Page | [HTML](./workshops/build-a-cat-blog-page/index.html) | [README](./workshops/build-a-cat-blog-page/README.md) | [REVIEW](./workshops/build-a-cat-blog-page/REVIEW.md) |
 | Event Hub | [HTML](./labs/build-an-event-hub/index.html) | [README](./labs/build-an-event-hub/README.md) | [REVIEW](./labs/build-an-event-hub/REVIEW.md) |
 | Hotel Feedback Form | [HTML](./workshops/build-a-hotel-feedback-form/index.html) | [README](./workshops/build-a-hotel-feedback-form/README.md) | [REVIEW](./workshops/build-a-hotel-feedback-form/REVIEW.md) |
+| Final Exams Table | [HTML](./workshops/build-a-final-exams-table/index.html) | [README](./workshops/build-a-final-exams-table/README.md) | [REVIEW](./workshops/build-a-final-exams-table/REVIEW.md) |
 
 ## View and inspect the work
 
@@ -225,6 +233,8 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 
 **Workshop 11 connection:** Native forms introduce structured user input and validation after the semantic HTML lessons. Inspect labels, radio grouping, checkbox values and select defaults in the browser; inspect FormData without submitting personal data to the external endpoint. See the [Workshop 11 review](./workshops/build-a-hotel-feedback-form/REVIEW.md).
 
+**Workshop 12 connection:** Native HTML tables organize records into rows and columns, with a visible caption, semantic headers and a summary row. Inspect the two actual footer cells occupying three logical columns and distinguish static summary text from a calculated result. See the [Workshop 12 review](./workshops/build-a-final-exams-table/REVIEW.md).
+
 ## Subject roadmap
 
 | Subject | Coverage | Status |
@@ -250,7 +260,8 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 | Semantic blog structure and navigation | Page landmarks, articles, internal fragments, `address`, `tel:` and `mailto:` | Practiced in Workshop 10, **19/19 steps (100%)** |
 | Semantic event hub | `header`, `nav`, `main`, two section IDs, four articles, descriptive images | Practiced in Lab 07; original submission passed, revised archive not officially retested |
 | Native HTML forms | `form`, `fieldset`, `legend`, labeled inputs, radio and checkbox groups, `select`, `textarea`, constraints and submission | Practiced in Workshop 11, **33/33 steps (100%)**; backend not verified |
-| Further HTML | Tables, expanded forms and accessibility | Planned |
+| HTML data tables | `table`, `caption`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`, `colspan` | Practiced in Workshop 12, **10/10 steps (100%)**; arithmetic checked; no dynamic calculation |
+| Further HTML | Advanced table accessibility, expanded forms and accessibility | Planned |
 | CSS fundamentals | Selectors, cascade, colors, typography, box model | Planned |
 | CSS layout and responsive design | Flexbox, Grid, positioning, media queries | Planned |
 | Advanced CSS and projects | Interaction states, effects and certification projects | Planned |
