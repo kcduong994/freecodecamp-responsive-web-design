@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coastal Engineering Survey</title>
+  </head>
+
+  <body>
+    <header>
+      <h1 id="title">Coastal Engineering and Numerical Modeling Survey</h1>
+      <p id="description">
+        Share your background and interests in coastal engineering to help
+        identify useful learning and research topics. This is a practice form;
+        please use fictional contact details.
+      </p>
+    </header>
+
+    <main>
+      <form id="survey-form" method="post">
+        <fieldset>
+          <legend>Personal information</legend>
+          <p>
+            <label id="name-label" for="name">Full name (required):</label>
+            <input id="name" type="text" name="full-name"
+              placeholder="Enter your full name" required />
+          </p>
+          <p>
+            <label id="email-label" for="email">Email address (required):</label>
+            <input id="email" type="email" name="email"
+              placeholder="e.g., learner@example.com" required />
+          </p>
+          <p>
+            <label id="number-label" for="number">
+              Years of coastal engineering experience (0–50, required):
+            </label>
+            <input id="number" type="number" name="experience"
+              min="0" max="50" step="1" placeholder="e.g., 3" required />
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Professional background</legend>
+          <label for="dropdown">Which role best describes you?</label>
+          <select id="dropdown" name="role">
+            <option value="" disabled selected>Choose your role</option>
+            <option value="student">Student</option>
+            <option value="researcher">Researcher</option>
+            <option value="engineer">Engineer</option>
+            <option value="other">Other</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>What is your primary modeling interest?</legend>
+          <p>
+            <input id="hydrodynamics" name="modeling-interest" type="radio"
+              value="hydrodynamics" />
+            <label for="hydrodynamics">Hydrodynamics</label>
+          </p>
+          <p>
+            <input id="sediment-transport" name="modeling-interest" type="radio"
+              value="sediment-transport" />
+            <label for="sediment-transport">Sediment transport</label>
+          </p>
+          <p>
+            <input id="water-quality" name="modeling-interest" type="radio"
+              value="water-quality" />
+            <label for="water-quality">Water quality</label>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Which topics would you like to explore? (Select all that apply)</legend>
+          <p>
+            <input id="waves" name="topics" type="checkbox" value="waves" />
+            <label for="waves">Wave dynamics</label>
+          </p>
+          <p>
+            <input id="salinity" name="topics" type="checkbox" value="salinity" />
+            <label for="salinity">Salinity intrusion</label>
+          </p>
+          <p>
+            <input id="morphodynamics" name="topics" type="checkbox" value="morphodynamics" />
+            <label for="morphodynamics">Coastal morphodynamics</label>
+          </p>
+          <p>
+            <input id="flood-risk" name="topics" type="checkbox" value="flood-risk" />
+            <label for="flood-risk">Coastal flood risk</label>
+          </p>
+        </fieldset>
+
+        <p>
+          <label for="comments">Additional comments or research interests:</label>
+        </p>
+        <textarea id="comments" name="comments" rows="5" cols="35"
+          placeholder="Share your ideas here"></textarea>
+
+        <p><button id="submit" type="submit">Submit survey</button></p>
+      </form>
+    </main>
+  </body>
+</html>

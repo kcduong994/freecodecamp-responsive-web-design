@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–12 and Labs 01–08 documented.
+> **Status:** In progress — Workshops 01–12, Labs 01–08 and Certification Project 01 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -43,10 +43,11 @@ For every concept, ask:
 | 18 | Native HTML forms: labels, control groups, constraints, default values and POST | Practiced / explained | [Workshop 11](./workshops/build-a-hotel-feedback-form/), **33/33 steps (100%)** |
 | 19 | Native HTML tables: caption, row groups, header/data cells, column span and static summary | Practiced / explained | [Workshop 12](./workshops/build-a-final-exams-table/), **10/10 steps (100%)** |
 | 20 | Book catalogue: four-column schema, consistent records, full-width footer and static count | Practiced / explained | [Lab 08](./labs/build-a-book-catalog-table/), original **13/13 (100%)** |
-| 21 | Deeper accessibility, advanced tables and further form practice | Planned | Future curriculum work |
-| 22 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 23 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 24 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 21 | Survey form: accessible labels, input constraints, choice groups and native validation | Practiced / explained | [Certification project 01](./certification-projects/build-a-survey-form/), original **44/44** |
+| 22 | Deeper accessibility, advanced tables and further form practice | Planned | Future curriculum work |
+| 23 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 24 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 25 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -905,6 +906,41 @@ There are five `tbody` rows, so the footer displays `Total Books: 5`. Adding a s
 108. Design a four-column coastal station catalogue and specify how its count should be maintained.
 
 For British English IPA, debugging guidance and 28 unanswered questions, see [Lab 08 REVIEW](./labs/build-a-book-catalog-table/REVIEW.md).
+
+---
+
+## Part 21 — Survey Form: input semantics, constraint validation and form data
+
+**Evidence:** [Certification project 01 — Build a Survey Form](./certification-projects/build-a-survey-form/) passed **44/44 checks** in the learner's submission. The local edition replaces placeholders with a coastal-engineering survey, connects labels, names controls and keeps native validation. It was checked locally against the supplied conditions; the official checker has not been independently rerun. The first project is not the full certification.
+
+### 1. Identifiers, labels and data keys
+
+The required IDs `title`, `description`, `survey-form`, `name`, `email`, `number`, `dropdown` and `submit` serve the acceptance criteria. The descriptive label IDs are separate from their `for` associations. The latter match the input IDs. A control's `name` supplies its submitted key; its current value supplies its data. A placeholder is a hint, not an accessible label or a submitted default.
+
+### 2. Native constraint validation
+
+Required text and email controls reject empty values; the email control also checks email syntax. The revised number field represents whole years of coastal-engineering experience, from 0 to 50 inclusive, with step 1 and `required` retained from the learner's source. Zero is a valid value. The browser normally blocks invalid interactive submissions; email syntax does not prove mailbox ownership, and client-side validation is not a substitute for server validation.
+
+### 3. Single versus multiple selections
+
+The role dropdown offers selectable options with meaningful values. The radio group shares one name and represents one primary modeling interest. Checkboxes share one name but allow multiple distinct values. Unchecked controls are omitted from FormData; repeated keys are possible. The multiline comments field has its own name. The submit button triggers native checks; no real collection endpoint is configured in this HTML-only exercise.
+
+### 4. Inspection and engineering connection
+
+Use fictional inputs, `checkValidity()`, individual `validity` flags and `new FormData(form)` to inspect constraints and data without making a request. The same design pattern can support a coastal observation form or model configuration interface, provided units, valid ranges, missing values and server-side checks are defined independently.
+
+### Review prompts (unanswered)
+
+109. Why does a label ID differ from its `for` attribute?
+110. How do `id`, `name`, `value` and `placeholder` serve different purposes?
+111. Which constraints reject blank, malformed and out-of-range input?
+112. Why is zero valid for the experience field? Is 50.5 valid?
+113. Why must radios share a name, while several checked boxes can share a name and submit repeated entries?
+114. How can FormData be inspected without submitting the form?
+115. What does the original 44/44 result establish, and why does it not establish backend functionality or a certificate?
+116. Design a coastal observation form with named fields, units, sensible constraints and accessible labels.
+
+For British English IPA, debugging guidance and 28 unanswered questions, see the [Certification project 01 REVIEW](./certification-projects/build-a-survey-form/REVIEW.md).
 
 ---
 
