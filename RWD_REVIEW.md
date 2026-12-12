@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–13, Labs 01–08 and Certification Project 01 documented.
+> **Status:** In progress — Workshops 01–13, Labs 01–09 and Certification Project 01 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -45,10 +45,11 @@ For every concept, ask:
 | 20 | Book catalogue: four-column schema, consistent records, full-width footer and static count | Practiced / explained | [Lab 08](./labs/build-a-book-catalog-table/), original **13/13 (100%)** |
 | 21 | Survey form: accessible labels, input constraints, choice groups and native validation | Practiced / explained | [Certification project 01](./certification-projects/build-a-survey-form/), original **44/44** |
 | 22 | Accessible data tables: explicit column and row header scopes; merged cells for shared events | Practiced / explained | [Workshop 13](./workshops/build-a-tech-conference-schedule-table/), **14/14 steps (100%)** |
-| 23 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
-| 24 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 25 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 26 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 23 | Accessible form debugging: void syntax, label/ID association, email input and selective required constraints | Practiced / explained | [Lab 09](./labs/debug-a-donation-form/), **19/19 checks (100%)** |
+| 24 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
+| 25 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 26 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 27 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -620,6 +621,14 @@ The fixed `width` and `height` determine a 16:9 viewport but do not make the pag
 | Screen reader | /ˈskriːn ˌriː.də/ | Trình đọc màn hình |
 | Assistive technology | /əˈsɪs.tɪv tekˈnɒl.ə.dʒi/ | Công nghệ hỗ trợ |
 | Timetable | /ˈtaɪmˌteɪ.bəl/ | Thời gian biểu |
+| Donation | /dəʊˈneɪ.ʃən/ | Khoản quyên góp |
+| Label | /ˈleɪ.bəl/ | Nhãn |
+| Required | /rɪˈkwaɪəd/ | Bắt buộc |
+| Checkbox | /ˈtʃek.bɒks/ | Hộp kiểm |
+| Subscribe | /səbˈskraɪb/ | Đăng ký nhận tin |
+| Constraint validation | /kənˈstreɪnt ˌvæl.ɪˈdeɪ.ʃən/ | Kiểm tra tính hợp lệ theo ràng buộc |
+| Accessible name | /əkˈses.ə.bəl neɪm/ | Tên có khả năng tiếp cận |
+| Query string | /ˈkwɪə.ri strɪŋ/ | Chuỗi truy vấn |
 
 ## Cross-lesson self-assessment — answer independently
 
@@ -984,6 +993,41 @@ In a salinity validation table, row headers can identify monitoring stations and
 124. Design an accessible coastal-model validation table with station row headers and unit-aware column headers.
 
 For British English IPA, debugging guidance and 28 unanswered questions, see the [Workshop 13 REVIEW](./workshops/build-a-tech-conference-schedule-table/REVIEW.md).
+
+---
+
+## Part 23 — Debug a Donation Form: semantic labels and native validation
+
+**Evidence:** [Lab 09 — Debug a Donation Form](./labs/debug-a-donation-form/) passed **19/19 checks (100%)** in the learner's submission. The original complete HTML and passing screenshot were supplied. Local parsing checks the supplied conditions; the archive preserves the markup apart from trailing whitespace. The official checker and browser accessibility audit were not independently rerun.
+
+### 1. Debug source syntax, not only appearance
+
+The original inputs had invalid end tags. Input is a void element and must not have an end tag. HTML parser error recovery can hide syntax mistakes from visual inspection; correct display alone is not proof of correct source. This revisits the early debugging labs and the void media/metadata elements from the document-structure lessons.
+
+### 2. Label relationships and accessible names
+
+Four explicit labels target unique IDs fullname, email, donation and subscribe. The submitted data keys are name, email, amount and newsletter respectively. The ID is the association target; the name identifies a form-data key. The Send input is a submit button named by its value and does not require a separate label. This builds on Workshop 11 and the Survey Form certification project, making accessibility a specific independent debugging responsibility.
+
+### 3. Native input behavior and validation limits
+
+The email field uses type email instead of text. Full name, email and amount are required; the newsletter checkbox and button are not. Required is Boolean: its presence is true even if the written value is false. A valid email format does not establish ownership. The numeric amount lacks a positive range or explicit step, so zero and negative integers can be valid and the default step may reject fractional currency amounts. These are production-rule limitations rather than changes made to the exercise.
+
+### 4. Submission and engineering transfer
+
+With no method/action, a normal valid submission uses GET targeting the current document and can expose named data in a URL query. An unchecked checkbox is omitted; when checked it sends newsletter=on in this source. No payment backend is configured. Inspect FormData using fictional values without submitting. In coastal monitoring, use explicit unit-aware labels, meaningful field names and scientifically justified constraints; for example, negative water level relative to a reference datum may be legitimate. Client validation does not replace server checks or physical interpretation.
+
+### Review prompts (unanswered)
+
+125. Why is an input end tag invalid even when the field renders?
+126. How do for, ID and name serve different purposes?
+127. Which control is named by its value rather than a separate label?
+128. Which three fields are required and why is subscription optional?
+129. What does type email validate, and what does it not validate?
+130. Why might a negative integer be valid while 25.50 is invalid in this form?
+131. What values does a checked or unchecked newsletter checkbox contribute, and why should fictional data be used?
+132. Design a labeled coastal measurement form with appropriate domain constraints and explain how to verify it.
+
+For British English IPA, debugging guidance and 28 unanswered questions, see the [Lab 09 REVIEW](./labs/debug-a-donation-form/REVIEW.md).
 
 ---
 
