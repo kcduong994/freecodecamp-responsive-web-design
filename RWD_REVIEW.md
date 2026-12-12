@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–13, Labs 01–09 and Certification Project 01 documented.
+> **Status:** In progress — Workshops 01–14, Labs 01–09 and Certification Project 01 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -46,10 +46,11 @@ For every concept, ask:
 | 21 | Survey form: accessible labels, input constraints, choice groups and native validation | Practiced / explained | [Certification project 01](./certification-projects/build-a-survey-form/), original **44/44** |
 | 22 | Accessible data tables: explicit column and row header scopes; merged cells for shared events | Practiced / explained | [Workshop 13](./workshops/build-a-tech-conference-schedule-table/), **14/14 steps (100%)** |
 | 23 | Accessible form debugging: void syntax, label/ID association, email input and selective required constraints | Practiced / explained | [Lab 09](./labs/debug-a-donation-form/), **19/19 checks (100%)** |
-| 24 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
-| 25 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 26 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 27 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 24 | Accessible blog debugging with headings, landmarks, fragment links and mailto | Practiced / explained | [Workshop 14](./workshops/debug-a-coding-journey-blog-page/), **9/9 steps (100%)** |
+| 25 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
+| 26 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 27 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 28 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -1028,6 +1029,35 @@ With no method/action, a normal valid submission uses GET targeting the current 
 132. Design a labeled coastal measurement form with appropriate domain constraints and explain how to verify it.
 
 For British English IPA, debugging guidance and 28 unanswered questions, see the [Lab 09 REVIEW](./labs/debug-a-donation-form/REVIEW.md).
+
+---
+
+## Part 24 — Debug a Coding Journey Blog Page
+
+**Evidence** — The learner's Step 9 screenshot shows **9/9 steps (100%)**. The local archive removes the repeated plain-text email after the footer link and trims trailing whitespace. [Workshop 14](./workshops/debug-a-coding-journey-blog-page/)
+
+### Heading hierarchy and semantic regions
+
+The page uses one `h1` for its title and five `h2` headings for navigation, the three article titles and contact information. Four `h3` headings introduce article subsections. This builds on the curriculum outline and cat blog by making heading levels and landmarks the focus of a debugging exercise. A page-level `nav`, `main` and `footer` identify regions, while the three `article` elements group the blog entries.
+
+### Fragment links and contact
+
+Each navigation link points to a unique heading ID. In this source, `#post1`, `#post2` and `#post3` refer to the corresponding article headings. Renaming a target ID calls for updating its link at the same time. A `mailto:` link hands the address to the configured mail handler. These patterns also suit a fieldwork diary where each observation has a heading and a stable fragment link.
+
+### Verification
+
+Parse the HTML to confirm heading order, nesting, unique IDs, matching links and one visible email address. In a browser, check keyboard navigation and verify headings and landmarks in the accessibility tree. The learner's screenshot records the platform result for the submitted source. The local copy was checked structurally after the footer cleanup.
+
+### Review prompts
+
+133. Why is each article title an h2?
+134. How does an h3 identify a subsection within an article?
+135. How do landmarks and headings support different ways of navigating?
+136. What joins a fragment link to its destination?
+137. What role does the local mail handler play when opening a mailto URI?
+138. Design an outline and fragment links for three engineering field reports.
+
+Read [Workshop 14 REVIEW](./workshops/debug-a-coding-journey-blog-page/REVIEW.md) for British English IPA and 28 practice questions.
 
 ---
 

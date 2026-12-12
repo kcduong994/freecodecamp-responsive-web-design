@@ -30,10 +30,10 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 
 | Area | Progress | Notes |
 | --- | ---: | --- |
-| Workshops | **13 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**); Build a Hotel Feedback Form (**33/33**); Build a Final Exams Table (**10/10**); Build a Tech Conference Schedule Table (**14/14**) |
+| Workshops | **14 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**); Build a Hotel Feedback Form (**33/33**); Build a Final Exams Table (**10/10**); Build a Tech Conference Schedule Table (**14/14**); Debug a Coding Journey Blog Page (**9/9**) |
 | Labs | **9 completed** | Debug Camperbot's Profile Page; Debug a Pet Adoption Page; Build a Recipe Page; Build a Travel Agency Page; Build an HTML Audio and Video Player (**18/18**); Build a Video Compilation Page (completion marker; reconstructed archive); Build an Event Hub (original submission passed 28 checks; revised archive); Build a Book Catalog Table (original submission **13/13**, revised archive); Debug a Donation Form (**19/19**) |
 | Certification projects | **1 / 5** | Build a Survey Form (original submission **44/44**, revised archive) |
-| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes twenty-three practical activities |
+| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes twenty-four practical activities |
 | Final course review | Not complete | Revisit after practical work |
 | Certification exam | Not attempted | Awaiting required coursework |
 | Certificate | Not issued | Record only when earned |
@@ -65,6 +65,7 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 | 21 | Certification project | **Build a Survey Form** | Labeled native controls, required fields, numeric constraints, radio groups, checkbox values and submission | [Open](./certification-projects/build-a-survey-form/) |
 | 22 | Workshop | **Build a Tech Conference Schedule Table** | Accessible table, explicit column/row header scopes and shared cells spanning three tracks | [Open](./workshops/build-a-tech-conference-schedule-table/) |
 | 23 | Lab | **Debug a Donation Form** | Void elements, explicit label associations, email type and required constraints | [Open](./labs/debug-a-donation-form/) |
+| 24 | Workshop | **Debug a Coding Journey Blog Page** | Heading levels, semantic landmarks, fragment navigation, email link | [Open](./workshops/debug-a-coding-journey-blog-page/) |
 
 **Evidence boundaries:** the learner's freeCodeCamp screenshots confirm the activities, including Workshop 02 (**42/42**) and the **original Recipe Page submission at 100%**, plus Workshop 03 **19/19 (100%)** and the **original Travel Agency Page at 100%**, plus **Workshop 04 (9/9 steps, 100%)** and **Workshop 05 (13/13 steps, 100%)**. The archived Recipe Page and Travel Agency Page sources are **revised editions**; their edited content has not been independently re-tested in freeCodeCamp or in the learner's browser. Code-check success does not establish cross-browser compliance, accessible behavior or resource availability.
 
@@ -91,6 +92,8 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 **Workshop 13 evidence:** The learner supplied the complete HTML and final Step 14 screenshot showing **14/14 (100%)**. The archived source is unchanged; local parsing verifies the caption, four column headers, six row headers, fourteen data cells and two spans of three columns. No independent official checker retest, browser or screen-reader audit is claimed.
 
 **Lab 09 evidence:** The learner supplied the complete HTML and passing screenshot showing the final checks and Submit and continue. The original submission passed **19/19 (100%)**. The local archive retains the markup with trailing whitespace removed and passes local structural inspection against the supplied conditions. No independent official checker, live submission, browser or screen-reader audit is claimed.
+
+**Workshop 14 evidence:** The final Step 9 screenshot shows **9/9 (100%)**. The local archive removes a duplicate plain-text email address after the contact link and trims trailing whitespace. Local checks cover heading order, semantic regions, three fragment targets and the email URI.
 
 ## Repository structure
 
@@ -148,7 +151,11 @@ freecodecamp-responsive-web-design/
 │   │   ├── index.html
 │   │   ├── README.md
 │   │   └── REVIEW.md
-│   └── build-a-tech-conference-schedule-table/
+│   ├── build-a-tech-conference-schedule-table/
+│   │   ├── index.html
+│   │   ├── README.md
+│   │   └── REVIEW.md
+│   └── debug-a-coding-journey-blog-page/
 │       ├── index.html
 │       ├── README.md
 │       └── REVIEW.md
@@ -236,6 +243,7 @@ The cumulative [RWD_REVIEW.md](./RWD_REVIEW.md) links concepts across lessons, d
 | Survey Form | [HTML](./certification-projects/build-a-survey-form/index.html) | [README](./certification-projects/build-a-survey-form/README.md) | [REVIEW](./certification-projects/build-a-survey-form/REVIEW.md) |
 | Tech Conference Schedule Table | [HTML](./workshops/build-a-tech-conference-schedule-table/index.html) | [README](./workshops/build-a-tech-conference-schedule-table/README.md) | [REVIEW](./workshops/build-a-tech-conference-schedule-table/REVIEW.md) |
 | Donation Form | [HTML](./labs/debug-a-donation-form/index.html) | [README](./labs/debug-a-donation-form/README.md) | [REVIEW](./labs/debug-a-donation-form/REVIEW.md) |
+| Coding Journey Blog Page | [HTML](./workshops/debug-a-coding-journey-blog-page/index.html) | [README](./workshops/debug-a-coding-journey-blog-page/README.md) | [REVIEW](./workshops/debug-a-coding-journey-blog-page/REVIEW.md) |
 
 ## View and inspect the work
 
@@ -275,6 +283,8 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 
 **Lab 09 connection:** The donation form revisits Workshop 11 and Certification Project 01 through independent debugging. Removing invalid void-element end tags, matching label targets to input IDs, using native email validation and keeping subscription optional are distinct repairs. The amount has no positive minimum or fractional step, and the form has no configured transaction backend. See the [Lab 09 review](./labs/debug-a-donation-form/REVIEW.md).
 
+**Workshop 14 connection:** The coding journey blog combines the heading hierarchy, semantic regions and fragment links practiced in earlier workshops. The page makes three articles navigable through their heading IDs and provides a native email link. See the [Workshop 14 review](./workshops/debug-a-coding-journey-blog-page/REVIEW.md).
+
 ## Subject roadmap
 
 | Subject | Coverage | Status |
@@ -305,6 +315,7 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 | Survey form certification project | `label[for]`, unique IDs, submitted names and values, HTML constraint validation and grouped controls | Practiced in certification project 01; original **44/44**; revised archive checked locally; no backend |
 | Accessible data tables | Explicit row and column header associations, caption, logical grid and shared break cells | Practiced in Workshop 13, **14/14 steps (100%)**; assistive technology audit remains future work |
 | Accessible form debugging | Void-element syntax, four explicit label associations, email type and selective required constraints | Practiced in Lab 09, **19/19 checks (100%)**; no donation service or independent accessibility audit |
+| Accessible blog debugging | Heading hierarchy, native page landmarks, unique fragment targets and a mailto contact link | Practiced in Workshop 14, **9/9 steps (100%)** |
 | Further HTML | Complex header associations, expanded forms and wider accessibility checks | Planned |
 | CSS fundamentals | Selectors, cascade, colors, typography, box model | Planned |
 | CSS layout and responsive design | Flexbox, Grid, positioning, media queries | Planned |
