@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–12, Labs 01–08 and Certification Project 01 documented.
+> **Status:** In progress — Workshops 01–13, Labs 01–08 and Certification Project 01 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -44,10 +44,11 @@ For every concept, ask:
 | 19 | Native HTML tables: caption, row groups, header/data cells, column span and static summary | Practiced / explained | [Workshop 12](./workshops/build-a-final-exams-table/), **10/10 steps (100%)** |
 | 20 | Book catalogue: four-column schema, consistent records, full-width footer and static count | Practiced / explained | [Lab 08](./labs/build-a-book-catalog-table/), original **13/13 (100%)** |
 | 21 | Survey form: accessible labels, input constraints, choice groups and native validation | Practiced / explained | [Certification project 01](./certification-projects/build-a-survey-form/), original **44/44** |
-| 22 | Deeper accessibility, advanced tables and further form practice | Planned | Future curriculum work |
-| 23 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 24 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 25 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 22 | Accessible data tables: explicit column and row header scopes; merged cells for shared events | Practiced / explained | [Workshop 13](./workshops/build-a-tech-conference-schedule-table/), **14/14 steps (100%)** |
+| 23 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
+| 24 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 25 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 26 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -612,6 +613,13 @@ The fixed `width` and `height` determine a 16:9 viewport but do not make the pag
 | Row group | /rəʊ ɡruːp/ | Nhóm hàng |
 | Column span | /ˈkɒl.əm spæn/ | Phạm vi gộp cột |
 | Arithmetic mean | /ˌær.ɪθˈmet.ɪk miːn/ | Trung bình cộng |
+| Row header | /rəʊ ˈhed.ə/ | Ô tiêu đề hàng |
+| Column header | /ˈkɒl.əm ˈhed.ə/ | Ô tiêu đề cột |
+| Scope | /skəʊp/ | Phạm vi áp dụng |
+| Merged cell | /mɜːdʒd sel/ | Ô gộp |
+| Screen reader | /ˈskriːn ˌriː.də/ | Trình đọc màn hình |
+| Assistive technology | /əˈsɪs.tɪv tekˈnɒl.ə.dʒi/ | Công nghệ hỗ trợ |
+| Timetable | /ˈtaɪmˌteɪ.bəl/ | Thời gian biểu |
 
 ## Cross-lesson self-assessment — answer independently
 
@@ -944,9 +952,44 @@ For British English IPA, debugging guidance and 28 unanswered questions, see the
 
 ---
 
+## Part 22 — Tech Conference Schedule Table: explicit header associations and shared cells
+
+**Evidence:** [Workshop 13 — Build a Tech Conference Schedule Table](./workshops/build-a-tech-conference-schedule-table/) reached **14/14 steps (100%)** in the final screenshot. The learner supplied the complete HTML; the archive retains it unchanged. Local parsing verifies the structure, not independent freeCodeCamp checker results or assistive-technology behavior.
+
+### 1. Meaningful two-dimensional data
+
+Workshop 12 and Lab 08 introduced native table groups, captions, header cells, data cells and merged footer cells. Workshop 13 uses a caption and two dimensions of explicit header semantics: time labels are row headers, and Track A, B and C are column headers. For CSS for Beginners, the contextual pair is 10:00 AM and Track B. Using native `th` elements with `scope="row"` and `scope="col"` helps assistive technologies expose the relationships. Visual boldness alone does not provide header semantics.
+
+### 2. Actual cells versus logical positions
+
+A normal row contains one row header and three data cells. Break and Lunch Break each have one row header and one data cell with `colspan="3"`. In every row four logical column positions are occupied. The seven total rows contain ten actual header cells and fourteen actual data cells: 24 cells occupy 28 grid positions. Unlike the earlier tables, the merged cells are within `tbody`, describing common events rather than a footer summary.
+
+### 3. Accessibility and evidence
+
+A static data table is not an interactive grid; ordinary Tab navigation need not focus every cell. Use the accessibility inspector and screen-reader table-navigation commands to evaluate exposed roles and practical header associations. No specific spoken announcement is guaranteed by the markup alone. The workshop has no custom CSS and does not establish responsive behavior or WCAG conformance; complex header groups, `rowspan`, and explicit `id` / `headers` associations remain extensions.
+
+### 4. Transfer to engineering
+
+In a salinity validation table, row headers can identify monitoring stations and column headers can specify metrics and units. Use captions that state the variable and period, distinguish missing values from zeros, and merge cells only when one fact truly applies to the spanned columns. Avoid treating static markup as a calculation, data collection or simulation system.
+
+### Review prompts (unanswered)
+
+117. What different roles do the page title, main heading and caption play?
+118. How does `scope="row"` differ from `scope="col"`?
+119. Which two headers identify JavaScript Fundamentals?
+120. Why do the break rows have two actual cells but four logical columns?
+121. Calculate the actual and logical cell counts for the full table.
+122. What would an incorrect span of four do after the time header?
+123. How can DOM inspection, screen-reader testing and the curriculum checker establish different kinds of evidence?
+124. Design an accessible coastal-model validation table with station row headers and unit-aware column headers.
+
+For British English IPA, debugging guidance and 28 unanswered questions, see the [Workshop 13 REVIEW](./workshops/build-a-tech-conference-schedule-table/REVIEW.md).
+
+---
+
 ## Future topics — not yet completed
 
-- **Further HTML:** advanced table structures and header associations, more advanced forms and validation patterns, deeper navigation accessibility and other accessibility checks.
+- **Further HTML:** complex table structures with multi-level header associations, more advanced forms and validation patterns, deeper navigation accessibility and other accessibility checks.
 - **CSS basics:** rules, selectors, specificity, inheritance, cascade, color, typography and the box model.
 - **CSS layout:** dimensions, Flexbox, Grid, positioning, overflow, media queries and mobile-first design.
 - **Visual behavior:** pseudo-classes, pseudo-elements, CSS variables, transitions, transforms and animations.

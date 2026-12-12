@@ -2,7 +2,7 @@
 
 > **Curriculum:** [Responsive Web Design Certification V9](https://www.freecodecamp.org/learn/responsive-web-design-v9/)
 > **Status:** In progress
-> **Current track:** HTML → Forms and Tables
+> **Current track:** HTML → Accessibility
 > **Learning approach:** Study → Practice → Explain → Review → Advance
 
 ## Purpose
@@ -30,10 +30,10 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 
 | Area | Progress | Notes |
 | --- | ---: | --- |
-| Workshops | **12 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**); Build a Hotel Feedback Form (**33/33**); Build a Final Exams Table (**10/10**) |
+| Workshops | **13 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**); Build a Hotel Feedback Form (**33/33**); Build a Final Exams Table (**10/10**); Build a Tech Conference Schedule Table (**14/14**) |
 | Labs | **8 completed** | Debug Camperbot's Profile Page; Debug a Pet Adoption Page; Build a Recipe Page; Build a Travel Agency Page; Build an HTML Audio and Video Player (**18/18**); Build a Video Compilation Page (completion marker; reconstructed archive); Build an Event Hub (original submission passed 28 checks; revised archive); Build a Book Catalog Table (original submission **13/13**, revised archive) |
 | Certification projects | **1 / 5** | Build a Survey Form (original submission **44/44**, revised archive) |
-| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes twenty-one practical activities |
+| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes twenty-two practical activities |
 | Final course review | Not complete | Revisit after practical work |
 | Certification exam | Not attempted | Awaiting required coursework |
 | Certificate | Not issued | Record only when earned |
@@ -63,6 +63,7 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 | 19 | Workshop | **Build a Final Exams Table** | `table`, `caption`, row groups, `tr`, `th`, `td`, `colspan` and static summary data | [Open](./workshops/build-a-final-exams-table/) |
 | 20 | Lab | **Build a Book Catalog Table** | Four-column catalogue, consistent records, merged footer and static count | [Open](./labs/build-a-book-catalog-table/) |
 | 21 | Certification project | **Build a Survey Form** | Labeled native controls, required fields, numeric constraints, radio groups, checkbox values and submission | [Open](./certification-projects/build-a-survey-form/) |
+| 22 | Workshop | **Build a Tech Conference Schedule Table** | Accessible table, explicit column/row header scopes and shared cells spanning three tracks | [Open](./workshops/build-a-tech-conference-schedule-table/) |
 
 **Evidence boundaries:** the learner's freeCodeCamp screenshots confirm the activities, including Workshop 02 (**42/42**) and the **original Recipe Page submission at 100%**, plus Workshop 03 **19/19 (100%)** and the **original Travel Agency Page at 100%**, plus **Workshop 04 (9/9 steps, 100%)** and **Workshop 05 (13/13 steps, 100%)**. The archived Recipe Page and Travel Agency Page sources are **revised editions**; their edited content has not been independently re-tested in freeCodeCamp or in the learner's browser. Code-check success does not establish cross-browser compliance, accessible behavior or resource availability.
 
@@ -85,6 +86,8 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 **Lab 08 evidence:** The learner supplied full HTML and a final screenshot showing **13/13 (100%)**. The revised archive replaces all twenty placeholder cells with verified bibliographic metadata while retaining the row groups, column order and footer. The revision was structurally checked against the supplied conditions; no independent official checker retest or accessibility audit is claimed.
 
 **Certification project 01 evidence:** The learner supplied full HTML and the final passing screenshot for Build a Survey Form (**44/44**). The revised archive replaces placeholder labels and values with a coastal-engineering survey, associates all labels with controls and supplies meaningful form-data keys. The local version is structurally checked against the supplied conditions; the official checker has not been independently rerun. No survey backend, data collection or certificate issuance is claimed.
+
+**Workshop 13 evidence:** The learner supplied the complete HTML and final Step 14 screenshot showing **14/14 (100%)**. The archived source is unchanged; local parsing verifies the caption, four column headers, six row headers, fourteen data cells and two spans of three columns. No independent official checker retest, browser or screen-reader audit is claimed.
 
 ## Repository structure
 
@@ -138,7 +141,11 @@ freecodecamp-responsive-web-design/
 │   │   ├── index.html
 │   │   ├── README.md
 │   │   └── REVIEW.md
-│   └── build-a-final-exams-table/
+│   ├── build-a-final-exams-table/
+│   │   ├── index.html
+│   │   ├── README.md
+│   │   └── REVIEW.md
+│   └── build-a-tech-conference-schedule-table/
 │       ├── index.html
 │       ├── README.md
 │       └── REVIEW.md
@@ -220,6 +227,7 @@ The cumulative [RWD_REVIEW.md](./RWD_REVIEW.md) links concepts across lessons, d
 | Final Exams Table | [HTML](./workshops/build-a-final-exams-table/index.html) | [README](./workshops/build-a-final-exams-table/README.md) | [REVIEW](./workshops/build-a-final-exams-table/REVIEW.md) |
 | Book Catalog Table | [HTML](./labs/build-a-book-catalog-table/index.html) | [README](./labs/build-a-book-catalog-table/README.md) | [REVIEW](./labs/build-a-book-catalog-table/REVIEW.md) |
 | Survey Form | [HTML](./certification-projects/build-a-survey-form/index.html) | [README](./certification-projects/build-a-survey-form/README.md) | [REVIEW](./certification-projects/build-a-survey-form/REVIEW.md) |
+| Tech Conference Schedule Table | [HTML](./workshops/build-a-tech-conference-schedule-table/index.html) | [README](./workshops/build-a-tech-conference-schedule-table/README.md) | [REVIEW](./workshops/build-a-tech-conference-schedule-table/REVIEW.md) |
 
 ## View and inspect the work
 
@@ -255,6 +263,8 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 
 **Certification project 01 connection:** The survey consolidates Workshop 11 with independently specified IDs, name/email requirements, numeric boundaries, single-choice and multiple-choice controls. Inspect native validity and FormData using fictional inputs without sending them. See the [Survey Form review](./certification-projects/build-a-survey-form/REVIEW.md).
 
+**Workshop 13 connection:** The conference timetable extends Workshop 12 and Lab 08 by explicitly marking headers for both dimensions with `scope="col"` and `scope="row"`. The shared break cells span all three tracks while the time header remains separate. See the [Workshop 13 review](./workshops/build-a-tech-conference-schedule-table/REVIEW.md).
+
 ## Subject roadmap
 
 | Subject | Coverage | Status |
@@ -283,7 +293,8 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 | HTML data tables | `table`, `caption`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`, `colspan` | Practiced in Workshop 12, **10/10 steps (100%)**; arithmetic checked; no dynamic calculation |
 | Book catalogue table | Four headers, five records, one footer cell with colspan=4, static count | Practiced in Lab 08, original **13/13 (100%)**; revised archive structurally checked |
 | Survey form certification project | `label[for]`, unique IDs, submitted names and values, HTML constraint validation and grouped controls | Practiced in certification project 01; original **44/44**; revised archive checked locally; no backend |
-| Further HTML | Advanced table accessibility, expanded forms and accessibility | Planned |
+| Accessible data tables | Explicit row and column header associations, caption, logical grid and shared break cells | Practiced in Workshop 13, **14/14 steps (100%)**; assistive technology audit remains future work |
+| Further HTML | Complex header associations, expanded forms and wider accessibility checks | Planned |
 | CSS fundamentals | Selectors, cascade, colors, typography, box model | Planned |
 | CSS layout and responsive design | Flexbox, Grid, positioning, media queries | Planned |
 | Advanced CSS and projects | Interaction states, effects and certification projects | Planned |
