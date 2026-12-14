@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–14, Labs 01–09 and Certification Project 01 documented.
+> **Status:** In progress — Workshops 01–15, Labs 01–09 and Certification Project 01 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -47,10 +47,11 @@ For every concept, ask:
 | 22 | Accessible data tables: explicit column and row header scopes; merged cells for shared events | Practiced / explained | [Workshop 13](./workshops/build-a-tech-conference-schedule-table/), **14/14 steps (100%)** |
 | 23 | Accessible form debugging: void syntax, label/ID association, email input and selective required constraints | Practiced / explained | [Lab 09](./labs/debug-a-donation-form/), **19/19 checks (100%)** |
 | 24 | Accessible blog debugging with headings, landmarks, fragment links and mailto | Practiced / explained | [Workshop 14](./workshops/debug-a-coding-journey-blog-page/), **9/9 steps (100%)** |
-| 25 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
-| 26 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 27 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 28 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 25 | Native audio controls and accessible slider naming through ID references | Practiced / explained | [Workshop 15](./workshops/build-an-accessible-audio-controller/), **7/7 steps (100%)** |
+| 26 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
+| 27 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 28 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 29 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -1058,6 +1059,35 @@ Parse the HTML to confirm heading order, nesting, unique IDs, matching links and
 138. Design an outline and fragment links for three engineering field reports.
 
 Read [Workshop 14 REVIEW](./workshops/debug-a-coding-journey-blog-page/REVIEW.md) for British English IPA and 28 practice questions.
+
+---
+
+## Part 25 — Build an Accessible Audio Controller
+
+**Evidence** — The learner's final Step 7 screenshot shows **7/7 steps (100%)**. The local version preserves the submitted HTML. [Workshop 15](./workshops/build-an-accessible-audio-controller/)
+
+### Native control semantics
+
+Play and Mute are native buttons, named by their visible text. The native range input provides slider semantics and keyboard interaction. The interval is 0–100, the initial value is 50 and the default step is 1. The exercise demonstrates the control markup. Actual playback and muting would require connecting the controls to an audio source.
+
+### Name and description
+
+The two references in `aria-labelledby="volume-label volume-description"` resolve to visible spans. Their text contributes to the slider's accessible name in reference order. Here the expected name is **Volume Adjust the sound level**. A separate `aria-describedby` association can expose supplementary instructions as an accessible description when the design calls for that distinction. [W3C WAI guidance](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)
+
+### Verification and application
+
+Check the unique IDs and the matching references in the source. In the browser, navigate by Tab, adjust the slider by keyboard and inspect its role, name and value in the accessibility tree. The same structure can support controls for simulation time or map opacity with labels and ranges appropriate to the task.
+
+### Review prompts
+
+139. Which text supplies the names of the two buttons?
+140. What name is computed for the range input and in which order?
+141. How does an accessible description differ from its name?
+142. What are the range bounds, default step and initial value?
+143. Which parts of this exercise would still need application logic for playback?
+144. Specify a native slider for a coastal model and explain how you would test it.
+
+Read the [Workshop 15 review](./workshops/build-an-accessible-audio-controller/REVIEW.md) for IPA, debugging guidance and 28 practice questions.
 
 ---
 
