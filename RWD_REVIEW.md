@@ -29,11 +29,11 @@ For every concept, ask:
 
 | Lộ trình đọc | Kết quả cần đạt | Bài thực hành tham chiếu |
 | --- | --- | --- |
-| [Chương 1](#chuong-1) · Cấu trúc HTML, DOM và tài nguyên | Viết được trang hoàn chỉnh và giải thích vì sao Preview có thể vẫn hiện mã sai | [Curriculum Outline](./workshops/build-a-curriculum-outline/) · [Camperbot](./labs/debug-camperbots-profile-page/) |
-| [Chương 2](#chuong-2) · Ngữ nghĩa, văn bản và liên kết | Chọn thẻ theo ý nghĩa, xây heading và điều hướng | [Cat Blog](./workshops/build-a-cat-blog-page/) · [Coding Journey](./workshops/debug-a-coding-journey-blog-page/) |
-| [Chương 3](#chuong-3) · Hình ảnh, SVG, media và iframe | Biết tài nguyên nào tải, mục đích của từng văn bản tương đương | [Movie Review](./labs/design-a-movie-review-page/) · [Multimedia Player](./labs/build-a-multimedia-player/) |
-| [Chương 4](#chuong-4) · Biểu mẫu và bảng dữ liệu | Suy ra dữ liệu gửi, kiểm tra ràng buộc và đọc đúng hàng/cột | [Survey Form](./certification-projects/build-a-survey-form/) · [Tech Conference](./workshops/build-a-tech-conference-schedule-table/) |
-| [Chương 5](#chuong-5) · Khả năng tiếp cận và quy trình kiểm chứng | Giải thích tên, vai trò, giá trị và cách thử bằng bàn phím | [Accessible Audio Controller](./workshops/build-an-accessible-audio-controller/) · [Checkout](./labs/build-a-checkout-page/) |
+| [Chương 1](#chuong-1) · Cấu trúc HTML, DOM và tài nguyên | Viết được trang hoàn chỉnh và giải thích vì sao Preview có thể vẫn hiện mã sai | [Curriculum Outline](./html/workshops/build-a-curriculum-outline/) · [Camperbot](./html/labs/debug-camperbots-profile-page/) |
+| [Chương 2](#chuong-2) · Ngữ nghĩa, văn bản và liên kết | Chọn thẻ theo ý nghĩa, xây heading và điều hướng | [Cat Blog](./html/workshops/build-a-cat-blog-page/) · [Coding Journey](./html/workshops/debug-a-coding-journey-blog-page/) |
+| [Chương 3](#chuong-3) · Hình ảnh, SVG, media và iframe | Biết tài nguyên nào tải, mục đích của từng văn bản tương đương | [Movie Review](./html/labs/design-a-movie-review-page/) · [Multimedia Player](./html/labs/build-a-multimedia-player/) |
+| [Chương 4](#chuong-4) · Biểu mẫu và bảng dữ liệu | Suy ra dữ liệu gửi, kiểm tra ràng buộc và đọc đúng hàng/cột | [Survey Form](./html/certification-projects/build-a-survey-form/) · [Tech Conference](./html/workshops/build-a-tech-conference-schedule-table/) |
+| [Chương 5](#chuong-5) · Khả năng tiếp cận và quy trình kiểm chứng | Giải thích tên, vai trò, giá trị và cách thử bằng bàn phím | [Accessible Audio Controller](./html/workshops/build-an-accessible-audio-controller/) · [Checkout](./html/labs/build-a-checkout-page/) |
 | [Part 29](#computers-review) · Computers | Làm chủ tệp, đường dẫn, trình duyệt, tìm kiếm và công cụ | [Tài liệu đầy đủ 16 bước](./computers/computer-basics/REVIEW.md) |
 | [Bài tự kiểm trước CSS](#bai-tu-kiem) | Sửa được một trang HTML có lỗi và kiểm chứng stylesheet đầu tiên | Tình huống tổng hợp và đáp án ở cuối sách |
 
@@ -245,34 +245,34 @@ Có thể tổ chức nguyên tắc tiếp cận theo **POUR**: *Perceivable* (c
 
 | Part | Subject | Status | Evidence |
 | --- | --- | --- | --- |
-| 01 | HTML elements, headings and paragraphs | Practiced / explained | [Workshop 01](./workshops/build-a-curriculum-outline/) |
-| 02 | Debugging element names and closing syntax | Practiced / explained | [Lab 01](./labs/debug-camperbots-profile-page/) |
-| 03 | Images, anchor links and attributes | Practiced / explained | [Lab 02](./labs/debug-pet-adoption-page/) |
-| 04 | Document structure, semantic sections, lists, figures, captions and metadata | Practiced / explained | [Workshop 02](./workshops/build-a-cat-photo-app/), **42/42 steps** |
-| 05 | Recipe page: independent user stories, `head`/`body`, ingredient and procedure lists, image behavior | Practiced / explained | [Lab 03](./labs/build-a-recipe-page/), original submission **100%** |
-| 06 | Generic `div` containers, repeated classes, unique IDs and grouped buttons | Practiced / explained | [Workshop 03](./workshops/build-a-bookstore-page/), **19/19 steps** |
-| 07 | Travel agency: description metadata, package links and image/caption nesting | Practiced / explained | [Lab 04](./labs/build-a-travel-agency-page/), original submission **100%** |
-| 08 | HTML audio: native browser controls, Boolean attributes, remote MP3 resources and repeating playback | Practiced / explained | [Workshop 04](./workshops/build-an-html-music-player/), **9/9** steps |
-| 09 | HTML video: one media element, four alternate sources, MIME hints, poster, muted state and display width | Practiced / explained | [Workshop 05](./workshops/build-an-html-video-player/), **13/13** steps |
-| 10 | Combined HTML audio/video: two semantic sections, direct MP4 source, audio URL and resource-loading evidence | Practiced / explained | [Lab 05](./labs/build-an-html-audio-and-video-player/), original submission **18/18 (100%)** |
-| 11 | Inline SVG heart: `svg`, `path`, `d`, 24×24 `viewBox`, and red `fill` | Practised / explained | [Workshop 06](./workshops/build-a-heart-icon/), **6/6 (100%)** |
-| 12 | Iframe video embedding: browsing contexts, `/embed/` URLs, permission policy, referrer policy, fullscreen | Practised / explained | [Workshop 07](./workshops/build-a-video-display-using-iframe/), **7/7 steps** |
-| 13 | Video compilation: direct child relationships, three ordered `h2` → `p` → `iframe` sections, iframe titles and embed URLs | Practised / explained | [Lab 06](./labs/build-a-video-compilation-page/), completion marker; archived HTML reconstructed |
-| 14 | Description lists: `dl`, `dt`, `dd`, paired term/description semantics and browser defaults | Practiced / explained | [Workshop 08](./workshops/build-a-list-of-major-web-browsers/), **7/7 steps (100%)** |
-| 15 | Semantic quotations: `q`, `blockquote`, `cite` attribute vs element, section hierarchy | Practiced / explained | [Workshop 09](./workshops/build-quincys-job-tips-page/), learner-reported complete |
-| 16 | Semantic blog: landmarks, articles, fragment navigation and contact links | Practiced / explained | [Workshop 10](./workshops/build-a-cat-blog-page/), **19/19 steps (100%)** |
-| 17 | Event hub: semantic landmarks, two fragment links, four articles and image alternatives | Practiced / explained | [Lab 07](./labs/build-an-event-hub/), original submission passed 28 checks; revised archive |
-| 18 | Native HTML forms: labels, control groups, constraints, default values and POST | Practiced / explained | [Workshop 11](./workshops/build-a-hotel-feedback-form/), **33/33 steps (100%)** |
-| 19 | Native HTML tables: caption, row groups, header/data cells, column span and static summary | Practiced / explained | [Workshop 12](./workshops/build-a-final-exams-table/), **10/10 steps (100%)** |
-| 20 | Book catalogue: four-column schema, consistent records, full-width footer and static count | Practiced / explained | [Lab 08](./labs/build-a-book-catalog-table/), original **13/13 (100%)** |
-| 21 | Survey form: accessible labels, input constraints, choice groups and native validation | Practiced / explained | [Certification project 01](./certification-projects/build-a-survey-form/), original **44/44** |
-| 22 | Accessible data tables: explicit column and row header scopes; merged cells for shared events | Practiced / explained | [Workshop 13](./workshops/build-a-tech-conference-schedule-table/), **14/14 steps (100%)** |
-| 23 | Accessible form debugging: void syntax, label/ID association, email input and selective required constraints | Practiced / explained | [Lab 09](./labs/debug-a-donation-form/), **19/19 checks (100%)** |
-| 24 | Accessible blog debugging with headings, landmarks, fragment links and mailto | Practiced / explained | [Workshop 14](./workshops/debug-a-coding-journey-blog-page/), **9/9 steps (100%)** |
-| 25 | Native audio controls and accessible slider naming through ID references | Practiced / explained | [Workshop 15](./workshops/build-an-accessible-audio-controller/), **7/7 steps (100%)** |
-| 26 | Checkout semantics, required state, accessible form instructions and native validation | Practiced / explained | [Lab 10](./labs/build-a-checkout-page/), 18 local source checks passed |
-| 27 | Movie review landmarks, poster alternatives, decorative stars and cast credits | Practiced / explained | [Lab 11](./labs/design-a-movie-review-page/), **15/15 checks** |
-| 28 | Native multimedia, accessible playback labels, WebVTT and notes | Practiced / explained | [Lab 12](./labs/build-a-multimedia-player/), **27/27 checks** |
+| 01 | HTML elements, headings and paragraphs | Practiced / explained | [Workshop 01](./html/workshops/build-a-curriculum-outline/) |
+| 02 | Debugging element names and closing syntax | Practiced / explained | [Lab 01](./html/labs/debug-camperbots-profile-page/) |
+| 03 | Images, anchor links and attributes | Practiced / explained | [Lab 02](./html/labs/debug-pet-adoption-page/) |
+| 04 | Document structure, semantic sections, lists, figures, captions and metadata | Practiced / explained | [Workshop 02](./html/workshops/build-a-cat-photo-app/), **42/42 steps** |
+| 05 | Recipe page: independent user stories, `head`/`body`, ingredient and procedure lists, image behavior | Practiced / explained | [Lab 03](./html/labs/build-a-recipe-page/), original submission **100%** |
+| 06 | Generic `div` containers, repeated classes, unique IDs and grouped buttons | Practiced / explained | [Workshop 03](./html/workshops/build-a-bookstore-page/), **19/19 steps** |
+| 07 | Travel agency: description metadata, package links and image/caption nesting | Practiced / explained | [Lab 04](./html/labs/build-a-travel-agency-page/), original submission **100%** |
+| 08 | HTML audio: native browser controls, Boolean attributes, remote MP3 resources and repeating playback | Practiced / explained | [Workshop 04](./html/workshops/build-an-html-music-player/), **9/9** steps |
+| 09 | HTML video: one media element, four alternate sources, MIME hints, poster, muted state and display width | Practiced / explained | [Workshop 05](./html/workshops/build-an-html-video-player/), **13/13** steps |
+| 10 | Combined HTML audio/video: two semantic sections, direct MP4 source, audio URL and resource-loading evidence | Practiced / explained | [Lab 05](./html/labs/build-an-html-audio-and-video-player/), original submission **18/18 (100%)** |
+| 11 | Inline SVG heart: `svg`, `path`, `d`, 24×24 `viewBox`, and red `fill` | Practised / explained | [Workshop 06](./html/workshops/build-a-heart-icon/), **6/6 (100%)** |
+| 12 | Iframe video embedding: browsing contexts, `/embed/` URLs, permission policy, referrer policy, fullscreen | Practised / explained | [Workshop 07](./html/workshops/build-a-video-display-using-iframe/), **7/7 steps** |
+| 13 | Video compilation: direct child relationships, three ordered `h2` → `p` → `iframe` sections, iframe titles and embed URLs | Practised / explained | [Lab 06](./html/labs/build-a-video-compilation-page/), completion marker; archived HTML reconstructed |
+| 14 | Description lists: `dl`, `dt`, `dd`, paired term/description semantics and browser defaults | Practiced / explained | [Workshop 08](./html/workshops/build-a-list-of-major-web-browsers/), **7/7 steps (100%)** |
+| 15 | Semantic quotations: `q`, `blockquote`, `cite` attribute vs element, section hierarchy | Practiced / explained | [Workshop 09](./html/workshops/build-quincys-job-tips-page/), learner-reported complete |
+| 16 | Semantic blog: landmarks, articles, fragment navigation and contact links | Practiced / explained | [Workshop 10](./html/workshops/build-a-cat-blog-page/), **19/19 steps (100%)** |
+| 17 | Event hub: semantic landmarks, two fragment links, four articles and image alternatives | Practiced / explained | [Lab 07](./html/labs/build-an-event-hub/), original submission passed 28 checks; revised archive |
+| 18 | Native HTML forms: labels, control groups, constraints, default values and POST | Practiced / explained | [Workshop 11](./html/workshops/build-a-hotel-feedback-form/), **33/33 steps (100%)** |
+| 19 | Native HTML tables: caption, row groups, header/data cells, column span and static summary | Practiced / explained | [Workshop 12](./html/workshops/build-a-final-exams-table/), **10/10 steps (100%)** |
+| 20 | Book catalogue: four-column schema, consistent records, full-width footer and static count | Practiced / explained | [Lab 08](./html/labs/build-a-book-catalog-table/), original **13/13 (100%)** |
+| 21 | Survey form: accessible labels, input constraints, choice groups and native validation | Practiced / explained | [Certification project 01](./html/certification-projects/build-a-survey-form/), original **44/44** |
+| 22 | Accessible data tables: explicit column and row header scopes; merged cells for shared events | Practiced / explained | [Workshop 13](./html/workshops/build-a-tech-conference-schedule-table/), **14/14 steps (100%)** |
+| 23 | Accessible form debugging: void syntax, label/ID association, email input and selective required constraints | Practiced / explained | [Lab 09](./html/labs/debug-a-donation-form/), **19/19 checks (100%)** |
+| 24 | Accessible blog debugging with headings, landmarks, fragment links and mailto | Practiced / explained | [Workshop 14](./html/workshops/debug-a-coding-journey-blog-page/), **9/9 steps (100%)** |
+| 25 | Native audio controls and accessible slider naming through ID references | Practiced / explained | [Workshop 15](./html/workshops/build-an-accessible-audio-controller/), **7/7 steps (100%)** |
+| 26 | Checkout semantics, required state, accessible form instructions and native validation | Practiced / explained | [Lab 10](./html/labs/build-a-checkout-page/), 18 local source checks passed |
+| 27 | Movie review landmarks, poster alternatives, decorative stars and cast credits | Practiced / explained | [Lab 11](./html/labs/design-a-movie-review-page/), **15/15 checks** |
+| 28 | Native multimedia, accessible playback labels, WebVTT and notes | Practiced / explained | [Lab 12](./html/labs/build-a-multimedia-player/), **27/27 checks** |
 | 29 | Computers / Computer Basics | Theory review and self-practice | [Course map and review](./computers/computer-basics/README.md) |
 | 30 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
 | 31 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
@@ -356,7 +356,7 @@ An `img` is a **void element**, having no content children or closing `</img>` t
 
 ## Part 04 — Complete HTML documents, semantic sections, lists and captions
 
-**Evidence:** [Workshop 02 — Build a Cat Photo App](./workshops/build-a-cat-photo-app/) completed **42/42** steps. Unlike the older archived fragments, the complete document shell was included in this workshop's submitted source.
+**Evidence:** [Workshop 02 — Build a Cat Photo App](./html/workshops/build-a-cat-photo-app/) completed **42/42** steps. Unlike the older archived fragments, the complete document shell was included in this workshop's submitted source.
 
 ### 1. HTML skeleton and metadata
 
@@ -423,7 +423,7 @@ The learner's screenshots showed **42/42** accepted steps and a page Preview wit
 
 ## Part 05 — Independent Recipe Page Lab: structure, sequence and real image loading
 
-**Evidence:** [Lab 03 — Build a Recipe Page](./labs/build-a-recipe-page/) was accepted by freeCodeCamp at **100%** using the learner's original Fish Recipe code. The learner also supplied a Preview showing a broken image despite passing the tests. The archived `index.html` is a **lightly polished local edition**, and that revised edition has **not** been independently re-submitted to freeCodeCamp.
+**Evidence:** [Lab 03 — Build a Recipe Page](./html/labs/build-a-recipe-page/) was accepted by freeCodeCamp at **100%** using the learner's original Fish Recipe code. The learner also supplied a Preview showing a broken image despite passing the tests. The archived `index.html` is a **lightly polished local edition**, and that revised edition has **not** been independently re-submitted to freeCodeCamp.
 
 ### 1. From a user story to actual HTML
 
@@ -472,7 +472,7 @@ The `li` items are children of their associated list container, not independent 
 
 The original solution included `<img src="abcd.com/fish.jpg" alt="that is fish">` and still passed the exercise checks. The screenshot showed a **broken image icon** and displayed the alternative text. Without a scheme and valid available local file, `abcd.com/fish.jpg` is a relative path; the browser cannot be assumed to retrieve a photo from the domain `abcd.com`.
 
-The locally polished archive uses an externally hosted Wikimedia Commons fish photo and more descriptive `alt` text. Its source/licensing information is recorded in [Lab 03 README](./labs/build-a-recipe-page/README.md). Whether the image is retrievable on the learner's browser must be verified separately.
+The locally polished archive uses an externally hosted Wikimedia Commons fish photo and more descriptive `alt` text. Its source/licensing information is recorded in [Lab 03 README](./html/labs/build-a-recipe-page/README.md). Whether the image is retrievable on the learner's browser must be verified separately.
 
 **Practical distinction:**
 
@@ -500,7 +500,7 @@ Without custom CSS, the browser's default styles already present `h1`/`h2`, bull
 
 ## Part 06 — Bookstore Workshop: `div`, `class`, `id`, grouping and buttons
 
-**Evidence:** [Workshop 03 — Build a Bookstore Page](./workshops/build-a-bookstore-page/) was accepted by freeCodeCamp at **19/19 steps (100%)**, according to the learner's final screenshot. The archived `index.html` preserves the learner's source content and structure, with only whitespace normalization.
+**Evidence:** [Workshop 03 — Build a Bookstore Page](./html/workshops/build-a-bookstore-page/) was accepted by freeCodeCamp at **19/19 steps (100%)**, according to the learner's final screenshot. The archived `index.html` preserves the learner's source content and structure, with only whitespace normalization.
 
 ### 1. The next structural idea: grouping beyond headings and lists
 
@@ -542,13 +542,13 @@ A native `button` is keyboard-focusable and has an accessible text label by defa
 
 **Checks still needed outside freeCodeCamp:** independent browser re-open, keyboard Tab order, responsive inspection and accessibility audit. A passing 19/19 screenshot is evidence for this workshop's acceptance tests only.
 
-For British English IPA, detailed diagnostic examples and 20 unanswered questions, see [Workshop 03 REVIEW](./workshops/build-a-bookstore-page/REVIEW.md).
+For British English IPA, detailed diagnostic examples and 20 unanswered questions, see [Workshop 03 REVIEW](./html/workshops/build-a-bookstore-page/REVIEW.md).
 
 ---
 
 ## Part 07 — Travel Agency Lab: metadata, package links and linked figures
 
-**Evidence:** The learner's **original** [Lab 04 — Build a Travel Agency Page](./labs/build-a-travel-agency-page/) passed the freeCodeCamp checker at **100%**, while the Preview showed broken images because the three `img` elements used empty `src` values. The repository archives a **polished version** with source improvements and three working freeCodeCamp CDN URLs; it has **not** been re-submitted to freeCodeCamp.
+**Evidence:** The learner's **original** [Lab 04 — Build a Travel Agency Page](./html/labs/build-a-travel-agency-page/) passed the freeCodeCamp checker at **100%**, while the Preview showed broken images because the three `img` elements used empty `src` values. The repository archives a **polished version** with source improvements and three working freeCodeCamp CDN URLs; it has **not** been re-submitted to freeCodeCamp.
 
 ### 1. New metadata: page description and character encoding serve different roles
 
@@ -584,13 +584,13 @@ The screenshot establishes the original lab's **100% checker result**, not worki
 - **Workshop 03:** a generic `div` is neutral grouping; `figure` and `ul` express more specific meaning.
 - **Future work:** richer accessible link naming, keyboard review, verified image availability, responsive image sizing, actual itinerary navigation and booking interactions remain extensions.
 
-For British English IPA, eight diagnostic cases and 24 unanswered questions, see [Lab 04 REVIEW](./labs/build-a-travel-agency-page/REVIEW.md).
+For British English IPA, eight diagnostic cases and 24 unanswered questions, see [Lab 04 REVIEW](./html/labs/build-a-travel-agency-page/REVIEW.md).
 
 ---
 
 ## Part 08 — HTML Music Player Workshop: native audio and playback controls
 
-**Evidence:** [Workshop 04 — Build an HTML Music Player](./workshops/build-an-html-music-player/) completed **9/9 steps (100%)** in the learner's final screenshot. Its [index.html](./workshops/build-an-html-music-player/index.html) is preserved from the learner's supplied final source, not rewritten as an invented production player.
+**Evidence:** [Workshop 04 — Build an HTML Music Player](./html/workshops/build-an-html-music-player/) completed **9/9 steps (100%)** in the learner's final screenshot. Its [index.html](./html/workshops/build-an-html-music-player/index.html) is preserved from the learner's supplied final source, not rewritten as an invented production player.
 
 ### 1. Audio as a first-class HTML element
 
@@ -628,13 +628,13 @@ The three MP3s are hosted on freeCodeCamp's CDN and are **not** copied into this
 
 The source retains `meta charset="UTF-8"`, `meta name="viewport" content="width=device-width, initial-scale=1.0"`, the document `title` *Working with the HTML Audio Element*, and `html lang="en"`. Viewport metadata supports mobile viewport handling; it does not itself create a responsive CSS design. The document `title` and the visible `h1` can legitimately differ.
 
-**Connections:** `h1`/`h2`/`p` hierarchy (Workshop 01), complete HTML boilerplate (Workshop 02), external `src` resources (Lab 02 and Lab 04), and native control versus missing application logic (Workshop 03). [Workshop 04 REVIEW](./workshops/build-an-html-music-player/REVIEW.md) contains debugging cases, British English IPA and **26 unanswered questions**.
+**Connections:** `h1`/`h2`/`p` hierarchy (Workshop 01), complete HTML boilerplate (Workshop 02), external `src` resources (Lab 02 and Lab 04), and native control versus missing application logic (Workshop 03). [Workshop 04 REVIEW](./html/workshops/build-an-html-music-player/REVIEW.md) contains debugging cases, British English IPA and **26 unanswered questions**.
 
 ---
 
 ## Part 09 — HTML Video Player Workshop: source alternatives and browser playback
 
-**Evidence:** [Workshop 05 — Build an HTML Video Player](./workshops/build-an-html-video-player/) passed the learner's final freeCodeCamp screenshot at **Step 13, 13/13 (100%)**. The archived [index.html](./workshops/build-an-html-video-player/index.html) reproduces the learner's video block and reconstructs the opening HTML5 scaffold from the lesson screenshots.
+**Evidence:** [Workshop 05 — Build an HTML Video Player](./html/workshops/build-an-html-video-player/) passed the learner's final freeCodeCamp screenshot at **Step 13, 13/13 (100%)**. The archived [index.html](./html/workshops/build-an-html-video-player/index.html) reproduces the learner's video block and reconstructs the opening HTML5 scaffold from the lesson screenshots.
 
 ### 1. Video player versus alternative source candidates
 
@@ -677,7 +677,7 @@ To debug a blank player or failed playback, inspect the HTML tree, selected medi
 
 **Accessibility extension, not completed exercise:** consider captions via a timed-text resource and `<track>`, a transcript and actual keyboard testing. `h1` and `poster` are not substitutes for video captions. Network availability, cross-browser compatibility and complete accessibility require independent checks.
 
-For British English pronunciation, 30 independent review questions, code comparisons and troubleshooting, see [Workshop 05 REVIEW](./workshops/build-an-html-video-player/REVIEW.md).
+For British English pronunciation, 30 independent review questions, code comparisons and troubleshooting, see [Workshop 05 REVIEW](./html/workshops/build-an-html-video-player/REVIEW.md).
 
 ---
 
@@ -719,7 +719,7 @@ A relative audio path such as `whatisthemapmethod.mp3` is valid HTML syntax but 
 
 **Manual check:** inspect Elements for nesting and Network for response status/type; try playing, pausing and reaching the track's end; inspect keyboard usability and distinguish the structural checker result from live behavior. For accessibility beyond this lab, investigate captions, transcripts and responsive layout. Those are extensions, **not** evidenced as completed here.
 
-See [Lab 05 REVIEW](./labs/build-an-html-audio-and-video-player/REVIEW.md) for bilingual technical vocabulary, diagnostic examples and 28 self-assessment questions.
+See [Lab 05 REVIEW](./html/labs/build-an-html-audio-and-video-player/REVIEW.md) for bilingual technical vocabulary, diagnostic examples and 28 self-assessment questions.
 
 ---
 
@@ -737,13 +737,13 @@ This SVG is part of the HTML document, not an externally downloaded image. Its v
 
 ### Relating this to previous lessons
 
-Unlike `<img src="...">`, the SVG path does not require an image URL. Unlike the `<video>` and `<audio>` resources, it is vector drawing data rather than playable media. `fill` is a presentation property, distinct from the link `href` and media `src` attributes. See [Workshop 06 REVIEW](./workshops/build-a-heart-icon/REVIEW.md) for examples, pronunciation and self-assessment questions.
+Unlike `<img src="...">`, the SVG path does not require an image URL. Unlike the `<video>` and `<audio>` resources, it is vector drawing data rather than playable media. `fill` is a presentation property, distinct from the link `href` and media `src` attributes. See [Workshop 06 REVIEW](./html/workshops/build-a-heart-icon/REVIEW.md) for examples, pronunciation and self-assessment questions.
 
 ---
 
 ## Part 12 — Third-party video embedding with iframe
 
-[Workshop 07 — Build a Video Display Using iframe](./workshops/build-a-video-display-using-iframe/) introduces the distinction between embedding another web **document** and loading a media **file**. The learner's final code uses a 560×315 `iframe` and YouTube's `/embed/I0_951_MPE0` endpoint; the surrounding page has its own title and `h1`.
+[Workshop 07 — Build a Video Display Using iframe](./html/workshops/build-a-video-display-using-iframe/) introduces the distinction between embedding another web **document** and loading a media **file**. The learner's final code uses a 560×315 `iframe` and YouTube's `/embed/I0_951_MPE0` endpoint; the surrounding page has its own title and `h1`.
 
 | Earlier source constructs | Workshop 07 distinction |
 | --- | --- |
@@ -930,13 +930,13 @@ The fixed `width` and `height` determine a 16:9 viewport but do not make the pag
 68. **Evaluate:** What does the Workshop 08 7/7 screenshot prove, and what remains unverified?
 69. **Debug:** How would you inspect the parsed DOM when a `dt` or `dd` closing tag is misplaced?
 
-Answers are intentionally not supplied. Exercise-specific questions are preserved in each activity's `REVIEW.md`, including [Lab 03 REVIEW](./labs/build-a-recipe-page/REVIEW.md), [Workshop 03 REVIEW](./workshops/build-a-bookstore-page/REVIEW.md), [Lab 04 REVIEW](./labs/build-a-travel-agency-page/REVIEW.md), [Workshop 04 REVIEW](./workshops/build-an-html-music-player/REVIEW.md) and [Workshop 05 REVIEW](./workshops/build-an-html-video-player/REVIEW.md), plus [Workshop 06 REVIEW](./workshops/build-a-heart-icon/REVIEW.md) and [Workshop 07 REVIEW](./workshops/build-a-video-display-using-iframe/REVIEW.md).
+Answers are intentionally not supplied. Exercise-specific questions are preserved in each activity's `REVIEW.md`, including [Lab 03 REVIEW](./html/labs/build-a-recipe-page/REVIEW.md), [Workshop 03 REVIEW](./html/workshops/build-a-bookstore-page/REVIEW.md), [Lab 04 REVIEW](./html/labs/build-a-travel-agency-page/REVIEW.md), [Workshop 04 REVIEW](./html/workshops/build-an-html-music-player/REVIEW.md) and [Workshop 05 REVIEW](./html/workshops/build-an-html-video-player/REVIEW.md), plus [Workshop 06 REVIEW](./html/workshops/build-a-heart-icon/REVIEW.md) and [Workshop 07 REVIEW](./html/workshops/build-a-video-display-using-iframe/REVIEW.md).
 
 ---
 
 ## Part 13 — Video Compilation Lab: `main`, ordered sections and accessible embeds
 
-**Evidence:** The learner's curriculum screenshot marks [Lab 06 — Build a Video Compilation Page](./labs/build-a-video-compilation-page/) completed. Because the original submitted HTML was not supplied, the source in this repository is a **reconstructed example**, not a claim that the archived file itself passed all 20 freeCodeCamp checks.
+**Evidence:** The learner's curriculum screenshot marks [Lab 06 — Build a Video Compilation Page](./html/labs/build-a-video-compilation-page/) completed. Because the original submitted HTML was not supplied, the source in this repository is a **reconstructed example**, not a claim that the archived file itself passed all 20 freeCodeCamp checks.
 
 ### 1. Direct-child relationships are part of the acceptance contract
 
@@ -954,7 +954,7 @@ The example adds `loading="lazy"`, `referrerpolicy` and `allowfullscreen` as opt
 
 The 20 user stories verify document structure, content ordering, iframe URLs and metadata. Even if the source checker passes, embedded players may still fail because of network restrictions, permissions, third-party cookies, regional availability or provider settings. Fixed dimensions such as `width="560" height="315"` may overflow narrow viewports until responsive CSS is introduced in later units.
 
-**Evidence discipline:** the dashboard completion marker confirms the learning activity was recorded as complete. It does not reveal the exact HTML originally submitted. This locally reconstructed example must be treated separately from that evidence. The [Lab 06 REVIEW](./labs/build-a-video-compilation-page/REVIEW.md) supplies British English IPA, failure cases and twenty unanswered questions.
+**Evidence discipline:** the dashboard completion marker confirms the learning activity was recorded as complete. It does not reveal the exact HTML originally submitted. This locally reconstructed example must be treated separately from that evidence. The [Lab 06 REVIEW](./html/labs/build-a-video-compilation-page/REVIEW.md) supplies British English IPA, failure cases and twenty unanswered questions.
 
 ---
 
@@ -972,13 +972,13 @@ The page contains a single `dl`, holding five ordered term-and-description pairs
 
 **Engineering transfer:** A description list may also associate coastal station abbreviations with definitions or measured parameter names with values and units; if used in a scientific interface, accuracy and provenance remain separate obligations.
 
-Review British English pronunciation, debugging checks and 24 unanswered practice questions in [Workshop 08 REVIEW](./workshops/build-a-list-of-major-web-browsers/REVIEW.md).
+Review British English pronunciation, debugging checks and 24 unanswered practice questions in [Workshop 08 REVIEW](./html/workshops/build-a-list-of-major-web-browsers/REVIEW.md).
 
 ---
 
 ## Part 15 — Quincy’s Job Tips: semantic quotations and citations
 
-**Evidence:** The learner supplied a complete final HTML document for [Workshop 09 — Build Quincy's Job Tips Page](./workshops/build-quincys-job-tips-page/) and reported completing the exercise. No final checker screenshot, exact step count or independent browser audit is available for this archive.
+**Evidence:** The learner supplied a complete final HTML document for [Workshop 09 — Build Quincy's Job Tips Page](./html/workshops/build-quincys-job-tips-page/) and reported completing the exercise. No final checker screenshot, exact step count or independent browser audit is available for this archive.
 
 ### Inline and block quotations
 
@@ -1001,13 +1001,13 @@ The `body` contains the learner's `h1`, introductory `p`, and `main`, in that or
 74. How does a quoted `blockquote` containing four `p` elements differ from four separate quotations?
 75. What can a freeCodeCamp code check prove about HTML structure, and what can it not prove about quotation accuracy, accessibility or copyright?
 
-For detailed British English IPA, debugging examples and 20 independent self-assessment questions, see [Workshop 09 REVIEW](./workshops/build-quincys-job-tips-page/REVIEW.md).
+For detailed British English IPA, debugging examples and 20 independent self-assessment questions, see [Workshop 09 REVIEW](./html/workshops/build-quincys-job-tips-page/REVIEW.md).
 
 ---
 
 ## Part 16 — Cat Blog Page: semantic landmarks, articles and internal navigation
 
-**Evidence:** [Workshop 10 — Build a Cat Blog Page](./workshops/build-a-cat-blog-page/) passed **19/19 steps (100%)** in the learner's final screenshots. The archived HTML retains the supplied source, including placeholder posts and fictional contact values. No independent freeCodeCamp retest or browser accessibility audit is claimed.
+**Evidence:** [Workshop 10 — Build a Cat Blog Page](./html/workshops/build-a-cat-blog-page/) passed **19/19 steps (100%)** in the learner's final screenshots. The archived HTML retains the supplied source, including placeholder posts and fictional contact values. No independent freeCodeCamp retest or browser accessibility audit is claimed.
 
 ### Page landmarks and content hierarchy
 
@@ -1030,13 +1030,13 @@ The screenshots show the externally hosted cat image and a narrow preview with h
 80. Why is a valid `mailto:` link not proof that an email was sent?
 81. How can an HTML exercise pass while narrow-screen layout still needs improvement?
 
-For British English IPA, debugging examples and 22 unanswered self-assessment questions, see [Workshop 10 REVIEW](./workshops/build-a-cat-blog-page/REVIEW.md).
+For British English IPA, debugging examples and 22 unanswered self-assessment questions, see [Workshop 10 REVIEW](./html/workshops/build-a-cat-blog-page/REVIEW.md).
 
 ---
 
 ## Part 17 — Event Hub: semantic structure, fragment links and meaningful event content
 
-**Evidence:** The learner supplied their full HTML and screenshots showing the original [Lab 07 — Build an Event Hub](./labs/build-an-event-hub/) submission passed. The original used placeholder titles/descriptions and broken image paths. The revised archive preserves the semantic hierarchy, adds meaningful sample event content, viewport metadata and two official lab image URLs. The revised file has not been independently resubmitted to the official checker.
+**Evidence:** The learner supplied their full HTML and screenshots showing the original [Lab 07 — Build an Event Hub](./html/labs/build-an-event-hub/) submission passed. The original used placeholder titles/descriptions and broken image paths. The revised archive preserves the semantic hierarchy, adds meaningful sample event content, viewport metadata and two official lab image URLs. The revised file has not been independently resubmitted to the official checker.
 
 ### 1. Structural contract
 
@@ -1059,13 +1059,13 @@ The original checker accepted the placeholder image paths even though Preview sh
 86. Why can a valid-looking image filename fail to render?
 87. What distinguishes the original passing submission from the revised local archive?
 
-For British English IPA, the acceptance matrix and 24 unanswered questions, see [Lab 07 REVIEW](./labs/build-an-event-hub/REVIEW.md).
+For British English IPA, the acceptance matrix and 24 unanswered questions, see [Lab 07 REVIEW](./html/labs/build-an-event-hub/REVIEW.md).
 
 ---
 
 ## Part 18 — Hotel Feedback Form: native controls, validation and submission
 
-**Evidence:** [Workshop 11 — Build a Hotel Feedback Form](./workshops/build-a-hotel-feedback-form/) reached **33/33 steps (100%)** in the learner's final screenshot. The supplied markup and defaults are archived. No independent checker retest or actual POST is claimed.
+**Evidence:** [Workshop 11 — Build a Hotel Feedback Form](./html/workshops/build-a-hotel-feedback-form/) reached **33/33 steps (100%)** in the learner's final screenshot. The supplied markup and defaults are archived. No independent checker retest or actual POST is claimed.
 
 ### 1. Form structure and accessible labeling
 
@@ -1089,13 +1089,13 @@ The form uses `method="POST"` and an external `action`. Native interactive submi
 93. How can validation and form serialization be inspected without making a network request?
 94. Why is POST not proof of encryption, server-side validation or persistence?
 
-For British English IPA, debugging guidance and 28 unanswered questions, see [Workshop 11 REVIEW](./workshops/build-a-hotel-feedback-form/REVIEW.md).
+For British English IPA, debugging guidance and 28 unanswered questions, see [Workshop 11 REVIEW](./html/workshops/build-a-hotel-feedback-form/REVIEW.md).
 
 ---
 
 ## Part 19 — Final Exams Table: semantic data grids and column spanning
 
-**Evidence:** [Workshop 12 — Build a Final Exams Table](./workshops/build-a-final-exams-table/) reached **10/10 steps (100%)** in the final screenshot. The supplied HTML ends after `</tbody>`; the visible footer and closing tags are restored. The arithmetic mean is checked. No independent official checker retest or browser audit is claimed.
+**Evidence:** [Workshop 12 — Build a Final Exams Table](./html/workshops/build-a-final-exams-table/) reached **10/10 steps (100%)** in the final screenshot. The supplied HTML ends after `</tbody>`; the visible footer and closing tags are restored. The arithmetic mean is checked. No independent official checker retest or browser audit is claimed.
 
 ### 1. Semantic table structure
 
@@ -1119,13 +1119,13 @@ The grades sum to 394; dividing by five gives 78.8. HTML does not calculate the 
 100. How can the DOM and header associations be inspected without changing the source?
 101. Design a model-validation table with station names, metrics, units and a scientifically meaningful summary.
 
-For British English IPA, debugging guidance and 28 unanswered questions, see [Workshop 12 REVIEW](./workshops/build-a-final-exams-table/REVIEW.md).
+For British English IPA, debugging guidance and 28 unanswered questions, see [Workshop 12 REVIEW](./html/workshops/build-a-final-exams-table/REVIEW.md).
 
 ---
 
 ## Part 20 — Book Catalog Table: semantic data grids and static record counts
 
-**Evidence:** [Lab 08 — Build a Book Catalog Table](./labs/build-a-book-catalog-table/) passed **13/13 checks (100%)** in the learner's final screenshot. The archived HTML preserves the learner's table structure and replaces the twenty placeholder values with book records. The revised structure has been checked against the supplied conditions. No independent official checker retest or browser audit is claimed.
+**Evidence:** [Lab 08 — Build a Book Catalog Table](./html/labs/build-a-book-catalog-table/) passed **13/13 checks (100%)** in the learner's final screenshot. The archived HTML preserves the learner's table structure and replaces the twenty placeholder values with book records. The revised structure has been checked against the supplied conditions. No independent official checker retest or browser audit is claimed.
 
 ### 1. Semantic table structure
 
@@ -1149,13 +1149,13 @@ There are five `tbody` rows, so the footer displays `Total Books: 5`. Adding a s
 107. What can the original checker and the subsequent structural inspection each establish?
 108. Design a four-column coastal station catalogue and specify how its count should be maintained.
 
-For British English IPA, debugging guidance and 28 unanswered questions, see [Lab 08 REVIEW](./labs/build-a-book-catalog-table/REVIEW.md).
+For British English IPA, debugging guidance and 28 unanswered questions, see [Lab 08 REVIEW](./html/labs/build-a-book-catalog-table/REVIEW.md).
 
 ---
 
 ## Part 21 — Survey Form: input semantics, constraint validation and form data
 
-**Evidence:** [Certification project 01 — Build a Survey Form](./certification-projects/build-a-survey-form/) passed **44/44 checks** in the learner's submission. The local edition replaces placeholders with a coastal-engineering survey, connects labels, names controls and keeps native validation. It was checked locally against the supplied conditions; the official checker has not been independently rerun. The first project is not the full certification.
+**Evidence:** [Certification project 01 — Build a Survey Form](./html/certification-projects/build-a-survey-form/) passed **44/44 checks** in the learner's submission. The local edition replaces placeholders with a coastal-engineering survey, connects labels, names controls and keeps native validation. It was checked locally against the supplied conditions; the official checker has not been independently rerun. The first project is not the full certification.
 
 ### 1. Identifiers, labels and data keys
 
@@ -1184,13 +1184,13 @@ Use fictional inputs, `checkValidity()`, individual `validity` flags and `new Fo
 115. What does the original 44/44 result establish, and why does it not establish backend functionality or a certificate?
 116. Design a coastal observation form with named fields, units, sensible constraints and accessible labels.
 
-For British English IPA, debugging guidance and 28 unanswered questions, see the [Certification project 01 REVIEW](./certification-projects/build-a-survey-form/REVIEW.md).
+For British English IPA, debugging guidance and 28 unanswered questions, see the [Certification project 01 REVIEW](./html/certification-projects/build-a-survey-form/REVIEW.md).
 
 ---
 
 ## Part 22 — Tech Conference Schedule Table: explicit header associations and shared cells
 
-**Evidence:** [Workshop 13 — Build a Tech Conference Schedule Table](./workshops/build-a-tech-conference-schedule-table/) reached **14/14 steps (100%)** in the final screenshot. The learner supplied the complete HTML; the archive retains it unchanged. Local parsing verifies the structure, not independent freeCodeCamp checker results or assistive-technology behavior.
+**Evidence:** [Workshop 13 — Build a Tech Conference Schedule Table](./html/workshops/build-a-tech-conference-schedule-table/) reached **14/14 steps (100%)** in the final screenshot. The learner supplied the complete HTML; the archive retains it unchanged. Local parsing verifies the structure, not independent freeCodeCamp checker results or assistive-technology behavior.
 
 ### 1. Meaningful two-dimensional data
 
@@ -1219,13 +1219,13 @@ In a salinity validation table, row headers can identify monitoring stations and
 123. How can DOM inspection, screen-reader testing and the curriculum checker establish different kinds of evidence?
 124. Design an accessible coastal-model validation table with station row headers and unit-aware column headers.
 
-For British English IPA, debugging guidance and 28 unanswered questions, see the [Workshop 13 REVIEW](./workshops/build-a-tech-conference-schedule-table/REVIEW.md).
+For British English IPA, debugging guidance and 28 unanswered questions, see the [Workshop 13 REVIEW](./html/workshops/build-a-tech-conference-schedule-table/REVIEW.md).
 
 ---
 
 ## Part 23 — Debug a Donation Form: semantic labels and native validation
 
-**Evidence:** [Lab 09 — Debug a Donation Form](./labs/debug-a-donation-form/) passed **19/19 checks (100%)** in the learner's submission. The original complete HTML and passing screenshot were supplied. Local parsing checks the supplied conditions; the archive preserves the markup apart from trailing whitespace. The official checker and browser accessibility audit were not independently rerun.
+**Evidence:** [Lab 09 — Debug a Donation Form](./html/labs/debug-a-donation-form/) passed **19/19 checks (100%)** in the learner's submission. The original complete HTML and passing screenshot were supplied. Local parsing checks the supplied conditions; the archive preserves the markup apart from trailing whitespace. The official checker and browser accessibility audit were not independently rerun.
 
 ### 1. Debug source syntax, not only appearance
 
@@ -1254,13 +1254,13 @@ With no method/action, a normal valid submission uses GET targeting the current 
 131. What values does a checked or unchecked newsletter checkbox contribute, and why should fictional data be used?
 132. Design a labeled coastal measurement form with appropriate domain constraints and explain how to verify it.
 
-For British English IPA, debugging guidance and 28 unanswered questions, see the [Lab 09 REVIEW](./labs/debug-a-donation-form/REVIEW.md).
+For British English IPA, debugging guidance and 28 unanswered questions, see the [Lab 09 REVIEW](./html/labs/debug-a-donation-form/REVIEW.md).
 
 ---
 
 ## Part 24 — Debug a Coding Journey Blog Page
 
-**Evidence** — The learner's Step 9 screenshot shows **9/9 steps (100%)**. The local archive removes the repeated plain-text email after the footer link and trims trailing whitespace. [Workshop 14](./workshops/debug-a-coding-journey-blog-page/)
+**Evidence** — The learner's Step 9 screenshot shows **9/9 steps (100%)**. The local archive removes the repeated plain-text email after the footer link and trims trailing whitespace. [Workshop 14](./html/workshops/debug-a-coding-journey-blog-page/)
 
 ### Heading hierarchy and semantic regions
 
@@ -1283,13 +1283,13 @@ Parse the HTML to confirm heading order, nesting, unique IDs, matching links and
 137. What role does the local mail handler play when opening a mailto URI?
 138. Design an outline and fragment links for three engineering field reports.
 
-Read [Workshop 14 REVIEW](./workshops/debug-a-coding-journey-blog-page/REVIEW.md) for British English IPA and 28 practice questions.
+Read [Workshop 14 REVIEW](./html/workshops/debug-a-coding-journey-blog-page/REVIEW.md) for British English IPA and 28 practice questions.
 
 ---
 
 ## Part 25 — Build an Accessible Audio Controller
 
-**Evidence** — The learner's final Step 7 screenshot shows **7/7 steps (100%)**. The local version preserves the submitted HTML. [Workshop 15](./workshops/build-an-accessible-audio-controller/)
+**Evidence** — The learner's final Step 7 screenshot shows **7/7 steps (100%)**. The local version preserves the submitted HTML. [Workshop 15](./html/workshops/build-an-accessible-audio-controller/)
 
 ### Native control semantics
 
@@ -1312,13 +1312,13 @@ Check the unique IDs and the matching references in the source. In the browser, 
 143. Which parts of this exercise would still need application logic for playback?
 144. Specify a native slider for a coastal model and explain how you would test it.
 
-Read the [Workshop 15 review](./workshops/build-an-accessible-audio-controller/REVIEW.md) for IPA, debugging guidance and 28 practice questions.
+Read the [Workshop 15 review](./html/workshops/build-an-accessible-audio-controller/REVIEW.md) for IPA, debugging guidance and 28 practice questions.
 
 ---
 
 ## Part 26 — Build a Checkout Page
 
-**Evidence** — The learner completed the freeCodeCamp lab. The local version reconstructs it using the supplied criteria and screenshot. Its original design includes a Coastal Field Notebook, an offline product illustration and a native HTML form. [Lab 10 README](./labs/build-a-checkout-page/README.md)
+**Evidence** — The learner completed the freeCodeCamp lab. The local version reconstructs it using the supplied criteria and screenshot. Its original design includes a Coastal Field Notebook, an offline product illustration and a native HTML form. [Lab 10 README](./html/labs/build-a-checkout-page/README.md)
 
 ### Structure and accessible controls
 
@@ -1341,13 +1341,13 @@ A text input preserves the identifier format. `inputmode` hints at a suitable ke
 149. How do inputmode, pattern and required contribute different behavior?
 150. Apply the same techniques to an instrument serial number and explain your verification steps.
 
-Read [Lab 10 REVIEW](./labs/build-a-checkout-page/REVIEW.md) for British English IPA, debugging guidance and 28 practice questions.
+Read [Lab 10 REVIEW](./html/labs/build-a-checkout-page/REVIEW.md) for British English IPA, debugging guidance and 28 practice questions.
 
 ---
 
 ## Part 27 — Design a Movie Review Page
 
-**Evidence** — The learner’s screenshot shows 15/15 checks passing. The local edition keeps the required HTML sequence and turns the placeholder text into a fictional Rise Beyond review. [Lab 11 README](./labs/design-a-movie-review-page/README.md)
+**Evidence** — The learner’s screenshot shows 15/15 checks passing. The local edition keeps the required HTML sequence and turns the placeholder text into a fictional Rise Beyond review. [Lab 11 README](./html/labs/design-a-movie-review-page/README.md)
 
 ### Content order and image purpose
 
@@ -1370,13 +1370,13 @@ Each list item marks one actor–character pair. The actor name is inside b and 
 155. Where can you compare DOM contents with computed accessibility properties?
 156. Apply the visual-plus-text pattern to the quality flag of a coastal observation.
 
-Read [Lab 11 REVIEW](./labs/design-a-movie-review-page/REVIEW.md) for the full acceptance matrix, Console inspection, British English IPA and 28 practice questions.
+Read [Lab 11 REVIEW](./html/labs/design-a-movie-review-page/REVIEW.md) for the full acceptance matrix, Console inspection, British English IPA and 28 practice questions.
 
 ---
 
 ## Part 28 — Build a Multimedia Player
 
-**Evidence** — The learner’s screenshot shows 27/27 checks passing. The local version corrects placeholder media metadata and adds real course URLs, English timed text and a written summary. All 27 supplied structural conditions were checked separately for the archive. [Lab 12 README](./labs/build-a-multimedia-player/README.md)
+**Evidence** — The learner’s screenshot shows 27/27 checks passing. The local version corrects placeholder media metadata and adds real course URLs, English timed text and a written summary. All 27 supplied structural conditions were checked separately for the archive. [Lab 12 README](./html/labs/build-a-multimedia-player/README.md)
 
 ### Source, player and timed text
 
@@ -1397,7 +1397,7 @@ A coastal survey tutorial could combine a spoken description of equipment, a nat
 161. Which elements have closing tags, and which are void?
 162. Design three sections for an accessible fieldwork media page.
 
-Read [Lab 12 REVIEW](./labs/build-a-multimedia-player/REVIEW.md) for the acceptance matrix, debugging, vocabulary and 28 practice questions.
+Read [Lab 12 REVIEW](./html/labs/build-a-multimedia-player/REVIEW.md) for the acceptance matrix, debugging, vocabulary and 28 practice questions.
 
 ---
 
