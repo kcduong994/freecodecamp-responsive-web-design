@@ -10,6 +10,8 @@
 
 Repair the supplied donation form instead of building an unrelated form. Recognise void-element syntax errors, associate visible labels explicitly with controls, select the correct native email input type, and use Boolean required constraints only for the three mandatory fields. Keep newsletter subscription voluntary.
 
+The lab follows one control from markup to behavior. The label points to an input ID, the browser uses the input type and constraints to validate the value, and the input name identifies the value in form data. The current form contains three mandatory fields, one optional checkbox and one submit control.
+
 ## Files
 
 - [index.html](./index.html) — corrected HTML from the learner's passing submission.
@@ -43,6 +45,16 @@ html[lang=en]
 
 The four field labels reference the corresponding unique IDs. The fifth input is a submit button with its own accessible name supplied by its value. It does not need an additional label. The `name` attribute identifies a submitted data key, not the target of `label[for]`.
 
+## Repair sequence / Trình tự sửa
+
+| Step | Inspect in this source | Expected result |
+| --- | --- | --- |
+| 1. Repair syntax | Read the five opening input tags in source | Each input is a void element with no closing tag |
+| 2. Associate the labels | Compare each label's `for` with its control's `id` | Four distinct field associations |
+| 3. Select native types | Inspect the two fields after Full Name | Email uses `email` and Donation Amount uses `number` |
+| 4. Check mandatory fields | Inspect which inputs carry `required` | Name, email and amount are mandatory |
+| 5. Check optional behavior | Tab to Subscribe and press Space | The checkbox toggles independently of required-field validity |
+
 ## Acceptance checks
 
 | Tests | Local structural result |
@@ -70,5 +82,16 @@ Try the following cases with the browser's validation methods (see REVIEW.md). A
 | Unchecked checkbox | Valid; subscription optional |
 
 These are expected native behaviors, not independently executed browser tests. The source has no explicit action or method; an ordinary valid submission defaults to GET targeting the current document. Values may appear in the URL query. This is a learning demo, not a working payment or donation service. Do not submit real personal or financial information.
+
+## Self-check before moving on
+
+1. Click **Donation Amount ($)** and verify that the amount field receives focus.
+2. Fill the three mandatory fields with fictional data. Compare `form.checkValidity()` when the amount is empty, `25` and `25.50`.
+3. Compare `new FormData(form).has('newsletter')` with Subscribe unchecked and checked. Creating FormData for inspection does not submit it.
+4. In the Accessibility panel, inspect the four field names and the Send button. Compare the accessible names with the visible labels.
+
+## Evidence and scope
+
+The original 19/19 result comes from the learner's freeCodeCamp submission. The archived source was checked for the supplied structural conditions. The walkthrough describes additional manual browser checks. Donation amount limits, decimal currency increments and a backend are separate design decisions.
 
 Connection: [Workshop 11 — Hotel Feedback Form](../../workshops/build-a-hotel-feedback-form/), [Certification project 01 — Survey Form](../../certification-projects/build-a-survey-form/), [Workshop 13 — Accessible Schedule Table](../../workshops/build-a-tech-conference-schedule-table/). Continue to [REVIEW.md](./REVIEW.md) and the [cumulative review](../../RWD_REVIEW.md).

@@ -72,6 +72,10 @@ The three mandatory fields contain the attribute `required`. Both `required` and
 
 A whitespace-only text field may satisfy required; it does not necessarily represent a real name. The submit input is not a field requiring a value from the user. The checkbox must remain optional; requiring it would compel subscription rather than collect a voluntary choice.
 
+### Reasoning from a failing value
+
+Read the field's `validity` flags after changing a single input. For a missing amount, start with `valueMissing`. For a fractional amount, inspect `stepMismatch`. When neither flag explains what you see, compare the actual DOM attributes with the expected range and step. The same display value can be valid in one form and invalid in another because the constraints differ.
+
 ## 5. Checkbox, submission and privacy
 
 ```html
@@ -120,6 +124,10 @@ inputs.slice(0, 3).map(i => ({
 
 Expected source inventory: one form, five input elements, four labels, three required inputs, four unique IDs and four matching associations. With empty fields, form validity is false. Use fictional inputs and avoid submitting the form. Check label activation with a mouse and keyboard navigation with Tab and Space; verify accessible names in the browser accessibility inspector and, if available, a screen reader.
 
+### Worked example with fictional data
+
+With Full Name set to **Demo Donor**, Email Address to **demo@example.com**, Amount to **25** and Subscribe unchecked, expect the FormData entries `name=Demo Donor`, `email=demo@example.com` and `amount=25`. After checking Subscribe, expect `newsletter=on` as a fourth entry. FormData returns text values in this example, including `"25"`; parse and validate a value separately if a calculation needs a number. This experiment uses the Console only and sends no request.
+
 ## 7. Typical mistakes
 
 | Mistake | Consequence | Correction |
@@ -138,34 +146,46 @@ Expected source inventory: one form, five input elements, four labels, three req
 
 A coastal monitoring form can use explicit labels for station name, contact email and measurement input, such as water level (m) or salinity (ppt). Give each input a unique ID, meaningful name and visible unit. Use optional checkboxes only for voluntary choices. Native validation can reject missing or malformed values, but scientifically meaningful limits, datum, units, uncertainty and quality flags still need explicit domain rules. Negative water level relative to a reference datum may be legitimate, while negative donation amounts are not a sensible default business rule. Validity depends on the meaning of the data.
 
+### Targeted acceptance matrix
+
+| Area | Check from the source | What to observe in a browser |
+| --- | --- | --- |
+| Input syntax | Five `input` elements and zero `</input>` tags | The browser displays four fields and Send |
+| Exact labels | Four text labels and matching `for/id` pairs | Each label targets the intended control |
+| Types and constraints | Text, email, number, checkbox and submit, with three required fields | Empty input, malformed email and fractional amount trigger the expected validity flags |
+| Optional and submit controls | No required attributes on Subscribe or Send | The checkbox may remain clear and the button is keyboard reachable |
+| Entry list | The four fields have names and Send does not | The optional newsletter entry changes with checkbox state |
+
 ## 9. Technical vocabulary — British English IPA
 
-| Term | IPA | Vietnamese |
-| --- | --- | --- |
-| Debug | /diːˈbʌɡ/ | Gỡ lỗi |
-| Donation | /dəʊˈneɪ.ʃən/ | Khoản quyên góp |
-| Charity | /ˈtʃær.ə.ti/ | Tổ chức từ thiện |
-| Form | /fɔːm/ | Biểu mẫu |
-| Void element | /vɔɪd ˈel.ɪ.mənt/ | Phần tử rỗng |
-| Closing tag | /ˈkləʊ.zɪŋ tæɡ/ | Thẻ đóng |
-| Label | /ˈleɪ.bəl/ | Nhãn |
-| Associate | /əˈsəʊ.si.eɪt/ | Liên kết |
-| Corresponding | /ˌkɒr.ɪˈspɒn.dɪŋ/ | Tương ứng |
-| Identifier | /aɪˈden.tɪ.faɪ.ə/ | Định danh |
-| Input field | /ˈɪn.pʊt fiːld/ | Trường nhập liệu |
-| Required | /rɪˈkwaɪəd/ | Bắt buộc |
-| Optional | /ˈɒp.ʃən.əl/ | Tùy chọn |
-| Checkbox | /ˈtʃek.bɒks/ | Hộp kiểm |
-| Subscribe | /səbˈskraɪb/ | Đăng ký nhận tin |
-| Newsletter | /ˈnjuːzˌlet.ə/ | Bản tin |
-| Submit | /səbˈmɪt/ | Gửi biểu mẫu |
-| Constraint | /kənˈstreɪnt/ | Ràng buộc |
-| Validation | /ˌvæl.ɪˈdeɪ.ʃən/ | Kiểm tra tính hợp lệ |
-| Accessible name | /əkˈses.ə.bəl neɪm/ | Tên có khả năng tiếp cận |
-| Consent | /kənˈsent/ | Sự đồng ý |
-| Donation amount | /dəʊˈneɪ.ʃən əˈmaʊnt/ | Số tiền quyên góp |
-| Query string | /ˈkwɪə.ri strɪŋ/ | Chuỗi truy vấn |
-| Boolean attribute | /ˈbuː.li.ən ˈæt.rɪ.bjuːt/ | Thuộc tính Boolean |
+Cách đọc tiếng Việt chỉ là gợi ý gần đúng. Chữ in hoa đánh dấu trọng âm.
+
+| Term | IPA (UK) | Cách đọc gợi ý | Nghĩa |
+| --- | --- | --- | --- |
+| Debug | /diːˈbʌɡ/ | đi-BẤG | Gỡ lỗi |
+| Donation | /dəʊˈneɪ.ʃən/ | đâu-NÂY-shần | Khoản quyên góp |
+| Charity | /ˈtʃær.ə.ti/ | CHA-rờ-ti | Tổ chức từ thiện |
+| Form | /fɔːm/ | foom | Biểu mẫu |
+| Void element | /vɔɪd ˈel.ɪ.mənt/ | void E-li-mờnt | Phần tử rỗng |
+| Closing tag | /ˈkləʊ.zɪŋ tæɡ/ | KLÂU-zing tag | Thẻ đóng |
+| Label | /ˈleɪ.bəl/ | LÂY-bồ | Nhãn |
+| Associate | /əˈsəʊ.si.eɪt/ | ờ-SÂU-si-âyt | Liên kết |
+| Corresponding | /ˌkɒr.ɪˈspɒn.dɪŋ/ | ko-ri-SPON-đing | Tương ứng |
+| Identifier | /aɪˈden.tɪ.faɪ.ə/ | ai-ĐEN-ti-fai-ờ | Định danh |
+| Input field | /ˈɪn.pʊt fiːld/ | IN-pút fiild | Trường nhập liệu |
+| Required | /rɪˈkwaɪəd/ | ri-KWAI-ờd | Bắt buộc |
+| Optional | /ˈɒp.ʃən.əl/ | OP-shờ-nồ | Tùy chọn |
+| Checkbox | /ˈtʃek.bɒks/ | CHEK-boks | Hộp kiểm |
+| Subscribe | /səbˈskraɪb/ | sờb-SKRAIB | Đăng ký nhận tin |
+| Newsletter | /ˈnjuːzˌlet.ə/ | NHUUZ-le-tờ | Bản tin |
+| Submit | /səbˈmɪt/ | sờb-MIT | Gửi biểu mẫu |
+| Constraint | /kənˈstreɪnt/ | cờn-STRÂYNT | Ràng buộc |
+| Validation | /ˌvæl.ɪˈdeɪ.ʃən/ | va-li-ĐÂY-shần | Kiểm tra tính hợp lệ |
+| Accessible name | /əkˈses.ə.bəl neɪm/ | ờk-SES-ờ-bồ nâym | Tên có khả năng tiếp cận |
+| Consent | /kənˈsent/ | cờn-SENT | Sự đồng ý |
+| Donation amount | /dəʊˈneɪ.ʃən əˈmaʊnt/ | đâu-NÂY-shần ờ-MAUNT | Số tiền quyên góp |
+| Query string | /ˈkwɪə.ri strɪŋ/ | KWIỜ-ri string | Chuỗi truy vấn |
+| Boolean attribute | /ˈbuː.li.ən ˈæt.rɪ.bjuːt/ | BUU-li-ờn AT-ri-biuut | Thuộc tính Boolean |
 
 Pronunciation note: stress the second syllable in donate, donation, submit and subscribe; stress the first syllable in label and checkbox. In British English, newsletter commonly begins with /njuːz/, while American English often uses /nuːz/.
 
@@ -178,7 +198,7 @@ Pronunciation note: stress the second syllable in donate, donation, submit and s
 4. What do the for and id attributes connect?
 5. What does the name attribute represent?
 6. What is a Boolean attribute?
-7. What are the five input types used in this form? Include the submit and checkbox controls.
+7. Which five input types appear, and what behavior does each provide?
 
 ### Understand
 8. Why can malformed HTML still look correct in a browser?
@@ -206,5 +226,9 @@ Pronunciation note: stress the second syllable in donate, donation, submit and s
 26. Explain why client-side validation cannot replace server-side validation.
 27. Design an accessible coastal measurement form with explicit units and domain constraints.
 28. Compare a source parser, browser validation and an assistive-technology audit as three distinct verification methods.
+
+## 11. Connections and extensions
+
+Lab 08 uses table headers to explain the meaning of data cells. Lab 09 uses form labels to identify controls. Lab 10 takes the same label pattern further by adding a separate description and explicit demo feedback. Try specifying a coastal-station form with a station ID, a value, a unit, and a reference datum. List the data keys first. Then decide which constraints depend on the measurement type and verify each with a valid value and a boundary case.
 
 Continue to the [cumulative conceptual review](../../RWD_REVIEW.md).
