@@ -2,6 +2,34 @@
 
 **Completion** — Step 7 of 7, 100%, as shown in the learner's freeCodeCamp screenshot. [Workshop](https://www.freecodecamp.org/learn/responsive-web-design-v9/workshop-accessible-audio-controller/step-1)
 
+## Objective / Mục tiêu
+
+Build a small audio-controller interface with native buttons, a native slider and an accessible name assembled from two pieces of visible text. The exercise isolates markup, control semantics and ARIA references. It prepares the same naming distinction used in Lab 10, where a visible label supplies the name and associated helper text supplies a description.
+
+## Files
+
+| File | What to read |
+| --- | --- |
+| [index.html](./index.html) | The complete HTML exercise, including the introductory heading, both buttons and the labelled volume slider. |
+| [REVIEW.md](./REVIEW.md) | Source walkthrough, acceptance checks, Console inspection, debugging, IPA and practice questions. |
+
+## Document structure
+
+```text
+html[lang=en]
+├── head: charset UTF-8, title Accessible Controls
+└── body
+    ├── h1: Audio Controls
+    ├── button[type=button]: Play
+    ├── div
+    │   ├── span#volume-label: Volume
+    │   ├── span#volume-description: Adjust the sound level
+    │   └── input[type=range][min=0][max=100][value=50]
+    └── button[type=button]: Mute
+```
+
+The three controls occur in Play → slider → Mute order. The two spans supply visible strings. Their IDs appear in the slider's `aria-labelledby` attribute, in the order in which those strings contribute to its name.
+
 ## What the page contains
 
 | Element | Purpose |
@@ -15,6 +43,16 @@
 
 The source archive preserves the learner's completed HTML. In this exercise, the slider changes its own value. Media playback and muting would require media and application logic.
 
+## Control inventory and expected behavior
+
+| Control | Expected role and name | What to observe |
+| --- | --- | --- |
+| Play | Button, Play | Tab reaches the button. A user can activate it, but the exercise provides no media action. |
+| Volume | Slider, Volume Adjust the sound level | Starts at 50. Arrow keys adjust its current value within 0–100. |
+| Mute | Button, Mute | The final Tab stop in the exercise. No mute toggle is implemented. |
+
+The markup sets the slider's initial value to 50. Its DOM value updates as it moves while the HTML value attribute continues to represent the initial value. Reload the page to start a fresh test.
+
 ## Open and inspect locally
 
 1. Open [index.html](./index.html) directly in a browser.
@@ -23,5 +61,13 @@ The source archive preserves the learner's completed HTML. In this exercise, the
 4. If a screen reader is available, focus the slider and compare the name, role and value with the accessibility tree. Announcement wording depends on the browser, screen reader and verbosity settings.
 
 The archived HTML was checked locally for tag order, text, range attributes and ARIA ID references. The freeCodeCamp checker result is taken from the screenshot. Browser and assistive-technology checks above are manual exercises.
+
+## Verification checklist
+
+- Confirm one visible page heading and two buttons with explicit `type="button"`.
+- Compare the slider's 0–100 range and initial value of 50 with its live value after arrow-key interaction.
+- Resolve both ID references against the two visible spans and check their order.
+- Use the accessibility tree to compare the two button names with the slider's composite name.
+- Record browser and screen-reader readings separately from the course completion evidence.
 
 Read [Workshop Review](./REVIEW.md) and [Cumulative Part 25](../../RWD_REVIEW.md#part-25--build-an-accessible-audio-controller).

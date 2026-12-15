@@ -48,7 +48,7 @@ For every concept, ask:
 | 23 | Accessible form debugging: void syntax, label/ID association, email input and selective required constraints | Practiced / explained | [Lab 09](./labs/debug-a-donation-form/), **19/19 checks (100%)** |
 | 24 | Accessible blog debugging with headings, landmarks, fragment links and mailto | Practiced / explained | [Workshop 14](./workshops/debug-a-coding-journey-blog-page/), **9/9 steps (100%)** |
 | 25 | Native audio controls and accessible slider naming through ID references | Practiced / explained | [Workshop 15](./workshops/build-an-accessible-audio-controller/), **7/7 steps (100%)** |
-| 26 | Checkout semantics, required state, accessible form instructions and feedback | Practiced / explained | [Lab 10](./labs/build-a-checkout-page/), 18 local source checks passed |
+| 26 | Checkout semantics, required state, accessible form instructions and native validation | Practiced / explained | [Lab 10](./labs/build-a-checkout-page/), 18 local source checks passed |
 | 27 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
 | 28 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
 | 29 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
@@ -1094,7 +1094,7 @@ Read the [Workshop 15 review](./workshops/build-an-accessible-audio-controller/R
 
 ## Part 26 — Build a Checkout Page
 
-**Evidence** — The learner completed the freeCodeCamp lab. The local version reconstructs it using the supplied criteria and screenshot. Its original design includes a Coastal Field Notebook, an offline product illustration and a local demo review action. [Lab 10 README](./labs/build-a-checkout-page/README.md)
+**Evidence** — The learner completed the freeCodeCamp lab. The local version reconstructs it using the supplied criteria and screenshot. Its original design includes a Coastal Field Notebook, an offline product illustration and a native HTML form. [Lab 10 README](./labs/build-a-checkout-page/README.md)
 
 ### Structure and accessible controls
 
@@ -1106,7 +1106,7 @@ The Card number label supplies the accessible name. Its helper paragraph immedia
 
 ### Validation and review
 
-A text input preserves the identifier format. `inputmode` hints at a suitable keyboard, and `pattern` constrains the demo format. The script cancels submission, uses local validation feedback, accepts only the named test number and clears the fields on success. A status region announces the result. The same association pattern suits survey forms that describe station IDs or measurement units.
+A text input preserves the identifier format. `inputmode` hints at a suitable keyboard, and `pattern` constrains the demo format. The browser exposes the input’s native validity through its constraint validation API. The local example presents form structure and format guidance. The same association pattern suits survey forms that describe station IDs or measurement units.
 
 ### Review prompts
 
@@ -1114,7 +1114,7 @@ A text input preserves the identifier format. `inputmode` hints at a suitable ke
 146. What makes the product alternative text useful?
 147. How do the label, asterisk and required attribute work together?
 148. How would an accessible name differ from the card-number description?
-149. How do inputmode, pattern and the local demo check contribute different behavior?
+149. How do inputmode, pattern and required contribute different behavior?
 150. Apply the same techniques to an instrument serial number and explain your verification steps.
 
 Read [Lab 10 REVIEW](./labs/build-a-checkout-page/REVIEW.md) for British English IPA, debugging guidance and 28 practice questions.

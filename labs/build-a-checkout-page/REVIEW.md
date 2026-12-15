@@ -6,13 +6,13 @@
 
 The `h1` names the page. The two following sections group cart and payment content with their own `h2` headings. Their `aria-labelledby` references let the headings provide accessible names for the regions. The item heading is an `h3` within the cart. The product image uses descriptive `alt` text. Width and height attributes give its intrinsic aspect ratio before it loads. The price summary uses `dl` with `dt` terms and `dd` amounts.
 
-The CSS grid keeps these sections consecutive in the document and places them side by side at wider widths. On narrow screens, the cart comes before the form in a single column. The document order also determines the natural keyboard order.
+The cart comes before the form in document order. The document order also determines the natural keyboard order.
 
 ## Cart representation and stable resource paths
 
-The `figure` groups one product illustration with supporting text. Its `figcaption` identifies the notebook, cover characteristics and quantity. The alternative text describes visible distinguishing details such as colour and contour lines. The `dl` gives each amount a term. The sample order has one item at $24.00 and $0.00 shipping, yielding $24.00 USD. To change the demo quantity, update all dependent amounts in HTML. Neither CSS nor the review handler calculates prices.
+The `figure` groups one product illustration with supporting text. Its `figcaption` identifies the notebook, cover characteristics and quantity. The alternative text describes visible distinguishing details such as colour and contour lines. The `dl` gives each amount a term. The sample order has one item at $24.00 and $0.00 shipping, yielding $24.00 USD. To change the demo quantity, update all dependent amounts in HTML. All three displayed amounts are fixed.
 
-The image path is resolved relative to the page. Opening the HTML from a ZIP preview may leave the image, CSS and JavaScript outside the extracted directory. Extract the lab directory as a unit. The CSS media query at 44rem changes the panel grid to one column while preserving the reading order.
+The image path is resolved relative to the page. Opening the HTML from a ZIP preview may leave the image outside the extracted directory. Extract the lab directory as a unit.
 
 ## Labels, required fields and help text
 
@@ -25,7 +25,6 @@ The image path is resolved relative to the page. Opening the HTML from a ZIP pre
 | `aria-describedby="card-number-help"` | Associates format instructions as a description. The label still provides the name. |
 | `inputmode="numeric"` | Requests a numeric keyboard where supported. |
 | `pattern` | Adds a browser constraint for the input format as a full match. |
-| `role="status"` | Exposes the review result as a nonurgent status update without moving focus. |
 
 In this exercise the accessible name is **Card number** and the description is the instruction after the input. The required marker alone would not expose the required state. Screen reader announcements depend on the browser, assistive technology and settings. [W3C WAI — Accessible Names and Descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)
 
@@ -44,13 +43,13 @@ label[for=card-number] ────> input#card-number
 
 The text label is read as **Card number**. The asterisk is visually present and excluded from that name. The `required` attribute carries the required state and asks the browser for a value. The description supplies the sixteen-digit format and sample value. It follows the input both in the source and in visual reading order.
 
-The older Donation Form pairs an HTML label with each field and relies on browser validation. Checkout builds on that foundation with the additional description and a local status update. Compare this with Workshop 15, where two referenced strings are composed into a single accessible name. [W3C WAI — Providing Accessible Names and Descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)
+The older Donation Form pairs an HTML label with each field and relies on browser validation. Checkout builds on that foundation with a separate accessible description. Compare this with Workshop 15, where two referenced strings are composed into a single accessible name. [W3C WAI — Providing Accessible Names and Descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)
 
-## Input format and local review
+## Text input and native constraints
 
-Card numbers are identifiers, so the field uses `type="text"`. That preserves leading zeroes in text and allows a spaced display format. The lab's example accepts exactly four digit groups with optional single spaces between groups. The pattern is `[0-9]{4}( ?[0-9]{4}){3}`. This checks formatting for the demo only. The script removes ASCII spaces before checking that the value is the demo number. The name may contain spaces but must have some non-whitespace content.
+The card number is an identifier. The text field preserves leading zeroes and permits the example to include spaces. The HTML pattern `[0-9]{4}( ?[0-9]{4}){3}` requires four groups of four digits. Its optional space belongs inside the repeated group, so each group boundary permits zero or one space. The browser checks the entire input. The numeric keyboard hint and the format check are independent. [WHATWG HTML — The pattern attribute](https://html.spec.whatwg.org/multipage/input.html#the-pattern-attribute)
 
-Native validation handles an empty required field and an invalid pattern before the submit event. The handler rejects an all-space name or a different 16-digit number using `setCustomValidity()` and `reportValidity()`. Editing the corresponding field clears the custom error. Submitting accepted demo values cancels browser submission, resets the form and updates the status message. The result contains neither the fictional name nor the card number. With JavaScript unavailable, the action remains disabled. [WHATWG HTML — Form control infrastructure](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html)
+The sample is a fictional value for practice. Any value matching the pattern can satisfy that particular syntax check. The form has no submit button. Native validity remains available for inspection through `checkValidity()` and each control's `validity` properties. An empty required name is invalid, while a string of spaces can still satisfy the HTML presence check.
 
 ## Acceptance and behavior matrix
 
@@ -62,15 +61,12 @@ Native validation handles an empty required field and an invalid pattern before 
 | 13–15 | Two required inputs and decorative markers | Two required attributes and two spans with `aria-hidden="true"` |
 | 16–18 | Nonempty adjacent help paragraph with the exact ID referenced by the input | `#card-number-help` is the immediate next element after the input |
 
-| Case | Expected behavior | Mechanism |
+| Case | Expected validity | Mechanism |
 | --- | --- | --- |
-| Empty name or number | Browser asks for a value | Native required constraint |
-| Number contains letters, hyphens or missing digits | Browser rejects the format | Native pattern constraint |
-| Name contains only spaces | Review stops and requests a fictional name | Trimmed-name check and custom validity |
-| Another 16-digit number fits the format | Review stops and points to the sample | Demo-number comparison |
-| Either accepted spelling of the sample number | In-place confirmation and both inputs clear | Space removal, reset and status text |
-| Edit after a custom error | The field's stale error clears | Input listener |
-| JavaScript unavailable | Review action remains disabled | Initial button state and noscript guidance |
+| Name or number left blank | Invalid | `required` raises `valueMissing` |
+| Number contains letters, hyphens or missing digits | Invalid | `patternMismatch` |
+| Another 16-digit number matches the format | Valid for that field | Format check only |
+| Either spacing style shown in the sample | Valid for that field | Optional separators in the pattern |
 
 ## Read-only browser inspection
 
@@ -89,16 +85,14 @@ const image = cart.querySelector('img');
 [image.complete, image.naturalWidth, image.alt];
 [number.labels[0].htmlFor, number.required, number.type];
 [number.nextElementSibling.id, number.getAttribute('aria-describedby')];
-[number.validity.valueMissing, number.validity.patternMismatch,
-  number.validity.customError];
-document.querySelector('#checkout-status').textContent;
+[number.validity.valueMissing, number.validity.patternMismatch];
 ```
 
-Expect the three exact heading texts, a loaded image with nonzero intrinsic width, the `card-number` label target, required state `true` and input type `text`. The two helper identifiers should match. The flags vary with your test input. After a successful demo review, the status contains the local confirmation. Use Accessibility → Computed Properties to inspect the field name, description and required state. The announcement heard from a screen reader can vary with its settings.
+Expect the three exact heading texts, a loaded image with nonzero intrinsic width, the `card-number` label target, required state `true` and input type `text`. The two helper identifiers should match. The flags vary with your test input. Use Accessibility → Computed Properties to inspect the field name, description and required state. The announcement heard from a screen reader can vary with its settings.
 
 ## Verification boundaries
 
-The course result, local source checks and runtime evidence cover different layers. The original submission passed the course. The revised edition's HTML and local image were checked against the 18 supplied structural conditions. The demo handler was exercised with a simulated DOM. Browser rendering, screen reader output and real keyboard navigation are manual checks, with instructions in [README.md](./README.md).
+The course result, local source checks and runtime evidence cover different layers. The original submission passed the course. The revised edition's HTML and local image were checked against the 18 supplied structural conditions. Browser rendering, screen reader output and real keyboard navigation are manual checks, with instructions in [README.md](./README.md).
 
 ## Common mistakes
 
@@ -110,8 +104,7 @@ The course result, local source checks and runtime evidence cover different laye
 | The optional text is announced as part of the label | Inspect which property references the helper and keep it separate from the label element. |
 | Format helper tests fail | Keep `p#card-number-help` immediately after the input and reference the exact ID. |
 | Numeric keyboard appears but letters can still be pasted | Keyboard hints and validation serve different purposes. Inspect `pattern` and native validity. |
-| A previously rejected value stays invalid | Clear the custom validity message when the user changes the field. |
-| The page appears too wide on mobile | Inspect the responsive breakpoint, parent width and sizing rules. |
+| The image is wider than expected | Compare its displayed width attribute with its natural width. |
 
 ## Từ vựng và phát âm Anh–Anh
 
@@ -147,7 +140,7 @@ Nhấn âm đầu trong *checkout* và *asterisk*. Trong *required*, nhấn âm 
 6. What is the role of the figure caption?
 7. Why is the product name an h3?
 8. How does each section get a region name?
-9. Which CSS rule stacks the layout?
+9. How does document order place the cart before the form?
 10. How does a label find its input?
 11. How do the id and name attributes differ?
 12. What does required communicate?
@@ -160,16 +153,16 @@ Nhấn âm đầu trong *checkout* và *asterisk*. Trong *required*, nhấn âm 
 19. Why is a card identifier a text input?
 20. What does inputmode request?
 21. How many digits does the practice pattern accept?
-22. How does the script handle the two allowed spacing formats?
+22. How does the pattern support the two example spacing formats?
 23. What happens when a field is empty?
-24. What happens when the number matches the pattern but differs from the example?
-25. When is a stale custom error cleared?
-26. How is the success result made available to assistive technology?
-27. What is the expected behavior with JavaScript disabled?
+24. Why can a number different from the sample still match the pattern?
+25. Which flag indicates an empty required field?
+26. How can you inspect validity without submitting?
+27. Which markup provides the required state in the accessibility tree?
 28. How would you adapt labels and helper text to a coastal survey form with station codes?
 
 ## Connections and engineering transfer
 
-Lab 08 groups book records and uses a static total. Checkout groups an item and a cost summary with a static total. Lab 09 adds native constraints, and Checkout adds a separate instruction plus application-level rules. For KN Origin Lab, apply the same pattern to a station-code field. Use a short visible label, add a helper with the expected format such as **ST-042**, and test both native format acceptance and a separate lookup in the station catalogue. An identifier can have a valid shape while referencing a station absent from that catalogue.
+Lab 08 groups book records and uses a static total. Checkout groups an item and a cost summary with a static total. Lab 09 adds native constraints, and Checkout adds a separate instruction and an explicit input pattern. For KN Origin Lab, apply the same pattern to a station-code field. Use a short visible label, add a helper with the expected format such as **ST-042**, and test both native format acceptance and a separate lookup in the station catalogue. An identifier can have a valid shape while referencing a station absent from that catalogue.
 
 Continue to [README.md](./README.md) and [cumulative Part 26](../../RWD_REVIEW.md#part-26--build-a-checkout-page).

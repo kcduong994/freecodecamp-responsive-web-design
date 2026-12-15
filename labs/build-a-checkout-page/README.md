@@ -1,29 +1,26 @@
 # Lab 10 — Build a Checkout Page
 
-The freeCodeCamp submission passed the lab according to the learner's completion report and screenshot. The local edition reconstructs the markup from the supplied requirements and screenshot, with an original Coastal Field Supply design and an offline illustration. The lab's official checker applies to the browser submission. See *Verification* below for the local edition. [freeCodeCamp lab](https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-checkout-page/build-a-checkout-page)
+The freeCodeCamp submission passed the lab according to the learner's completion report and screenshot. The local edition reconstructs the markup from the supplied requirements and screenshot, with a Coastal Field Supply sample cart and an offline illustration. The lab's official checker applies to the browser submission. See *Verification* below for the local edition. [freeCodeCamp lab](https://www.freecodecamp.org/learn/responsive-web-design-v9/lab-checkout-page/build-a-checkout-page)
 
 ## Objective / Mục tiêu
 
-Build a two-section checkout that makes the cart and the form easy to inspect. Follow the relationship between an input's label, its required state, the number format and the instruction that explains that format. The local edition uses a one-item Coastal Field Supply cart and a practice review action.
+Build a two-section checkout that makes the cart and the form easy to inspect. Follow the relationship between an input's label, its required state, the number format and the instruction that explains that format. The local edition uses a one-item Coastal Field Supply cart and a form to inspect.
 
 ## Run locally
 
-Open [index.html](./index.html) in a browser. Keep the stylesheet, script and assets directory alongside it. The checkout is a standalone practice page and needs no installation or server.
+Open [index.html](./index.html) in a browser with the assets directory beside it. The page uses native HTML and one bundled image.
 
-1. Review the item, quantity, and USD total in **Your Cart**.
-2. Enter a fictional name such as **Demo Customer**.
-3. Enter **4242 4242 4242 4242** or **4242424242424242**.
-4. Select **Review demo order**. A status message confirms the local review and the form clears.
+1. Inspect the notebook, quantity and USD total under **Your Cart**.
+2. Tab from **Name on card** to **Card number** and check that each label identifies its control. Use a fictional name and **4242 4242 4242 4242**.
+3. Inspect the number field in Developer Tools. Check the associated label, the required state and the help paragraph referenced by its ID.
 
-The page accepts the provided demo number only. The checkout script cancels submission, shows feedback locally and clears both fields on success. The form has a disabled submit control until initialization, uses a dialog submission method outside a dialog, and has no backend or storage code. Use fictional values.
+This lab demonstrates field structure and native validity. Use `form.checkValidity()` to exercise constraints without submitting a form. The page contains no submit control or payment flow.
 
 ## Project files
 
 | File | Purpose |
 | --- | --- |
-| [index.html](./index.html) | Heading order, checkout sections, labels, instructions and status region. |
-| [styles.css](./styles.css) | Coastal styling, responsive panels and visible focus outlines. |
-| [checkout.js](./checkout.js) | Demo-number check, whitespace check for the name, and local status. |
+| [index.html](./index.html) | Heading order, checkout sections, labels and instructions. |
 | [assets/coastal-field-notebook.webp](./assets/coastal-field-notebook.webp) | Original notebook illustration packaged for offline use. |
 | [REVIEW.md](./REVIEW.md) | HTML and ARIA concepts, pitfalls, an IPA glossary and 28 practice questions. |
 
@@ -31,7 +28,7 @@ The page accepts the provided demo number only. The checkout script cancels subm
 
 ```text
 html[lang=en]
-├── head: title, viewport, stylesheet, deferred checkout script
+├── head: title, viewport and character encoding
 └── body > main
     ├── p: Coastal Field Supply
     ├── h1: Checkout
@@ -44,13 +41,10 @@ html[lang=en]
         ├── p: practice notice
         └── form#checkout-form
             ├── field: label + input#card-name
-            ├── field: label + input#card-number + p#card-number-help
-            ├── button: Review demo order
-            ├── noscript: JavaScript instructions
-            └── p#checkout-status[role=status]
+            └── field: label + input#card-number + p#card-number-help
 ```
 
-The two sections are adjacent element siblings after the single `h1`. Inside the second field group, the help paragraph is the immediate next element after the input. CSS places the sections side by side when space permits and stacks them when the layout reaches its narrow-width breakpoint.
+The two sections are adjacent element siblings after the single `h1`. Inside the second field group, the help paragraph is the immediate next element after the input. The browser displays the sections in document order using native styles.
 
 ## Cart and form inventory
 
@@ -58,12 +52,12 @@ The two sections are adjacent element siblings after the single `h1`. Inside the
 | --- | ---: | ---: | ---: | ---: |
 | Coastal Field Notebook | 1 | $24.00 | $0.00 | $24.00 USD |
 
-The cart is a fixed example. The visible amount is part of the HTML. The controls exercise only the local review flow.
+The cart is a fixed example. The visible amount is part of the HTML. The total is a fixed illustration.
 
 | Field | Type and constraints | What to try |
 | --- | --- | --- |
-| Name on card | Text, required, at most 100 characters | `Demo Customer`. A blank or whitespace-only value fails review. |
-| Card number | Text, required, numeric keyboard hint, grouped-digit pattern | `4242 4242 4242 4242` or `4242424242424242`. Another 16-digit value can match the format and still fail the sample check. |
+| Name on card | Text, required, at most 100 characters | `Demo Customer`. An empty value fails the native required check. |
+| Card number | Text, required, numeric keyboard hint, grouped-digit pattern | `4242 4242 4242 4242` or `4242424242424242`. The native pattern checks the digit layout. |
 
 ## Traceability to the lab checks
 
@@ -88,18 +82,17 @@ The cart is a fixed example. The visible amount is part of the HTML. The control
 | 17 | The help gives the expected length, example and permitted spacing. |
 | 18 | The number input uses `aria-describedby="card-number-help"`. |
 
-## Verification
+## Verification and evidence
 
-The local source passed all 18 mapped structural checks, including ID references and the packaged image. The WebP was decoded locally. The checkout script passed a simulated-DOM test for canceling submission, handling invalid demo values, clearing stale errors and accepting both spellings of the demo number. Browser layout and screen-reader behavior remain manual checks.
+The local source passed all 18 mapped structural checks, including the heading order, field names, label associations and format helper. The bundled WebP was decoded. The course result is for the learner's original submission.
 
-- Verify that a missing field and an invalid number format prevent review. Check that a different well-formed 16-digit number also receives feedback.
-- Test the two accepted representations of the demo number. Confirm the success message, cleared fields and stable page URL.
-- Use Tab to reach name, number and the review button. Check focus visibility and try Enter. In the accessibility tree, look for the name **Card number**, the required state, and the separate description containing the formatting guide.
-- Resize to around 360 px and a desktop width. The two panels stack on narrow screens. Disable JavaScript and check that the review button remains disabled.
-- Use the browser network panel to confirm that the page loads only its bundled assets and review does not send a request.
+| Try with the other field valid | Expected when inspecting native validity |
+| --- | --- |
+| Leave a required field empty | `validity.valueMissing` is true |
+| Enter `4242-4242-4242-4242` | `validity.patternMismatch` is true |
+| Enter either 16-digit sample format | The number field satisfies the pattern |
+| Enter a different correctly formatted 16-digit number | The number field can also satisfy the same pattern |
 
-## Evidence and scope
-
-The 18 local checks cover source structure: heading order, region contents, the offline image, field attributes and the label/helper relationships. The JavaScript check used a simulated DOM for success, rejection and error clearing. Focus behavior, layout and how a particular screen reader announces the fields are manual checks described above. The linked freeCodeCamp lab records the learner's separate submission. This local demo has no payment processor or order storage.
+The REVIEW includes read-only Console checks. Browser focus and screen-reader output are manual verification.
 
 See cumulative [Part 26](../../RWD_REVIEW.md#part-26--build-a-checkout-page).
