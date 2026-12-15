@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Coastal Field Supply</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Coastal Field Supply</p>
+    <h1>Checkout</h1>
+    <section class="panel cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your Cart</h2>
+      <figure class="product">
+        <img src="assets/coastal-field-notebook.webp" width="960" height="600"
+          alt="Navy field notebook with turquoise contour lines and a copper compass on its cover">
+        <figcaption>
+          <p class="eyebrow">Field essentials</p>
+          <h3>Coastal Field Notebook</h3>
+          <p class="muted">Water-resistant cover · 80 grid pages</p>
+          <p>Quantity 1</p>
+        </figcaption>
+      </figure>
+      <dl class="summary">
+        <div><dt>Subtotal</dt><dd>$24.00</dd></div>
+        <div><dt>Shipping</dt><dd>$0.00</dd></div>
+        <div class="total"><dt>Demo total</dt><dd>$24.00 USD</dd></div>
+      </dl>
+    </section>
+    <section class="panel payment" aria-labelledby="payment-title">
+      <h2 id="payment-title">Payment Information</h2>
+      <p class="notice"><strong>Practice checkout.</strong> Use a fictional name and the sample number below.</p>
+      <form id="checkout-form" method="dialog" autocomplete="off">
+        <p class="muted">All fields are required.</p>
+        <div class="field">
+          <label for="card-name">Name on card <span aria-hidden="true">*</span></label>
+          <input id="card-name" name="card-name" type="text" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="card-number">Card number <span aria-hidden="true">*</span></label>
+          <input id="card-number" name="card-number" type="text" required inputmode="numeric"
+            maxlength="19" pattern="[0-9]{4}( ?[0-9]{4}){3}" aria-describedby="card-number-help">
+          <p id="card-number-help" class="muted">Enter the 16-digit demo number 4242 4242 4242 4242, with or without spaces between groups of four.</p>
+        </div>
+        <button id="review-order" type="submit" disabled>Review demo order</button>
+        <noscript><p>Enable JavaScript to review the demo order.</p></noscript>
+        <p id="checkout-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–15, Labs 01–09 and Certification Project 01 documented.
+> **Status:** In progress — Workshops 01–15, Labs 01–10 and Certification Project 01 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -48,10 +48,11 @@ For every concept, ask:
 | 23 | Accessible form debugging: void syntax, label/ID association, email input and selective required constraints | Practiced / explained | [Lab 09](./labs/debug-a-donation-form/), **19/19 checks (100%)** |
 | 24 | Accessible blog debugging with headings, landmarks, fragment links and mailto | Practiced / explained | [Workshop 14](./workshops/debug-a-coding-journey-blog-page/), **9/9 steps (100%)** |
 | 25 | Native audio controls and accessible slider naming through ID references | Practiced / explained | [Workshop 15](./workshops/build-an-accessible-audio-controller/), **7/7 steps (100%)** |
-| 26 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
-| 27 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 28 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 29 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 26 | Checkout semantics, required state, accessible form instructions and feedback | Practiced / explained | [Lab 10](./labs/build-a-checkout-page/), 18 local source checks passed |
+| 27 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
+| 28 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 29 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 30 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -1088,6 +1089,35 @@ Check the unique IDs and the matching references in the source. In the browser, 
 144. Specify a native slider for a coastal model and explain how you would test it.
 
 Read the [Workshop 15 review](./workshops/build-an-accessible-audio-controller/REVIEW.md) for IPA, debugging guidance and 28 practice questions.
+
+---
+
+## Part 26 — Build a Checkout Page
+
+**Evidence** — The learner completed the freeCodeCamp lab. The local version reconstructs it using the supplied criteria and screenshot. Its original design includes a Coastal Field Notebook, an offline product illustration and a local demo review action. [Lab 10 README](./labs/build-a-checkout-page/README.md)
+
+### Structure and accessible controls
+
+A single Checkout heading is immediately followed by the Your Cart and Payment Information sections. The product uses a descriptive text alternative. Both required text inputs use matching IDs and labels. The visible asterisks are hidden from the accessibility tree while native required attributes communicate the state.
+
+### Name versus format instruction
+
+The Card number label supplies the accessible name. Its helper paragraph immediately follows the input and is linked with `aria-describedby`. The format is a sample 16-digit value with optional spaces between groups of four. This directly extends Workshop 15 by separating the control's name from the explanatory text. [W3C WAI guidance](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)
+
+### Validation and review
+
+A text input preserves the identifier format. `inputmode` hints at a suitable keyboard, and `pattern` constrains the demo format. The script cancels submission, uses local validation feedback, accepts only the named test number and clears the fields on success. A status region announces the result. The same association pattern suits survey forms that describe station IDs or measurement units.
+
+### Review prompts
+
+145. Which two regions follow Checkout in document order?
+146. What makes the product alternative text useful?
+147. How do the label, asterisk and required attribute work together?
+148. How would an accessible name differ from the card-number description?
+149. How do inputmode, pattern and the local demo check contribute different behavior?
+150. Apply the same techniques to an instrument serial number and explain your verification steps.
+
+Read [Lab 10 REVIEW](./labs/build-a-checkout-page/REVIEW.md) for British English IPA, debugging guidance and 28 practice questions.
 
 ---
 
