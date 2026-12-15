@@ -31,9 +31,9 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 | Area | Progress | Notes |
 | --- | ---: | --- |
 | Workshops | **15 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**); Build a Hotel Feedback Form (**33/33**); Build a Final Exams Table (**10/10**); Build a Tech Conference Schedule Table (**14/14**); Debug a Coding Journey Blog Page (**9/9**); Build an Accessible Audio Controller (**7/7**) |
-| Labs | **11 completed** | Debug Camperbot's Profile Page; Debug a Pet Adoption Page; Build a Recipe Page; Build a Travel Agency Page; Build an HTML Audio and Video Player (**18/18**); Build a Video Compilation Page (completion marker; reconstructed archive); Build an Event Hub (original submission passed 28 checks; revised archive); Build a Book Catalog Table (original submission **13/13**, revised archive); Debug a Donation Form (**19/19**); Build a Checkout Page (learner-reported pass; local edition checked against all 18 conditions); Design a Movie Review Page (**15/15**) |
+| Labs | **12 completed** | Debug Camperbot's Profile Page; Debug a Pet Adoption Page; Build a Recipe Page; Build a Travel Agency Page; Build an HTML Audio and Video Player (**18/18**); Build a Video Compilation Page (completion marker; reconstructed archive); Build an Event Hub (original submission passed 28 checks; revised archive); Build a Book Catalog Table (original submission **13/13**, revised archive); Debug a Donation Form (**19/19**); Build a Checkout Page (learner-reported pass; local edition checked against all 18 conditions); Design a Movie Review Page (**15/15**); Build a Multimedia Player (**27/27**) |
 | Certification projects | **1 / 5** | Build a Survey Form (original submission **44/44**, revised archive) |
-| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes twenty-seven practical activities |
+| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes twenty-eight practical activities |
 | Final course review | Not complete | Revisit after practical work |
 | Certification exam | Not attempted | Awaiting required coursework |
 | Certificate | Not issued | Record only when earned |
@@ -69,6 +69,7 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 | 25 | Workshop | **Build an Accessible Audio Controller** | Native buttons and slider, accessible name from multiple ID references | [Open](./workshops/build-an-accessible-audio-controller/) |
 | 26 | Lab | **Build a Checkout Page** | Accessible checkout form, required state, descriptive help and native format validation | [Open](./labs/build-a-checkout-page/) |
 | 27 | Lab | **Design a Movie Review Page** | Main landmark, descriptive poster alt, textual score and decorative stars, cast list | [Open](./labs/design-a-movie-review-page/) |
+| 28 | Lab | **Build a Multimedia Player** | Native audio and video, MIME hints, WebVTT subtitles and lesson notes | [Open](./labs/build-a-multimedia-player/) |
 
 **Evidence boundaries:** the learner's freeCodeCamp screenshots confirm the activities, including Workshop 02 (**42/42**) and the **original Recipe Page submission at 100%**, plus Workshop 03 **19/19 (100%)** and the **original Travel Agency Page at 100%**, plus **Workshop 04 (9/9 steps, 100%)** and **Workshop 05 (13/13 steps, 100%)**. The archived Recipe Page and Travel Agency Page sources are **revised editions**; their edited content has not been independently re-tested in freeCodeCamp or in the learner's browser. Code-check success does not establish cross-browser compliance, accessible behavior or resource availability.
 
@@ -103,6 +104,8 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 **Lab 10 evidence:** The learner reported a pass and supplied the lab screenshot. The rebuilt local edition uses a sample checkout cart, an offline WebP image and a native HTML form. All 18 supplied conditions were checked structurally against the local source. The official checker was not independently rerun against that edition.
 
 **Lab 11 evidence:** The final screenshot shows the learner’s original submission passing **15/15**. The archive replaces placeholder text with an illustrative Rise Beyond review and was checked against the 15 structural conditions.
+
+**Lab 12 evidence:** The learner’s final screenshot shows **27/27**. The archive replaces placeholder URLs and labels with the official media sources and descriptive content. The rebuilt source passed the 27 local structural checks. Media playback remains a separate browser verification.
 
 ## Repository structure
 
@@ -214,7 +217,11 @@ freecodecamp-responsive-web-design/
 │   │   ├── index.html
 │   │   ├── README.md
 │   │   └── REVIEW.md
-│   └── design-a-movie-review-page/
+│   ├── design-a-movie-review-page/
+│   │   ├── index.html
+│   │   ├── README.md
+│   │   └── REVIEW.md
+│   └── build-a-multimedia-player/
 │       ├── index.html
 │       ├── README.md
 │       └── REVIEW.md
@@ -269,6 +276,7 @@ The cumulative [RWD_REVIEW.md](./RWD_REVIEW.md) links concepts across lessons, d
 | Accessible Audio Controller | [HTML](./workshops/build-an-accessible-audio-controller/index.html) | [README](./workshops/build-an-accessible-audio-controller/README.md) | [REVIEW](./workshops/build-an-accessible-audio-controller/REVIEW.md) |
 | Checkout Page | [HTML](./labs/build-a-checkout-page/index.html) | [README](./labs/build-a-checkout-page/README.md) | [REVIEW](./labs/build-a-checkout-page/REVIEW.md) |
 | Movie Review Page | [HTML](./labs/design-a-movie-review-page/index.html) | [README](./labs/design-a-movie-review-page/README.md) | [REVIEW](./labs/design-a-movie-review-page/REVIEW.md) |
+| Multimedia Player | [HTML](./labs/build-a-multimedia-player/index.html) | [README](./labs/build-a-multimedia-player/README.md) | [REVIEW](./labs/build-a-multimedia-player/REVIEW.md) |
 
 ## View and inspect the work
 
@@ -316,6 +324,8 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 
 **Lab 11 connection:** The review presents a descriptive poster, an accessible numeric rating and a cast list under a separate heading. Decorative stars are hidden from the accessibility tree while the equivalent numeric value remains exposed. See the [Lab 11 review](./labs/design-a-movie-review-page/REVIEW.md).
 
+**Lab 12 connection:** Native controls, descriptive player names and WebVTT cues extend the earlier audio and video exercises with a timed-text resource and separately readable lesson notes. See the [Lab 12 review](./labs/build-a-multimedia-player/REVIEW.md).
+
 ## Subject roadmap
 
 | Subject | Coverage | Status |
@@ -350,6 +360,7 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 | Accessible audio controls | Native range semantics, multiple ID references and accessible names | Practiced in Workshop 15, **7/7 steps (100%)** |
 | Accessible checkout | Explicit labels, native validation, ARIA descriptions and format guidance | Practiced in Lab 10 with 18 local source checks |
 | Accessible movie review | Main and heading order, descriptive image text, decorative rating symbols and cast list semantics | Practiced in Lab 11, 15/15 checks in the original submission |
+| Accessible multimedia | Labelled native players, media source MIME types, timed subtitles and independent text notes | Practiced in Lab 12, 27/27 checks in the original submission |
 | Further HTML | Complex header associations, expanded forms and wider accessibility checks | Planned |
 | CSS fundamentals | Selectors, cascade, colors, typography, box model | Planned |
 | CSS layout and responsive design | Flexbox, Grid, positioning, media queries | Planned |

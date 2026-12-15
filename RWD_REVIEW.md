@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–15, Labs 01–11 and Certification Project 01 documented.
+> **Status:** In progress — Workshops 01–15, Labs 01–12 and Certification Project 01 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -50,10 +50,11 @@ For every concept, ask:
 | 25 | Native audio controls and accessible slider naming through ID references | Practiced / explained | [Workshop 15](./workshops/build-an-accessible-audio-controller/), **7/7 steps (100%)** |
 | 26 | Checkout semantics, required state, accessible form instructions and native validation | Practiced / explained | [Lab 10](./labs/build-a-checkout-page/), 18 local source checks passed |
 | 27 | Movie review landmarks, poster alternatives, decorative stars and cast credits | Practiced / explained | [Lab 11](./labs/design-a-movie-review-page/), **15/15 checks** |
-| 28 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
-| 29 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 30 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 31 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 28 | Native multimedia, accessible playback labels, WebVTT and notes | Practiced / explained | [Lab 12](./labs/build-a-multimedia-player/), **27/27 checks** |
+| 29 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
+| 30 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 31 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 32 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -1148,6 +1149,33 @@ Each list item marks one actor–character pair. The actor name is inside b and 
 156. Apply the visual-plus-text pattern to the quality flag of a coastal observation.
 
 Read [Lab 11 REVIEW](./labs/design-a-movie-review-page/REVIEW.md) for the full acceptance matrix, Console inspection, British English IPA and 28 practice questions.
+
+---
+
+## Part 28 — Build a Multimedia Player
+
+**Evidence** — The learner’s screenshot shows 27/27 checks passing. The local version corrects placeholder media metadata and adds real course URLs, English timed text and a written summary. All 27 supplied structural conditions were checked separately for the archive. [Lab 12 README](./labs/build-a-multimedia-player/README.md)
+
+### Source, player and timed text
+
+The audio and video elements expose native controls. Source children identify their audio/mpeg and video/mp4 resources. A track child after the MP4 source associates English WebVTT subtitles with the video. A separate link in the notes points to the original timed text. This lets a reader consult both an original summary and the course’s time-coded text.
+
+### Accessible identification and delivery
+
+The section headings provide navigation and the two aria-label values identify their respective controls. Source and track are void elements, yet the parent players require corresponding closing tags. The cross-origin track is requested through the video’s anonymous CORS mode; the media and text responses must be compatible with that request. Confirm actual playback and subtitle visibility separately from positive DOM checks.
+
+### Transfer and review prompts
+
+A coastal survey tutorial could combine a spoken description of equipment, a native video player with synchronized instructions, and readable notes for users who cannot play the video at that moment.
+
+157. What distinguishes the source element from the track element?
+158. How do kind, srclang and label describe the English track?
+159. Why can an exercise pass DOM checks even if the media does not load?
+160. How would you isolate a timed-text loading error from a media decoding error?
+161. Which elements have closing tags, and which are void?
+162. Design three sections for an accessible fieldwork media page.
+
+Read [Lab 12 REVIEW](./labs/build-a-multimedia-player/REVIEW.md) for the acceptance matrix, debugging, vocabulary and 28 practice questions.
 
 ---
 
