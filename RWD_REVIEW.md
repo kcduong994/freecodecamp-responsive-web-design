@@ -1,8 +1,8 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–15, Labs 01–12 and Certification Project 01 documented.
+> **Status:** Pre-CSS study edition — HTML, Computers and a cross-topic assessment. Activity records cover Workshops 01–15, Labs 01–12 and Certification Project 01.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
-> **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
+> **Next curriculum section:** CSS, after the official Computer Basics Review and Quiz.
 
 ## Purpose and learning framework
 
@@ -18,6 +18,228 @@ For every concept, ask:
 6. **How can we inspect it?** What do the source, Preview, Elements and Network panels establish?
 
 **Scope labels:** *Practiced* = used in completed coursework; *Explained* = interpretation; *Extension* = material beyond the exercise; *Planned* = future topic.
+
+<a id="sach-on-html"></a>
+
+## Sách ôn HTML trước CSS
+
+### Cách dùng sách
+
+Đọc theo chủ đề để nắm nguyên tắc, rồi mở một bài đã làm để kiểm chứng trên mã thật. Với mỗi ví dụ, tự dự đoán bốn điều: cây DOM, tài nguyên được tải, hành vi khi tương tác và thông tin công nghệ hỗ trợ có thể nhận được. Cuối cùng đối chiếu dự đoán với trình duyệt và lời giải. Các ví dụ mới dưới đây dùng để tự luyện. Các Part đã đánh số lưu lịch sử hoạt động và bằng chứng của từng bài.
+
+| Lộ trình đọc | Kết quả cần đạt | Bài thực hành tham chiếu |
+| --- | --- | --- |
+| [Chương 1](#chuong-1) · Cấu trúc HTML, DOM và tài nguyên | Viết được trang hoàn chỉnh và giải thích vì sao Preview có thể vẫn hiện mã sai | [Curriculum Outline](./workshops/build-a-curriculum-outline/) · [Camperbot](./labs/debug-camperbots-profile-page/) |
+| [Chương 2](#chuong-2) · Ngữ nghĩa, văn bản và liên kết | Chọn thẻ theo ý nghĩa, xây heading và điều hướng | [Cat Blog](./workshops/build-a-cat-blog-page/) · [Coding Journey](./workshops/debug-a-coding-journey-blog-page/) |
+| [Chương 3](#chuong-3) · Hình ảnh, SVG, media và iframe | Biết tài nguyên nào tải, mục đích của từng văn bản tương đương | [Movie Review](./labs/design-a-movie-review-page/) · [Multimedia Player](./labs/build-a-multimedia-player/) |
+| [Chương 4](#chuong-4) · Biểu mẫu và bảng dữ liệu | Suy ra dữ liệu gửi, kiểm tra ràng buộc và đọc đúng hàng/cột | [Survey Form](./certification-projects/build-a-survey-form/) · [Tech Conference](./workshops/build-a-tech-conference-schedule-table/) |
+| [Chương 5](#chuong-5) · Khả năng tiếp cận và quy trình kiểm chứng | Giải thích tên, vai trò, giá trị và cách thử bằng bàn phím | [Accessible Audio Controller](./workshops/build-an-accessible-audio-controller/) · [Checkout](./labs/build-a-checkout-page/) |
+| [Part 29](#computers-review) · Computers | Làm chủ tệp, đường dẫn, trình duyệt, tìm kiếm và công cụ | [Tài liệu đầy đủ 16 bước](./computers/computer-basics/REVIEW.md) |
+| [Bài tự kiểm trước CSS](#bai-tu-kiem) | Sửa được một trang HTML có lỗi và kiểm chứng stylesheet đầu tiên | Tình huống tổng hợp và đáp án ở cuối sách |
+
+<a id="chuong-1"></a>
+
+### Chương 1 — Cấu trúc HTML, DOM và tài nguyên
+
+**Mô hình cần nhớ.** HTML mô tả cấu trúc và ngữ nghĩa. Trình phân tích cú pháp đọc văn bản nguồn và tạo DOM (*Document Object Model*, mô hình tài liệu dạng cây). Trình duyệt kết hợp DOM với quy tắc kiểu dáng để trình bày. Giao diện mặc định của heading hay nút là một biểu hiện của kiểu mặc định. Khi CSS đổi, ý nghĩa của phần tử vẫn đến từ cấu trúc và thuộc tính của nó.
+
+```html
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhật ký khảo sát cửa sông</title>
+  <meta name="description" content="Ghi chú khảo sát, vị trí đo và bảng số liệu.">
+</head>
+<body>
+  <main>
+    <h1>Nhật ký khảo sát cửa sông</h1>
+    <p>Theo dõi độ mặn tại các trạm theo thời gian.</p>
+  </main>
+</body>
+</html>
+```
+
+| Chi tiết | Điều nó chi phối | Lỗi thường gặp và cách nhận ra |
+| --- | --- | --- |
+| `<!doctype html>` | Giúp trình duyệt dùng chế độ tiêu chuẩn với tài liệu HTML hiện đại | Trang thiếu doctype có thể vào chế độ tương thích cũ. Xem mã nguồn và kiểm tra bằng validator. |
+| `lang` | Ngôn ngữ gốc của tài liệu, có thể ghi đè trên đoạn đổi ngôn ngữ | Đọc tiếng Việt với giọng ngôn ngữ khác. Chọn `vi` cho trang tiếng Việt. |
+| `charset` | Cách giải mã ký tự của tài liệu | Chữ có dấu thành ký tự lạ. Lưu tệp bằng UTF-8 và khai báo sớm trong head. |
+| Viewport | Gợi ý trình duyệt di động dùng chiều rộng thiết bị làm cơ sở bố cục | Có viewport vẫn phải kiểm tra nội dung có tràn ngang và điều khiển có dùng được khi phóng to. |
+| `title`, meta description | Tiêu đề tài liệu và phần mô tả cho tác nhân đọc metadata | Tiêu đề trên tab khác vai trò với `h1`. Công cụ tìm kiếm có thể chọn đoạn mô tả khác khi hiển thị kết quả. |
+| `id` và `class` | `id` định danh duy nhất trong tài liệu. `class` nhóm các phần tử dùng chung đặc điểm. | Trùng ID làm fragment, nhãn hoặc ARIA tham chiếu mơ hồ. Nhiều giá trị class cách nhau bằng khoảng trắng. |
+
+**Cú pháp có ảnh hưởng thực tế.** Trong `<p>Độ mặn <strong>đang tăng</strong>.</p>`, thẻ mở và đóng bao lấy nội dung, còn toàn bộ cấu trúc là phần tử. Hãy đóng thẻ theo thứ tự ngược của lúc mở. `img`, `input`, `meta`, `link`, `source` và `track` là phần tử rỗng, không có thẻ đóng. Với thuộc tính Boolean như `required`, `controls` và `disabled`, sự hiện diện kích hoạt thuộc tính, kể cả dạng `required="false"`. Dùng `&amp;` cho dấu `&` trong chuỗi cần escape và `&lt;` để hiển thị dấu `<` dưới dạng chữ. Dùng UTF-8 cho ký tự tiếng Việt thông thường.
+
+**Nguồn và DOM là hai điểm quan sát.** Thử đưa một `<div>` vào trong `<p>`, rồi so sánh View Source với Elements. Trình duyệt tự đóng đoạn trước khối `div`, vì vậy DOM có thể khác với thứ tự lồng thẻ bạn dự định. Với bảng, trình duyệt cũng có thể chèn `tbody` khi phân tích markup. Dựa vào nguồn để sửa cú pháp, dựa vào DOM để thấy cây thật mà selector và công nghệ hỗ trợ sử dụng.
+
+**Vai trò của script.** `<script src="app.js" defer></script>` là ví dụ tải script cổ điển bên ngoài để chạy sau khi phân tích HTML. `defer` có ý nghĩa khác với `async`, vốn cho phép script chạy khi tải xong mà không đảm bảo thứ tự giữa các script độc lập. Trong các bài HTML, nút gốc vẫn có focus và nhận thao tác. Nút `type="button"` cần hành vi được gắn thêm nếu muốn điều khiển phát nhạc hay thay đổi giỏ hàng.
+
+[WHATWG HTML](https://html.spec.whatwg.org/) · [MDN Structuring content with HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content)
+
+<a id="chuong-2"></a>
+
+### Chương 2 — Ngữ nghĩa, văn bản và liên kết
+
+| Muốn diễn đạt | Lựa chọn | Cách kiểm tra quyết định |
+| --- | --- | --- |
+| Nội dung chính của tài liệu | `main` | Nội dung người đọc đến để xem có nằm trong vùng chính không? |
+| Điều hướng chính | `nav` | Đây có phải một nhóm liên kết giúp điều hướng trang hoặc site không? |
+| Chủ đề có tiêu đề | `section` với heading | Nếu liệt kê các heading, người đọc có biết từng nhóm nói về gì không? |
+| Nội dung có thể đọc độc lập | `article` | Một bài blog hoặc một mục sự kiện có thể được tham chiếu, đọc hay phân phối riêng. |
+| Nhóm phục vụ bố cục hoặc kiểu dáng | `div` hoặc `span` | Dùng phần tử tổng quát khi nội dung chưa cần ngữ nghĩa riêng. |
+| Thông tin phụ có liên hệ | `aside` | Ví dụ một chú thích về thiết bị bên cạnh bài mô tả phương pháp. |
+| Vùng đầu, cuối hoặc liên hệ | `header`, `footer`, `address` | `address` dành cho thông tin liên hệ của tài liệu hoặc bài viết liên quan. Header bên trong article có ngữ cảnh khác header cấp trang. |
+
+Coi heading là dàn bài. Một `h1` rõ ràng giúp định danh trang. Dùng `h2` cho các phần ngang cấp, `h3` cho tiểu mục thuộc một `h2`. Nếu muốn chữ nhỏ hoặc lớn, hãy đổi kiểu dáng về sau. Từ title, heading, văn bản và link rõ nghĩa, trình duyệt lẫn các hệ thống khác có thêm dữ liệu để mô tả và điều hướng trang.
+
+**Văn bản có ngữ nghĩa.** `strong` nhấn tầm quan trọng, `em` diễn đạt trọng âm có thể đổi sắc thái câu. `b` thu hút chú ý tới từ khóa hoặc tên diễn viên, `i` đánh dấu giọng văn hoặc thuật ngữ có ngữ cảnh khác. `q` đánh dấu trích dẫn ngắn, `blockquote` đánh dấu trích dẫn khối, thuộc tính `cite` có thể chứa URL nguồn và phần tử `cite` đánh dấu tên tác phẩm. Với chữ viết tắt, giới thiệu tên đầy đủ ở lần đầu ngay trong nội dung, có thể dùng `abbr` bổ sung. Dùng `time datetime="2026-12-15"` cho ngày hiển thị theo cách người đọc hiểu.
+
+**Văn bản chuyên biệt.** `code` đánh dấu mã, `pre` giữ khoảng trắng cho đoạn mã nhiều dòng, `kbd` biểu diễn đầu vào và `samp` biểu diễn đầu ra mẫu. `sub` và `sup` phù hợp với H<sub>2</sub>O hoặc m<sup>2</sup>. Công thức có cấu trúc phức tạp cần giải pháp biểu diễn toán học như MathML. `ruby` cùng `rt` gắn chú âm cho văn bản. `s` biểu thị nội dung không còn đúng hoặc thích hợp, `del` dùng cho nội dung bị xóa trong bản chỉnh sửa. `u` có thể đánh dấu chú giải phi văn bản, ví dụ từ viết sai.
+
+**Danh sách và liên kết.** Dùng `ol` khi đổi thứ tự sẽ đổi ý nghĩa, `ul` khi các mục không phụ thuộc thứ tự và `dl` khi cần nhóm thuật ngữ–mô tả hay cặp tên–giá trị. Dùng `a[href]` để điều hướng, `button` cho thao tác. Viết tên như **Xem số liệu Trạm A** để hiểu được đích ngay cả khi đọc danh sách link riêng. Fragment `#station-a` khớp với ID duy nhất. `mailto:` và `tel:` bàn giao cho ứng dụng đã cấu hình trên thiết bị. Khi chủ động mở tab mới, báo trước nếu hữu ích và dùng `rel="noopener"` nếu cần biểu thị và bảo đảm cách ly opener cả trên trình duyệt cũ. `noreferrer` còn ảnh hưởng đến thông tin referrer.
+
+[MDN HTML text and document structure](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content) · [WHATWG HTML elements](https://html.spec.whatwg.org/multipage/semantics.html)
+
+<a id="chuong-3"></a>
+
+### Chương 3 — Hình ảnh, SVG, media và iframe
+
+| Tình huống | Markup thích hợp | Điều phải thử |
+| --- | --- | --- |
+| Ảnh có thông tin | `img` với `alt` giải thích thông tin liên quan | Tắt tải ảnh hoặc đọc accessibility tree và xem ý chính còn đủ không. |
+| Ảnh chỉ làm đẹp | `img alt=""` khi cần đặt ảnh trong HTML | Đọc luồng nội dung với công nghệ hỗ trợ và kiểm tra ảnh có bị đọc thừa không. |
+| Ảnh là toàn bộ link | `a` chứa ảnh với văn bản thay thế nêu đích hoặc hành động | Tên của link phải giúp dự đoán đích. |
+| Hình, biểu đồ hoặc trích đoạn có chú thích | `figure` và `figcaption` | Chú thích thêm ngữ cảnh. Với biểu đồ phức tạp, cung cấp mô tả hoặc bảng dữ liệu. |
+| Biểu tượng hoặc sơ đồ vector | SVG có `viewBox` và kích thước phù hợp | Kiểm tra tỉ lệ. Nếu SVG nằm trong nút có tên rõ, có thể ẩn biểu tượng trang trí dư thừa. |
+| Audio/video trực tiếp | `audio` hoặc `video` với `controls`, `src` hoặc `source` | Thử phát, dừng, tua, âm lượng và kiểm tra ở kích thước màn hình nhỏ. |
+| Tài liệu hoặc player do bên thứ ba phục vụ | `iframe` có `title` mô tả nội dung, URL nhúng đúng | Kiểm tra focus, khả năng nhúng, quyền cần thiết và lựa chọn mở tài nguyên trực tiếp. |
+
+**Chọn ảnh theo nhu cầu.** JPEG hoặc WebP có thể phù hợp cho ảnh chụp, PNG hữu ích khi cần dữ liệu raster không mất mát và SVG phù hợp hình vector. Kích thước khai báo `width` và `height` có thể giúp giữ chỗ trước khi ảnh tải. Khi học responsive images, dùng `srcset` và `sizes` để trình duyệt chọn ứng viên phù hợp hoặc `picture` nếu cần nguồn khác nhau theo điều kiện.
+
+**Ví dụ video cùng origin.** Đường dẫn bên dưới là một bố cục tệp mẫu cho bài thực hành.
+
+```html
+<h2>Đo độ mặn tại trạm ven bờ</h2>
+<video controls width="600" aria-label="Video hướng dẫn đo độ mặn">
+  <source src="assets/salinity-demo.mp4" type="video/mp4">
+  <track src="assets/salinity-vi.vtt" kind="captions" srclang="vi" label="Tiếng Việt">
+  <p><a href="assets/salinity-demo.mp4">Mở video đo độ mặn</a></p>
+</video>
+<p><a href="transcript.html">Đọc bản chép lời và mô tả thao tác</a></p>
+```
+
+`source` cung cấp tài nguyên âm thanh/hình ảnh. `track` cung cấp văn bản được đồng bộ theo mốc thời gian. `kind="captions"` phù hợp khi cần cả lời nói lẫn âm thanh có ý nghĩa. Subtitles thường phục vụ người cần văn bản của lời thoại, ví dụ người đọc bản dịch. Bản chép lời tách khỏi trình phát cho phép đọc và tìm kiếm toàn bộ nội dung. Với video có thông tin quan trọng chỉ thể hiện bằng hình, cân nhắc mô tả âm thanh và bản chép lời mô tả. Bản tóm tắt giúp tra nhanh và chỉ bao quát nội dung đã tóm tắt.
+
+**Đọc sự cố theo lớp.** Kiểm tra URL media đang chọn, sau đó nội dung phản hồi và khả năng giải mã, rồi thử phụ đề riêng. Với phụ đề khác origin, đối chiếu chế độ CORS trên video và phần đầu phản hồi của máy chủ. Với iframe, trang đích có thể giới hạn nơi được phép nhúng. Việc thấy URL hợp lệ hoặc status `200` chưa xác nhận âm thanh, hình ảnh và phụ đề hoạt động.
+
+[W3C WAI Images](https://www.w3.org/WAI/tutorials/images/) · [W3C WAI Making Audio and Video Media Accessible](https://www.w3.org/WAI/media/av/) · [MDN track](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track)
+
+<a id="chuong-4"></a>
+
+### Chương 4 — Biểu mẫu và bảng dữ liệu
+
+#### Từ nhãn nhìn thấy tới dữ liệu biểu mẫu
+
+```html
+<form action="search.html" method="get">
+  <fieldset>
+    <legend>Tra cứu mẫu nước</legend>
+    <label for="station">Mã trạm</label>
+    <input id="station" name="station" type="text"
+           required pattern="[A-Z][0-9]{2}" aria-describedby="station-help">
+    <p id="station-help">Một chữ cái in hoa và hai chữ số, ví dụ A01.</p>
+    <label><input type="checkbox" name="verified" value="yes"> Chỉ mẫu đã kiểm tra</label>
+  </fieldset>
+  <button type="submit">Tìm mẫu</button>
+</form>
+```
+
+Giả sử nhập `A01` và đánh dấu checkbox, dữ liệu có hai cặp `station=A01` và `verified=yes`. Bỏ dấu chọn làm cặp `verified` vắng mặt. `id` nhận tham chiếu từ nhãn hoặc ARIA, `name` là khóa gửi và `value` là giá trị. `action` chỉ đích, trang đích trong ví dụ cần được tạo nếu thực sự gửi. Dùng dữ liệu giả khi ôn tập.
+
+| Kiểu tình huống | Quy tắc | Kiểm chứng |
+| --- | --- | --- |
+| Một lựa chọn trong một nhóm | Radio có chung `name` và từng `value` riêng; nhóm có `fieldset` và `legend` khi phù hợp | Chọn một mục khác, xem mục trước bị bỏ chọn và xem giá trị gửi. |
+| Nhiều lựa chọn | Các checkbox độc lập; có thể gửi nhiều giá trị dưới cùng tên | Thử hai lựa chọn cùng tên và kiểm tra dữ liệu có cả hai giá trị. |
+| Ô bắt buộc | Dùng `required` trên điều khiển hỗ trợ, thêm hướng dẫn nhìn thấy được | Thử chuỗi trống và chuỗi sai mẫu. Với `pattern`, biểu thức áp dụng cho toàn bộ giá trị khi có giá trị. |
+| Mã định danh, số thẻ mẫu | `type="text"` giữ định dạng, `inputmode` gợi ý bàn phím | Thử `0012` và xem số 0 đầu vẫn còn. |
+| Đại lượng thực sự là số | Chọn kiểu số với `min`, `max`, `step` dựa trên đơn vị và miền hợp lệ | Thử giá trị biên, bước thập phân, giá trị âm khi ngữ cảnh cho phép. |
+| Dữ liệu hiện diện khi gửi | Điều khiển có tên và đủ điều kiện; ô `disabled` thường bị bỏ qua, ô `readonly` thường vẫn gửi | Trong Console của chính trang thử, xem `[...new FormData(document.querySelector("form"))]` mà chưa submit. |
+
+GET đặt dữ liệu vào query và phù hợp tra cứu. POST thường gửi dữ liệu trong thân yêu cầu. HTTPS, kiểm tra tại máy chủ và việc ghi dữ liệu là các vấn đề riêng. Validation gốc giúp người dùng sửa lỗi sớm. `type="email"` kiểm tra dạng địa chỉ, chưa chứng minh hộp thư tồn tại. Với bài Checkout, văn bản hướng dẫn mô tả định dạng mẫu, không dùng dữ liệu thẻ thật.
+
+#### Bảng cần trả lời ô này thuộc hàng và cột nào
+
+```html
+<table>
+  <caption>Độ mặn đo tại hai trạm, đơn vị ppt</caption>
+  <thead>
+    <tr>
+      <th scope="col">Thời điểm</th>
+      <th scope="col">Trạm A</th>
+      <th scope="col">Trạm B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">09:00</th>
+      <td>8.2</td>
+      <td>11.0</td>
+    </tr>
+    <tr>
+      <th scope="row">10:00</th>
+      <td colspan="2">Tạm dừng đo</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+Đọc ô `11.0` thành **09:00, Trạm B, 11.0 ppt**. `caption` cung cấp tên và ngữ cảnh, `th` cung cấp tiêu đề còn `td` chứa giá trị. `thead`, `tbody`, `tfoot` chia nhóm hàng. `colspan="2"` chiếm hai vị trí trong lưới, `rowspan` chiếm nhiều hàng. Đếm số cột hiệu dụng sau khi gộp, kiểm tra nội dung gộp thực sự áp dụng cho các ô đó và tránh suy ra dữ liệu thiếu bằng số 0. Với bảng nhiều lớp, cân nhắc đơn giản hóa hoặc mã hóa quan hệ `headers` và `id` cụ thể. Hàng tổng kết vẫn cần cập nhật khi dữ liệu đổi.
+
+[W3C WAI Forms Tutorial](https://www.w3.org/WAI/tutorials/forms/) · [W3C WAI Tables Tutorial](https://www.w3.org/WAI/tutorials/tables/)
+
+<a id="chuong-5"></a>
+
+### Chương 5 — Khả năng tiếp cận và kiểm chứng
+
+**Bốn câu hỏi cho một điều khiển.** Người dùng đang tương tác với gì (**role**), nó tên gì (**name**), có trạng thái hoặc giá trị nào (**state/value**), còn hướng dẫn bổ sung gì (**description**)? Nút HTML có sẵn vai trò và hành vi bàn phím. HTML cũng cung cấp trạng thái như `required`, `checked` và `disabled`. Ưu tiên các cơ chế gốc; ARIA mô tả thông tin cho công nghệ hỗ trợ và không tự viết hành vi tương tác.
+
+| Cơ chế | Tác dụng | Ví dụ liên hệ |
+| --- | --- | --- |
+| Nội dung của nút, `label[for]` | Đặt tên nhìn thấy và xác định điều khiển | Checkout có nhãn và trường nhập khớp ID. |
+| `aria-labelledby` | Dùng văn bản từ một hoặc nhiều ID làm tên | Slider của Workshop 15 ghép hai phần văn bản theo thứ tự tham chiếu. |
+| `aria-label` | Đặt tên trực tiếp khi cơ chế phù hợp không có nhãn có thể tham chiếu | Lab Multimedia đặt tên cho hai trình phát. |
+| `aria-describedby` | Nối điều khiển với hướng dẫn bổ sung | Checkout đọc tên trường trước và có mô tả định dạng số thẻ. |
+| `aria-hidden="true"` | Loại phần tử và nội dung con khỏi cây tiếp cận, vẫn có thể nhìn thấy | Giữ điểm chính xác bên ngoài cụm sao trang trí. Không dùng trên phần tử đang nhận focus hoặc vùng chứa điều khiển tương tác. |
+
+Có thể tổ chức nguyên tắc tiếp cận theo **POUR**: *Perceivable* (cảm nhận được), *Operable* (thao tác được), *Understandable* (dễ hiểu) và *Robust* (tương thích đủ vững). Ví dụ một form có nhãn và gợi ý bằng chữ, dùng được với Tab, có thông báo cụ thể khi sai và dùng các điều khiển gốc có ý nghĩa. Thử phóng to, thử bỏ màu đi trong cách đọc trạng thái và xem focus còn rõ ở màn hình hẹp. Tiêu chí tự kiểm giúp phát hiện lỗi thường gặp; việc đánh giá đạt một tiêu chuẩn cần quy trình và phạm vi rõ ràng.
+
+| Lớp kiểm tra | Câu hỏi | Bằng chứng |
+| --- | --- | --- |
+| Nguồn | Thẻ, thuộc tính, ID và cấu trúc có đúng không? | Validator, mã nguồn đã lưu, kiểm tra bài học. |
+| DOM | Trình duyệt tạo cây nào? | Elements, so sánh với View Source nếu trình phân tích cú pháp sửa cây. |
+| Tải tài nguyên | Trình duyệt yêu cầu đúng URL và nhận đúng nội dung không? | Network và Console, mở Response và Headers. |
+| Hành vi | Có sử dụng chức năng theo đúng ý định được không? | Thử click, bàn phím, gửi form giả hoặc phát media, ghi kết quả quan sát. |
+| Tiếp cận | Tên, vai trò, giá trị, luồng focus và văn bản thay thế được cung cấp ra sao? | Accessibility panel và kiểm tra thực tế bằng bàn phím, trình đọc màn hình khi có. |
+| Responsive | Trang còn đọc được khi chiều rộng thay đổi hoặc phóng to? | Thử ở cửa sổ nhỏ, phóng to và kiểm tra tràn ngang, chữ, focus. |
+
+**Một lỗi, một giả thuyết, một phép thử.** Ví dụ nhãn Billing hiển thị nhưng click vào nhãn không đưa focus tới ô. Kiểm tra `for`, `id` và ID trùng trước. Nếu label khớp nhưng công nghệ hỗ trợ đọc tên khác, kiểm tra tên tính toán và ARIA đang ghi đè. Dùng validator để phát hiện cả lỗi người dùng chưa nhìn thấy. Trong bài học, lưu riêng số kiểm tra chính thức, các chỉnh sửa sau nộp và những gì đã quan sát trong trình duyệt.
+
+[W3C WAI Accessible Names and Descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/) · [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Nu HTML Checker](https://validator.w3.org/nu/)
+
+### Thuật ngữ cần nói được trước CSS
+
+| Thuật ngữ | IPA Anh–Anh | Cách đọc gần đúng và nghĩa |
+| --- | --- | --- |
+| HyperText Markup Language (HTML) | /ˈhaɪ.pə.tekst ˈmɑːk.ʌp ˈlæŋ.ɡwɪdʒ/ | Hai-pờ-tekst mac-ắp leng-guịch, ngôn ngữ đánh dấu siêu văn bản |
+| Cascading Style Sheets (CSS) | /kæsˈkeɪ.dɪŋ staɪl ʃiːts/ | Kes-kây-đing stai-l shiits, ngôn ngữ định kiểu cho tài liệu |
+| Document Object Model (DOM) | /ˈdɒk.jə.mənt ˈɒb.dʒɪkt ˈmɒd.əl/ | Đóc-yờ-mầnt ób-jịkt mó-đồl, mô hình cây tài liệu dạng đối tượng |
+| Semantic HTML | /sɪˈmæn.tɪk ˌeɪtʃ.tiː.emˈel/ | Si-man-tịk âych-ti-em-el, HTML có ngữ nghĩa |
+| Accessibility | /əkˌses.əˈbɪl.ə.ti/ | Ợc-xe-sờ-bi-lờ-ti, khả năng tiếp cận |
+| Label / description | /ˈleɪ.bəl/ · /dɪˈskrɪp.ʃən/ | Lây-bồl / đi-skríp-shần, nhãn / mô tả |
+| Constraint validation | /kənˈstreɪnt ˌvæl.ɪˈdeɪ.ʃən/ | Cần-strâynt va-li-đây-shần, kiểm tra ràng buộc |
+| Selector / cascade | /sɪˈlek.tə/ · /kæsˈkeɪd/ | Si-léc-tờ / kes-kâyd, bộ chọn / cơ chế chọn giá trị kiểu thắng khi nhiều quy tắc áp dụng |
 
 ## Learning map
 
@@ -51,7 +273,7 @@ For every concept, ask:
 | 26 | Checkout semantics, required state, accessible form instructions and native validation | Practiced / explained | [Lab 10](./labs/build-a-checkout-page/), 18 local source checks passed |
 | 27 | Movie review landmarks, poster alternatives, decorative stars and cast credits | Practiced / explained | [Lab 11](./labs/design-a-movie-review-page/), **15/15 checks** |
 | 28 | Native multimedia, accessible playback labels, WebVTT and notes | Practiced / explained | [Lab 12](./labs/build-a-multimedia-player/), **27/27 checks** |
-| 29 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
+| 29 | Computers / Computer Basics | Theory review and self-practice | [Course map and review](./computers/computer-basics/README.md) |
 | 30 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
 | 31 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
 | 32 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
@@ -1178,6 +1400,95 @@ A coastal survey tutorial could combine a spoken description of equipment, a nat
 Read [Lab 12 REVIEW](./labs/build-a-multimedia-player/REVIEW.md) for the acceptance matrix, debugging, vocabulary and 28 practice questions.
 
 ---
+
+<a id="computers-review"></a>
+
+## Part 29 — Computers / Computer Basics
+
+Computer Basics gồm **14 bài lý thuyết, một Review và một Quiz**. Đây là một chương học độc lập giữa HTML và CSS. Phần này có tài liệu lý thuyết và câu tự luyện trong [computers/computer-basics](./computers/computer-basics/README.md). Ảnh học tập ghi nhận 0/16. Việc xuất bản tài liệu chưa thay đổi tiến độ trên freeCodeCamp.
+
+| Chủ đề | Liên hệ với HTML | Vì sao cần trước CSS |
+| --- | --- | --- |
+| Máy tính, mạng và công cụ | Trình soạn thảo lưu mã lên ổ, trình duyệt đọc mã và tải tài nguyên | Tách lỗi sửa/lưu tệp, lỗi mạng và lỗi kiểu dáng. |
+| Hệ thống tệp | `href` và `src` dựa vào địa chỉ của tài liệu | Tìm chính xác stylesheet được liên kết và tài nguyên được dẫn từ bên trong CSS. |
+| Duyệt web hiệu quả | Dùng trình duyệt, URL, DevTools và nguồn tham khảo | Thử một thay đổi nhỏ rồi đọc Network, Elements, Styles và Computed để thấy nguyên nhân. |
+
+Ví dụ một trang dựng được biểu mẫu nhưng không hiện phông chữ. Đầu tiên xác nhận trang mở đúng thư mục, stylesheet thực sự tải và phân tích được. Sau đó mới kiểm tra URL của phông trong CSS, trạng thái phản hồi, quy tắc áp dụng và kiểu chữ dự phòng. Cách làm này nối kiến thức Computer Basics với việc gỡ lỗi CSS.
+
+[Ôn chi tiết 16 bước và làm 16 câu có lời giải](./computers/computer-basics/REVIEW.md) · [Mở chương trình freeCodeCamp](https://www.freecodecamp.org/learn/computer-basics)
+
+<a id="bai-tu-kiem"></a>
+
+## Bài tự kiểm trước CSS
+
+### Tình huống tích hợp
+
+Bạn đang làm một trang ghi chép đo độ mặn tại `pages/survey.html`. Trang có bảng mẫu theo giờ, ảnh vị trí trạm và form lọc số liệu. Ảnh ở `assets/stations.webp` và stylesheet ở `styles/site.css`, cả hai thư mục nằm ngang cấp với `pages`. Các đoạn sau được rút từ một bản đang lỗi:
+
+```html
+<link rel="stylesheet" href="styles/site.css">
+<main>
+  <h1>Ghi chép đo độ mặn</h1>
+  <h3>Bản đồ trạm</h3>
+  <img src="../assets/Stations.webp" alt="image">
+  <a href="#results">Bấm vào đây</a>
+  <form>
+    <label for="station-code">Mã trạm</label>
+    <input id="station" name="station" type="number" required="false">
+    <p id="station-format">Mã gồm ba chữ số, ví dụ 007.</p>
+  </form>
+  <section id="results">
+    <h2>Kết quả</h2>
+    <table>
+      <tr><td>Giờ</td><td>Trạm A</td></tr>
+      <tr><td>09:00</td><td>8.2</td></tr>
+    </table>
+  </section>
+</main>
+```
+
+Sửa đường dẫn; giải thích ý nghĩa heading; viết lại văn bản thay thế nếu ảnh minh họa vị trí A ở cửa sông và B phía thượng lưu; đổi tên liên kết; sửa association của form và giữ được mã `007`; đưa các quan hệ hàng/cột vào bảng. Sau đó thử một quy tắc CSS nhỏ với màu tiêu đề, quan sát trình duyệt khi viết sai một ký tự trong `href` và khi viết selector khớp sai.
+
+### Câu tự kiểm
+
+1. Khi View Source và Elements khác nhau, mỗi công cụ đang cho bạn xem thứ gì?
+2. ID phù hợp làm gì trong link fragment, nhãn form và hướng dẫn ARIA? Khi nào dùng class tốt hơn?
+3. Tại sao nội dung `abbr` hoặc một dấu sao nhìn thấy chưa đủ để thay cho lời hướng dẫn rõ ràng?
+4. Hai radio có chung `name` nhưng cùng `value`. Người dùng vẫn đổi lựa chọn được. Dữ liệu gửi gặp vấn đề gì?
+5. Nếu ô `8.2` có số nhưng không có đơn vị và tiêu đề hàng, một người đọc bảng theo ô mất thông tin gì?
+6. So sánh subtitle, caption, transcript và summary cho cùng một video bài học.
+7. Khi màu tiêu đề không đổi, làm sao xác định lỗi thuộc đường dẫn, CSS parser, selector hay cascade?
+8. Lab báo xanh. Cần quan sát thêm gì để khẳng định một video có phụ đề chạy được trên máy của bạn?
+9. CSS khác HTML ở vai trò nào? Thế nào là selector, property và value trong quy tắc `h1 { color: navy; }`?
+10. Khi nào một dự án trên GitHub có thể tải HTML nhưng không tải tài nguyên đang hoạt động trên Windows?
+
+<details>
+<summary>Mở đáp án tình huống và câu tự kiểm</summary>
+
+**Tình huống.** Đặt `link` trong `head` với `href="../styles/site.css"`. Dùng `src="../assets/stations.webp"` theo đúng tên trên đĩa. Dùng `h2` cho Bản đồ trạm, cùng cấp với Kết quả. Có thể dùng `alt="Trạm A ở cửa sông, trạm B ở phía thượng lưu"` và đặt link **Xem bảng kết quả đo**. Chọn `label for="station"` và ô `id="station" name="station" type="text" inputmode="numeric" pattern="[0-9]{3}" aria-describedby="station-format"`. Thêm `required` nếu mã là bắt buộc, bỏ thuộc tính nếu là bộ lọc tùy chọn. Với bảng, thêm caption kèm đơn vị, dùng hai `th scope="col"` và `th scope="row"` cho 09:00. Với trình duyệt, đọc yêu cầu CSS trong Network trước, rồi chọn `h1` trong Elements và đối chiếu Styles/Computed.
+
+| Câu | Đáp án ngắn |
+| --- | --- |
+| 1 | View Source hiển thị tài liệu nguồn đã tải, Elements hiển thị cây sau khi trình duyệt phân tích và sau các thay đổi lúc chạy. |
+| 2 | ID cung cấp đích duy nhất cho liên kết hoặc quan hệ. Class đặt tên một nhóm có thể tái sử dụng để định kiểu. |
+| 3 | Cần nêu rõ tên đầy đủ, lý do hoặc định dạng ngay ở nơi người dùng có thể đọc. Dấu sao cần đi cùng trạng thái bắt buộc thật nếu trường bắt buộc. |
+| 4 | Máy chủ nhận cùng giá trị dù chọn phương án khác nhau. Đặt `value` có nghĩa riêng cho từng phương án. |
+| 5 | Mất đơn vị, thời điểm và/hoặc tên trạm; con số đơn lẻ chưa đủ để diễn giải. |
+| 6 | Subtitle đồng bộ lời thoại, caption có thể thêm âm thanh quan trọng, transcript là bản chép riêng và summary rút gọn. Xem đúng mục đích người dùng cần. |
+| 7 | Xem URL, Response và Content-Type trong Network. Nếu tệp đúng, thử xem quy tắc có xuất hiện trong Styles, kiểm tra selector, khai báo lỗi và giá trị cuối trong Computed. |
+| 8 | Thử tải thực, phát và tua video, bật track, quan sát cue hiện đúng thời điểm và kiểm tra thông báo Console nếu lỗi. |
+| 9 | HTML diễn đạt nội dung/cấu trúc. CSS định kiểu. Selector là `h1`, property là `color`, value là `navy`. |
+| 10 | Có thể do tên chữ hoa/thường khác, đường dẫn từ gốc bỏ qua tên dự án hoặc thiếu tệp trong commit. Đối chiếu URL đang tải với đường dẫn trên GitHub. |
+
+</details>
+
+### Checklist bàn giao sang CSS
+
+- [ ] Viết từ đầu một tài liệu HTML có `lang`, charset, title, viewport, một vùng nội dung chính và dàn heading logic.
+- [ ] Tạo một ảnh có văn bản thay thế hữu ích, một liên kết có tên rõ, một bảng có quan hệ header và một form có nhãn, giá trị gửi cùng hướng dẫn.
+- [ ] Giải thích một lỗi do parser, một lỗi do đường dẫn và một lỗi do tên tiếp cận. Với mỗi lỗi, chỉ ra bằng chứng sửa thành công.
+- [ ] Hoàn thành phần Computer Basics Review và Quiz chính thức, ghi lại các lỗi lý thuyết còn nhầm.
+- [ ] Gắn một stylesheet nhỏ, xác nhận nó tải đúng, rồi giải thích một quy tắc đang áp dụng lên phần tử nào. Sang CSS để học chính thức selector, cascade, inheritance và box model.
 
 ## Future topics — not yet completed
 

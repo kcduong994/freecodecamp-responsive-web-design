@@ -2,7 +2,7 @@
 
 > **Curriculum:** [Responsive Web Design Certification V9](https://www.freecodecamp.org/learn/responsive-web-design-v9/)
 > **Status:** In progress
-> **Current track:** HTML → Accessibility
+> **Current track:** Computers → Computer Basics, after HTML and before CSS
 > **Learning approach:** Study → Practice → Explain → Review → Advance
 
 ## Purpose
@@ -33,7 +33,9 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 | Workshops | **15 completed** | Build a Curriculum Outline (**11/11**); Build a Cat Photo App (**42/42**); Build a Bookstore Page (**19/19**); Build an HTML Music Player (**9/9**); Build an HTML Video Player (**13/13**); Build a Heart Icon (**6/6**); Build a Video Display Using iframe (**7/7**); Build a List of Major Web Browsers (**7/7**); Build Quincy's Job Tips Page (learner-reported complete; step count not independently confirmed); Build a Cat Blog Page (**19/19**); Build a Hotel Feedback Form (**33/33**); Build a Final Exams Table (**10/10**); Build a Tech Conference Schedule Table (**14/14**); Debug a Coding Journey Blog Page (**9/9**); Build an Accessible Audio Controller (**7/7**) |
 | Labs | **12 completed** | Debug Camperbot's Profile Page; Debug a Pet Adoption Page; Build a Recipe Page; Build a Travel Agency Page; Build an HTML Audio and Video Player (**18/18**); Build a Video Compilation Page (completion marker; reconstructed archive); Build an Event Hub (original submission passed 28 checks; revised archive); Build a Book Catalog Table (original submission **13/13**, revised archive); Debug a Donation Form (**19/19**); Build a Checkout Page (learner-reported pass; local edition checked against all 18 conditions); Design a Movie Review Page (**15/15**); Build a Multimedia Player (**27/27**) |
 | Certification projects | **1 / 5** | Build a Survey Form (original submission **44/44**, revised archive) |
-| Cumulative review | **In progress** | [RWD_REVIEW.md](./RWD_REVIEW.md) synthesizes twenty-eight practical activities |
+| Computers | **0 / 16 steps in the learner snapshot** | 14 theory lessons, Review and Quiz. [Study notes and worked answers](./computers/computer-basics/README.md) are available. |
+| CSS | **Not started in the learner snapshot** | Next curriculum section after Computers |
+| Cumulative review | **Pre-CSS edition ready** | [RWD_REVIEW.md](./RWD_REVIEW.md) contains five thematic HTML chapters, the 28 activity records, Computer Basics and a worked readiness assessment. |
 | Final course review | Not complete | Revisit after practical work |
 | Certification exam | Not attempted | Awaiting required coursework |
 | Certificate | Not issued | Record only when earned |
@@ -107,12 +109,22 @@ The repository emphasizes **HTML/CSS source and documentation**, not auxiliary s
 
 **Lab 12 evidence:** The learner’s final screenshot shows **27/27**. The archive replaces placeholder URLs and labels with the official media sources and descriptive content. The rebuilt source passed the 27 local structural checks. Media playback remains a separate browser verification.
 
+## Study before starting CSS
+
+1. Read the [HTML study book](./RWD_REVIEW.md#sach-on-html) by topic. Use the original activities for hands-on examples.
+2. Study [Computers — Computer Basics](./computers/computer-basics/README.md) and work through its [detailed review](./computers/computer-basics/REVIEW.md). Complete the official freeCodeCamp Review and Quiz in the course.
+3. Solve the [pre-CSS assessment](./RWD_REVIEW.md#bai-tu-kiem). Check HTML structure, resource paths and a first stylesheet independently in a browser.
+
 ## Repository structure
 
 ```text
 freecodecamp-responsive-web-design/
 ├── README.md
 ├── RWD_REVIEW.md
+├── computers/
+│   └── computer-basics/
+│       ├── README.md
+│       └── REVIEW.md
 ├── .gitignore
 ├── workshops/
 │   ├── build-a-curriculum-outline/
@@ -237,13 +249,13 @@ The `.gitkeep` file is a placeholder, **not** a completed certification project.
 
 ## Documentation guide
 
-Each practical activity contains exactly three learning artifacts:
+Each practical activity uses three core learning artifacts:
 
 - **`index.html`** — browser-openable HTML source, without a build step.
 - **`README.md`** — purpose, source structure, learning record, external assets and verification limits.
 - **`REVIEW.md`** — concepts, British English IPA, pitfalls and unanswered self-assessment questions.
 
-The cumulative [RWD_REVIEW.md](./RWD_REVIEW.md) links concepts across lessons, distinguishing completed practice, background explanations and future topics.
+Theory modules use a README for the learning map and a REVIEW for concepts, examples and self-assessment. The cumulative [RWD_REVIEW.md](./RWD_REVIEW.md) gives topic chapters, an activity index and a worked pre-CSS assessment.
 
 ### Quick activity links
 
@@ -361,6 +373,7 @@ Workshop 07 introduces an embedded YouTube page via `iframe`, with fixed dimensi
 | Accessible checkout | Explicit labels, native validation, ARIA descriptions and format guidance | Practiced in Lab 10 with 18 local source checks |
 | Accessible movie review | Main and heading order, descriptive image text, decorative rating symbols and cast list semantics | Practiced in Lab 11, 15/15 checks in the original submission |
 | Accessible multimedia | Labelled native players, media source MIME types, timed subtitles and independent text notes | Practiced in Lab 12, 27/27 checks in the original submission |
+| Computer Basics | Computer and Internet fundamentals, developer tools, file systems, browsing, official Review and Quiz | Theory notes ready. Course progress tracked on freeCodeCamp. |
 | Further HTML | Complex header associations, expanded forms and wider accessibility checks | Planned |
 | CSS fundamentals | Selectors, cascade, colors, typography, box model | Planned |
 | CSS layout and responsive design | Flexbox, Grid, positioning, media queries | Planned |
