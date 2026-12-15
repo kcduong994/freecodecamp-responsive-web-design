@@ -1,6 +1,6 @@
 # Responsive Web Design — Cumulative Conceptual Review
 
-> **Status:** In progress — Workshops 01–15, Labs 01–10 and Certification Project 01 documented.
+> **Status:** In progress — Workshops 01–15, Labs 01–11 and Certification Project 01 documented.
 > **Curriculum:** freeCodeCamp Responsive Web Design V9.
 > **Final course review:** Not yet complete; future subjects remain a roadmap, not completed practice.
 
@@ -49,10 +49,11 @@ For every concept, ask:
 | 24 | Accessible blog debugging with headings, landmarks, fragment links and mailto | Practiced / explained | [Workshop 14](./workshops/debug-a-coding-journey-blog-page/), **9/9 steps (100%)** |
 | 25 | Native audio controls and accessible slider naming through ID references | Practiced / explained | [Workshop 15](./workshops/build-an-accessible-audio-controller/), **7/7 steps (100%)** |
 | 26 | Checkout semantics, required state, accessible form instructions and native validation | Practiced / explained | [Lab 10](./labs/build-a-checkout-page/), 18 local source checks passed |
-| 27 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
-| 28 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
-| 29 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
-| 30 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
+| 27 | Movie review landmarks, poster alternatives, decorative stars and cast credits | Practiced / explained | [Lab 11](./labs/design-a-movie-review-page/), **15/15 checks** |
+| 28 | Deeper accessibility, complex tables and further form practice | Planned | Future curriculum work |
+| 29 | CSS foundations, selectors, cascade and box model | Planned | Future curriculum work |
+| 30 | Flexbox, Grid, positioning and responsive behavior | Planned | Future curriculum work |
+| 31 | Certification projects and cross-browser/accessibility reviews | Planned | Future curriculum work |
 
 ---
 
@@ -1118,6 +1119,35 @@ A text input preserves the identifier format. `inputmode` hints at a suitable ke
 150. Apply the same techniques to an instrument serial number and explain your verification steps.
 
 Read [Lab 10 REVIEW](./labs/build-a-checkout-page/REVIEW.md) for British English IPA, debugging guidance and 28 practice questions.
+
+---
+
+## Part 27 — Design a Movie Review Page
+
+**Evidence** — The learner’s screenshot shows 15/15 checks passing. The local edition keeps the required HTML sequence and turns the placeholder text into a fictional Rise Beyond review. [Lab 11 README](./labs/design-a-movie-review-page/README.md)
+
+### Content order and image purpose
+
+Main contains the film title, a poster, a synopsis, a rating and the cast section. The h1 identifies the film and the h2 marks a distinct topic. The informative poster has an alt description of the guitarist and city skyline. The synopsis conveys plot information separately.
+
+### Equivalent rating representations
+
+The rating begins with the label Movie Rating, then an aria-hidden span with ten star symbols, then the parenthesized score 9.2/10 in ordinary text. The stars offer a quick whole-star impression. The score remains the precise value available to both sighted readers and assistive technology. Applying aria-hidden to the whole paragraph would remove the label and value along with the decorative characters.
+
+### Cast list and transfer
+
+Each list item marks one actor–character pair. The actor name is inside b and the role follows the word as. This connects earlier exercises on lists, headings, images and ARIA. For an engineering dashboard, a coloured swatch can sit alongside equivalent text that states the measurement category or status. Confirm that the textual equivalent carries the same information before hiding a redundant visual marker.
+
+### Review prompts
+
+151. What information does the alt text add to the movie title?
+152. Why is the exact score outside the aria-hidden span?
+153. How would you update the visual stars to match a lower numeric score?
+154. Why are actor and character names kept within the same list item?
+155. Where can you compare DOM contents with computed accessibility properties?
+156. Apply the visual-plus-text pattern to the quality flag of a coastal observation.
+
+Read [Lab 11 REVIEW](./labs/design-a-movie-review-page/REVIEW.md) for the full acceptance matrix, Console inspection, British English IPA and 28 practice questions.
 
 ---
 
